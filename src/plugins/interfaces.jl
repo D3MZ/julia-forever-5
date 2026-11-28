@@ -11,6 +11,7 @@ keybinding(pair::Pair) = pair
 keybinding(binding::NamedTuple) = (Symbol(binding.key), only(binding.character)) => Symbol(binding.command)
 keybindings(overrides=()) = merge(Dict(KEYCOMMANDS), Dict(keybinding.(collect(overrides))))
 keycommand(key::Tuple, bindings=KEYCOMMANDS) = get(Dict(bindings), key, :edit)
+keycommand(key::Tuple, bindings::AbstractDict) = get(bindings, key, :edit)
 keycommand(event::Tachikoma.KeyEvent, bindings=KEYCOMMANDS) = keycommand((event.key, event.char), bindings)
 keylabel(key::Tuple) = keylabel(Val(first(key)), last(key))
 keylabel(::Val{Key}, character) where Key = get((enter="Enter", escape="Esc", tab="Tab", backtab="Shift+Tab", pageup="PgUp", pagedown="PgDn", home="Home", end_key="End"), Key, join(uppercasefirst.(split(string(Key), '_')), "+"))
@@ -41,7 +42,20 @@ eventlabel(event::Event) = string(nameof(typeof(event)))
 eventlines(event::Event) = (eventlabel(event), eventtext(event), "")
 plainview(session::Session) = join(Iterators.flatten(eventlines.(session.history)), "\n")
 jsonview(session::Session) = (; session=string(session.id), events=map(event -> (; type=string(nameof(typeof(event))), content=eventtext(event)), session.history))
-terminalview(session::Session; draft="", status="Ready", usage="") = (; session=session.id, lines=Tuple(Iterators.flatten(eventlines.(session.history))), streaming="", draft=String(draft), status=String(status), usage=String(usage))
+function terminallines(session::Session)
+    lines = String[]
+    for index in 1:length(session.history)
+        append!(lines, eventlines(session.history[index]))
+    end
+    lines
+end
+
+terminalview(session::Session; draft="", status="Ready", usage="", queued=String[]) = (; session=session.id, lines=terminallines(session), streaming="", draft=String(draft), status=String(status), usage=String(usage), queued)
+presentedview(snapshot) = presentedview(snapshot, Val(isempty(snapshot.queued)))
+presentedview(snapshot, ::Val{true}) = snapshot
+presentedview(snapshot, ::Val{false}) = merge(snapshot, (; lines=[snapshot.lines; collect(Iterators.flatten(eventlines.(UserMessage.(snapshot.queued))))]))
+consumequeued(queued, ::Event) = queued
+consumequeued(queued, event::UserMessage) = queued[(1 + (!isempty(queued) && first(queued) == event.content)):end]
 
 noticevalue(::Val{:started}, handle) = (; session=string(handle.session), run=string(handle.id))
 noticevalue(::Val{:commit}, commit) = jsonview(restore(commit))
@@ -55,12 +69,27 @@ noticeinitial(::Val, notice) = Session(notice.session)
 
 present(snapshot, notice::Notice) = present(snapshot, Val(notice.kind), notice.value)
 present(snapshot, ::Val{:started}, handle) = merge(snapshot, (; status="Scheduled"))
-present(snapshot, ::Val{:commit}, commit) = terminalview(restore(commit); draft=snapshot.draft, status="Running", usage=snapshot.usage)
-present(snapshot, ::Val{:finished}, session) = terminalview(session; draft=snapshot.draft, status="Complete", usage=snapshot.usage)
+present(snapshot, ::Val{:commit}, commit) = terminalview(restore(commit); draft=snapshot.draft, status="Running", usage=snapshot.usage, queued=foldl(consumequeued, commit.events; init=snapshot.queued))
+present(snapshot, ::Val{:finished}, session) = terminalview(session; draft=snapshot.draft, status="Complete", usage=snapshot.usage, queued=snapshot.queued)
 present(snapshot, ::Val{:delta}, delta) = merge(snapshot, (; streaming=snapshot.streaming * delta.text, status="Streaming"))
 present(snapshot, ::Val{:status}, status) = merge(snapshot, (; status=string(status)))
 present(snapshot, ::Val{:usage}, usage) = merge(snapshot, (; usage="$(usage.input) in · $(usage.output) out · $(usage.cached) cached"))
 present(snapshot, ::Val, value) = snapshot
+
+include("terminalstyle.jl")
+include("terminalcomponents.jl")
+
+struct TerminalSubmission
+    text::String
+    session::Symbol
+    generation::UInt
+    follows::Bool
+end
+
+struct TerminalReply{T}
+    request::TerminalSubmission
+    value::T
+end
 
 mutable struct TerminalModel{F,B,E} <: Tachikoma.Model
     submit::F
@@ -72,21 +101,65 @@ mutable struct TerminalModel{F,B,E} <: Tachikoma.Model
     inbox::Channel{Notice}
     events::E
     wake::Base.Lockable{Base.RefValue{Function},ReentrantLock}
+    terminal::TerminalControl
+    ui::NamedTuple
+    presentation::TerminalPresentation
+    requests::Channel{TerminalSubmission}
+    replies::Channel{TerminalReply}
+    worker::Union{Nothing,Task}
+    generation::UInt
+    isthreaded::Bool
     quit::Bool
 end
 
-function TerminalModel(submit, snapshot::NamedTuple; bindings=KEYCOMMANDS, events=nothing)
-    model = TerminalModel(submit, Dict{Symbol,NamedTuple}(snapshot.session => snapshot), snapshot.session, Dict{Symbol,Tachikoma.ScrollPane}(), Tachikoma.TextInput(text=snapshot.draft, label="> "), bindings, Channel{Notice}(Inf), events, Base.Lockable(Ref{Function}(Returns(nothing))), false)
+function TerminalModel(submit, snapshot::NamedTuple; terminal=TerminalControl(), bindings=terminalprofile(terminal).bindings, events=nothing, threaded=true)
+    mappings = Dict(bindings)
+    model = TerminalModel(submit, Dict{Symbol,NamedTuple}(snapshot.session => snapshot), snapshot.session, Dict{Symbol,Tachikoma.ScrollPane}(), Tachikoma.TextInput(text=snapshot.draft, label="> "), mappings, Channel{Notice}(Inf), events, Base.Lockable(Ref{Function}(Returns(nothing))), terminal, merge(terminalprofile(terminal), (; bindings=mappings)), TerminalPresentation(), Channel{TerminalSubmission}(Inf), Channel{TerminalReply}(Inf), nothing, UInt(0), threaded, false)
+    modeltype = typeof(model)
+    lock(callback -> callback[] = profile -> terminalprepare(modeltype, profile), terminal.prepare)
     forward!(model, events)
+    startsubmissions!(model, Val(threaded))
     model
 end
 
 TerminalModel(submit, session::Session; options...) = TerminalModel(submit, terminalview(session); options...)
 
 Tachikoma.should_quit(model::TerminalModel) = model.quit
-Tachikoma.cleanup!(model::TerminalModel) = model.submit("/quit")
-Tachikoma.set_wake!(model::TerminalModel, wake::Function) = lock(callback -> callback[] = wake, model.wake)
-Tachikoma.has_pending_output(model::TerminalModel) = isready(model.inbox)
+Tachikoma.cleanup!(model::TerminalModel) = (terminalsend!(model, "/quit"); close(model.requests); finishsubmissions!(model.worker); close(model.terminal))
+Tachikoma.has_pending_output(model::TerminalModel) = isready(model.inbox) || isready(model.replies) || isready(model.terminal.updates)
+
+startsubmissions!(model, ::Val{false}) = nothing
+finishsubmissions!(::Nothing) = nothing
+finishsubmissions!(worker::Task) = wait(worker)
+
+function startsubmissions!(model, ::Val{true})
+    model.worker = Threads.@spawn for request in model.requests
+        value = Base.invokelatest(model.submit, request.text)
+        put!(model.replies, TerminalReply(request, value))
+        Base.invokelatest(lock(callback -> callback[], model.wake))
+    end
+    bind(model.replies, model.worker)
+end
+
+terminalsend!(model, text; follows=true) = terminalsend!(model, String(text), Val(model.isthreaded), Val(follows))
+terminalsend!(model, text, ::Val{true}, ::Val{Follows}) where Follows = put!(model.requests, TerminalSubmission(text, model.selected, model.generation, Follows))
+terminalsend!(model, text, ::Val{false}, ::Val{true}) = attach!(model, model.submit(text))
+terminalsend!(model, text, ::Val{false}, ::Val{false}) = model.submit(text)
+
+terminalreply!(model, reply::TerminalReply) = terminalreply!(model, reply, Val(reply.request.follows))
+terminalreply!(model, reply, ::Val{false}) = nothing
+
+function terminalreply!(model, reply, ::Val{true})
+    selected = model.selected
+    model.selected = reply.request.session
+    attach!(model, reply.value)
+    model.selected = reply.request.generation == model.generation ? model.selected : selected
+end
+
+function Tachikoma.set_wake!(model::TerminalModel, wake::Function)
+    lock(callback -> callback[] = wake, model.wake)
+    lock(callback -> callback[] = wake, model.terminal.wake)
+end
 
 function forward!(model, events::Channel)
     Threads.@spawn for notice in events
@@ -105,56 +178,91 @@ end
 attach!(model::TerminalModel, handle::RunHandle, ::Nothing) = forward!(model, handle.events)
 attach!(model::TerminalModel, handle::RunHandle, ::Channel) = handle
 attach!(model::TerminalModel, ::Val{:quit}) = model.quit = true
-attach!(model::TerminalModel, session::Session) = (model.views[session.id] = terminalview(session); model.selected = session.id)
+function attach!(model::TerminalModel, session::Session)
+    snapshot = get(model.views, session.id, terminalview(session))
+    model.views[session.id] = terminalview(session; draft=snapshot.draft, status=snapshot.status, queued=snapshot.queued)
+    model.selected = session.id
+end
 attach!(model::TerminalModel, value) = model.views[model.selected] = merge(model.views[model.selected], (; status=string(value)))
 
 function Tachikoma.pre_render!(model::TerminalModel)
+    for replies in Iterators.takewhile(isready, Iterators.repeated(model.replies))
+        terminalreply!(model, take!(replies))
+    end
     for inbox in Iterators.takewhile(isready, Iterators.repeated(model.inbox))
         notice = take!(inbox)
         snapshot = get(model.views, notice.session, terminalview(noticeinitial(notice)))
         model.views[notice.session] = present(snapshot, notice)
     end
+    for updates in Iterators.takewhile(isready, Iterators.repeated(model.terminal.updates))
+        model.ui = terminalpatch(model.ui, take!(updates))
+    end
 end
 
-Tachikoma.update!(model::TerminalModel, event::Tachikoma.KeyEvent) = terminalaction!(model, Val(keycommand(event, model.bindings)), event)
-Tachikoma.update!(model::TerminalModel, event::Tachikoma.MouseEvent) = Tachikoma.handle_mouse!(transcriptpane(model), event)
-terminalaction!(model, ::Val{:edit}, event) = Tachikoma.handle_key!(model.input, event)
+Tachikoma.update!(model::TerminalModel, event::Tachikoma.KeyEvent) = Base.invokelatest(model.ui.input, model, event)
+Tachikoma.update!(model::TerminalModel, event::Tachikoma.MouseEvent) = Base.invokelatest(model.ui.input, model, event)
+terminalinput!(model, event::Tachikoma.MouseEvent) = Tachikoma.handle_mouse!(transcriptpane(model), event)
+
+function terminalinput!(model, event::Tachikoma.KeyEvent)
+    ismenu = !isempty(terminalmenu(model, model.presentation)) && event.key in (:up, :down, :tab, :backtab, :enter)
+    terminalkey!(model, event, Val(ismenu))
+end
+
+terminalkey!(model, event, ::Val{false}) = terminalaction!(model, Val(keycommand(event, model.ui.bindings)), event)
+terminalkey!(model, event, ::Val{true}) = terminalmenuaction!(model, Val(event.key), event)
+terminalmenuaction!(model, ::Val{:up}, event) = (movemenu!(model, model.presentation, -1); feedback!(model.presentation, :menu))
+terminalmenuaction!(model, ::Val{:down}, event) = (movemenu!(model, model.presentation, 1); feedback!(model.presentation, :menu))
+terminalmenuaction!(model, ::Val{:backtab}, event) = terminalmenuaction!(model, Val(:up), event)
+terminalmenuaction!(model, ::Val{:tab}, event) = completecommand!(model)
+terminalmenuaction!(model, ::Val{:enter}, event) = terminalselection!(model, event, Val(Tachikoma.text(model.input) == selectedcommand(model, model.presentation)))
+terminalselection!(model, event, ::Val{true}) = terminalaction!(model, Val(:submit), event)
+terminalselection!(model, event, ::Val{false}) = completecommand!(model)
+
+function completecommand!(model)
+    Tachikoma.set_text!(model.input, selectedcommand(model, model.presentation) * " ")
+    model.presentation.menu = 1
+    feedback!(model.presentation, :menu)
+end
+
+function terminalaction!(model, ::Val{:edit}, event)
+    Tachikoma.handle_key!(model.input, event)
+    model.presentation.menu = 1
+end
+
 terminalaction!(model, ::Val{:scroll}, event) = Tachikoma.handle_key!(transcriptpane(model), event)
 terminalaction!(model, ::Val{:quit}, event) = model.quit = true
-terminalaction!(model, ::Val{:cancel}, event) = attach!(model, model.submit("/cancel"))
+terminalaction!(model, ::Val{:cancel}, event) = (terminalsend!(model, "/cancel"); feedback!(model.presentation, :cancel))
 terminalaction!(model, ::Val{:next}, event) = switchsession!(model, -1)
 terminalaction!(model, ::Val{:previous}, event) = switchsession!(model, 1)
 
 function switchsession!(model, shift)
     names = sort(collect(keys(model.views)))
     model.selected = Dict(zip(names, circshift(names, shift)))[model.selected]
-    model.submit("/switch $(model.selected)")
+    model.generation += 1
+    terminalsend!(model, "/switch $(model.selected)"; follows=false)
+    feedback!(model.presentation, :session)
 end
 
 function terminalaction!(model, ::Val{:submit}, event)
-    attach!(model, model.submit(Tachikoma.text(model.input)))
+    text = Tachikoma.text(model.input)
+    snapshot = model.views[model.selected]
+    echoed = filter(_ -> command(text).name === :submit, [text])
+    model.views[model.selected] = merge(snapshot, (; status="Queued", queued=[snapshot.queued; echoed]))
     Tachikoma.clear!(model.input)
+    feedback!(model.presentation, :submit)
+    terminalsend!(model, text)
 end
 
 transcriptpane(model) = get!(() -> Tachikoma.ScrollPane(String[]; word_wrap=true, block=Tachikoma.Block(title="Conversation")), model.panes, model.selected)
 
 function Tachikoma.view(model::TerminalModel, frame::Tachikoma.Frame)
-    snapshot = model.views[model.selected]
-    rows = Tachikoma.split_layout(Tachikoma.Layout(Tachikoma.Vertical, [Tachikoma.Fixed(3), Tachikoma.Fill(), Tachikoma.Fixed(3), Tachikoma.Fixed(1)]), frame.area)
-    names = join(string.(sort(collect(keys(model.views)))), "   ")
-    Tachikoma.render(Tachikoma.Paragraph("$(snapshot.session)   ·   $names"; block=Tachikoma.Block(title="Julia Forever")), rows[1], frame.buffer)
-    transcript = transcriptpane(model)
-    Tachikoma.set_content!(transcript, String.(split(join((snapshot.lines..., snapshot.streaming), "\n"), '\n')))
-    Tachikoma.render(transcript, rows[2], frame.buffer)
-    inputarea = Tachikoma.render(Tachikoma.Block(title="Message"), rows[3], frame.buffer)
-    Tachikoma.render(model.input, inputarea, frame.buffer)
-    hints = join(commandcompletions(Tachikoma.text(model.input)), "  ")
-    Tachikoma.render(Tachikoma.StatusBar(left=[Tachikoma.Span(" $(snapshot.status)   $(snapshot.usage)   $hints")], right=[Tachikoma.Span(bindinghints(model.bindings) * " ")]), rows[4], frame.buffer)
+    ui = model.ui
+    Base.invokelatest(ui.render, model, frame, model.presentation, ui.theme, values(ui.panels))
 end
 
-launchterminal(submit, initial=Session(:main); bindings=KEYCOMMANDS, events=nothing, options...) = Tachikoma.app(TerminalModel(submit, initial; bindings, events); options...)
+launchterminal(submit, initial=Session(:main); terminal=TerminalControl(), bindings=terminalprofile(terminal).bindings, events=nothing, options...) = terminalapp(TerminalModel(submit, initial; terminal, bindings, events); options...)
 
-terminalbuffer(snapshot; options...) = terminalbuffer(TerminalModel(Returns(nothing), snapshot); options...)
+terminalbuffer(snapshot; options...) = terminalbuffer(TerminalModel(Returns(nothing), snapshot; threaded=false); options...)
 
 function terminalbuffer(model::TerminalModel; width=120, height=36)
     backend = Tachikoma.TestBackend(width, height)
@@ -167,6 +275,8 @@ function renderterminal(path, snapshot; width=120, height=36)
     backend = terminalbuffer(snapshot; width, height)
     Tachikoma.export_svg(String(path), width, height, [copy(backend.buf.content)], [0.0]; cell_w=10, cell_h=20)
 end
+
+include("terminalruntime.jl")
 
 function clirun(output, handle::RunHandle)
     Threads.@spawn for notice in handle.events

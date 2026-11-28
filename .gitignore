@@ -2,3 +2,11 @@
 /evidence/
 /.juliaforever/
 __pycache__/
+build/*.so
+build/*.dylib
+build/*.dll
+build/Manifest.toml
+build/juliaforever.sources
+build/terminal-trace.jl
+/recording/Manifest.toml
+build/juliaforever.version

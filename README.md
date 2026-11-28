@@ -41,7 +41,7 @@ P &= \prod_{i=1}^{20} P_i, & f_i &: X_i \to Y_i \\
 \end{aligned}
 ```
 
-The FRs below describe independently replaceable implementation choices with the shared kernel and event contracts fixed. Every base Components declaration has `requires=()`. Plugins receive ordinary values; none receives the registry or calls another plugin.
+The FRs below describe independently replaceable implementation choices with the shared kernel and event contracts fixed. Every base Components declaration has `requires=()`. Execution plugins receive ordinary values. The Julia workspace is an explicit mutation boundary: its `host`, `runtime`, and `terminal` capabilities let generated code install component changes.
 
 | # | Functional requirement | Plugin / design parameter | Implemented behavior |
 |---:|---|---|---|
@@ -121,7 +121,9 @@ updated = AgentSpec(pluginvalues(runtime, keys(plugins)), settings)
 install!(host, updated)
 ```
 
-`pluginvalues` resolves all requested services with Components' atomic tuple lookup before extracting their callbacks, so concurrent registry reconfiguration cannot mix generations within one acquired profile. Installation then replaces the host's profile atomically. Subsequent host submissions capture the installed profile; running and already-queued runs retain theirs. Children inherit their spawning run's profile. No registry lookup occurs inside a plugin.
+`pluginvalues` resolves all requested services with Components' atomic tuple lookup before extracting their callbacks, so concurrent registry reconfiguration cannot mix generations within one acquired profile. Installation then replaces the host's profile atomically. Subsequent host submissions capture the installed profile; running and already-queued runs retain theirs. Children inherit their spawning run's profile. Ordinary execution callbacks receive that captured profile without a registry lookup.
+
+A shared `AgentSpec` gives each `Host` an isolated persistent Julia workspace, including when both use the session name `:main`. Bind additional workspace values through `hoststate(host).agent.plugins.code`. Installing another host's CodeMode returns the effective profile with an isolated workspace.
 
 The base adapter registers already constructed callbacks with no-op shutdown. These captured references are not resource leases. Installing or removing a slot does not stop an already running terminal/server, drain its readers, or migrate its private state. Components can order real start/stop callbacks when supplied; ownership and draining of active users must be explicit before such cleanup is connected to retained run profiles.
 
@@ -156,12 +158,20 @@ restore(commit::Commit) = appendhistory(commit.previous, commit.events)
 
 Sessions and event tuples are immutable values. Payloads are immutable snapshots by contract. Forking selects context explicitly; it does not mutate the parent. Compaction appends a context event while retaining the complete original journal.
 
-The context projection is ordinary function composition:
+The context projection is the chronological fold of append and reset maps. A local typed accumulator implements the same composition without creating a new nested function type for each history length:
 
 ```julia
-contextmap(event::Event) = history -> (history..., event)
-contextmap(event::ContextChanged) = Returns((UserMessage(event.content),))
-contexthistory(history::Tuple) = ∘(reverse(map(contextmap, history))..., identity)(())
+contextstep!(history::Vector{Event}, event::Event) = push!(history, event)
+contextstep!(history::Vector{Event}, event::ContextChanged) = push!(empty!(history), UserMessage(event.content))
+
+Base.@nospecializeinfer function contexthistory(@nospecialize(history::Tuple))
+    projected = Event[]
+    sizehint!(projected, length(history))
+    for index in 1:length(history)
+        contextstep!(projected, history[index])
+    end
+    Tuple(projected)
+end
 ```
 
 The runtime interprets actions, appends returned events, writes the journal, and publishes notices. Provider deltas are transient notices; complete responses and tool results are committed events. `restore` never re-executes a model or tool.
@@ -220,15 +230,20 @@ export JULIAFOREVER_MODEL='YOUR_MODEL_ID'
 julia --project --threads=auto,1 bin/juliaforever.jl
 ```
 
+The terminal uses a Gum-inspired neon palette, a keyboard command palette, immediate submission echo, and component panels. POSIX input and output wake rendering through a channel; the screen stays still when idle. Feedback lasts 120 ms and can be disabled with `JULIAFOREVER_REDUCED_MOTION=1`.
+
+See [live terminal components and performance evidence](docs/terminal.md) for the CPU-monitor proof, native recordings, strict latency tests, and the compiled launcher. Performance targets are gates; a failed or missing measurement is not a pass.
+
 Select `JULIAFOREVER_PROTOCOL=chat`, `responses`, `anthropic`, or `gemini`. Endpoints are API roots, such as `https://api.openai.com/v1`. OpenAI-compatible services use the `chat` protocol with a different endpoint and credential source.
 
 A TOML profile is provided in [`examples/profile.toml`](examples/profile.toml):
 
 ```julia
 agent = configuredagent("examples/profile.toml")
-host = Host(agent)
+terminal = TerminalControl()
+host = Host(agent; terminal)
 bindings = agent.plugins.keybindings(agent.settings.keys)
-agent.plugins.terminal(text -> submit(host, text), activesession(host); bindings, events=host.events)
+agent.plugins.terminal(host, activesession(host); bindings, events=host.events, terminal)
 ```
 
 Other entry points:

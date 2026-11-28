@@ -37,7 +37,7 @@ end
 @testset "Displayed shortcuts follow effective key bindings" begin
     bindings = keybindings(((:ctrl, 'x') => :edit, (:ctrl, 'z') => :cancel))
     submitted = String[]
-    model = TerminalModel(text -> (push!(submitted, text); "Accepted"), Session(:bindings); bindings)
+    model = TerminalModel(text -> (push!(submitted, text); "Accepted"), Session(:bindings); bindings, threaded=false)
     backend = terminalbuffer(model; width=120, height=20)
     @test Tachikoma.find_text(backend, "Ctrl+Z stop") !== nothing
     @test Tachikoma.find_text(backend, "Ctrl+X stop") === nothing
@@ -47,6 +47,18 @@ end
     @test submitted == ["/cancel"]
     @test JuliaForever5.bindinghints(Dict(reverse(collect(bindings))...)) == JuliaForever5.bindinghints(bindings)
     @test !occursin("stop", JuliaForever5.bindinghints(keybindings(((:ctrl, 'x') => :edit,))))
+
+    changed = keybindings(((:ctrl, 'x') => :edit, (:ctrl, 'z') => :edit, (:ctrl, 'y') => :cancel))
+    install!(model.terminal, (; bindings=changed))
+    Tachikoma.pre_render!(model)
+    backend = terminalbuffer(model; width=120, height=20)
+    @test Tachikoma.find_text(backend, "Ctrl+Y stop") !== nothing
+    @test Tachikoma.find_text(backend, "Ctrl+Z stop") === nothing
+    Tachikoma.update!(model, Tachikoma.KeyEvent(:ctrl, 'z'))
+    @test submitted == ["/cancel"]
+    Tachikoma.update!(model, Tachikoma.KeyEvent(:ctrl, 'y'))
+    @test submitted == ["/cancel", "/cancel"]
+    close(model.terminal)
 end
 
 adapterresponse(event::UserMessage, entered, release) = adapterresponse(Val(Symbol(event.content)), entered, release)
@@ -141,7 +153,7 @@ end
 @testset "Tachikoma owns its view mutations" begin
     submitted = String[]
     initial = Session(:interface)
-    model = TerminalModel(text -> (push!(submitted, text); "Accepted"), initial)
+    model = TerminalModel(text -> (push!(submitted, text); "Accepted"), initial; threaded=false)
     Tachikoma.update!(model, Tachikoma.KeyEvent('x'))
     Tachikoma.update!(model, Tachikoma.KeyEvent(:enter))
     @test submitted == ["x"]
@@ -151,7 +163,7 @@ end
     put!(model.inbox, Notice(:interface, :ui, :commit, commit))
     put!(model.inbox, Notice(:interface, :ui, :delta, StreamDelta(:text, "First ")))
     put!(model.inbox, Notice(:interface, :ui, :delta, StreamDelta(:text, "second")))
-    @test model.views[:interface].lines === ()
+    @test isempty(model.views[:interface].lines)
     Tachikoma.pre_render!(model)
     @test model.views[:interface].streaming == "First second"
     @test model.views[:interface].status == "Streaming"
@@ -207,7 +219,7 @@ end
     put!(release, true)
     finished = fetch(handle)
     notices = collect(handle.events)
-    map(_ -> take!(wakes), notices)
+    map(_ -> take!(wakes), 1:(length(notices) + 1))
     Tachikoma.pre_render!(model)
     @test last(finished.history).content == "Complete"
     @test model.views[:responsive].status == "Complete"

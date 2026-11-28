@@ -39,8 +39,14 @@ jobs:
         run: julia --project --threads=4,1 --color=no examples/demo.jl 2>&1 | tee evidence/harness-demo.txt
       - name: Install screenshot browser
         run: |
-          python -m pip install playwright==1.65.2
+          python -m pip install -r scripts/requirements-terminal.txt playwright==1.65.2
           python -m playwright install --with-deps chromium
+      - name: Instantiate native terminal recording dependencies
+        run: julia --project=recording --threads=4,1 --color=no -e 'using Pkg; Pkg.instantiate()' 2>&1 | tee evidence/recording-dependencies.txt
+      - name: Record live terminal and component changes
+        run: julia --project --threads=4,1 --color=no scripts/terminal_evidence.jl evidence/terminal 2>&1 | tee evidence/terminal-recording.txt
+      - name: Compress native terminal previews
+        run: python scripts/compact_terminal_previews.py evidence/terminal 2>&1 | tee evidence/terminal-previews.txt
       - name: Render execution evidence
         run: python scripts/render_evidence.py evidence/results.toml
       - name: Exercise and capture the web component
@@ -68,6 +74,72 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  terminal-performance:
+    name: Terminal startup, memory and input budgets
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      JULIA_NUM_THREADS: '4,1'
+      JULIA_CPU_TARGET: generic
+      JULIA_IMAGE_THREADS: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
+        with:
+          version: '1.13'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.19.0'
+          package-manager-cache: false
+      - name: Install pinned benchmark dependencies
+        run: |
+          mkdir -p evidence/terminal-performance
+          python -m pip install -r scripts/requirements-terminal.txt 2>&1 | tee evidence/terminal-performance/python-dependencies.txt
+          npm install --prefix "$RUNNER_TEMP/pi-baseline" --no-audit --no-fund '@earendil-works/pi-coding-agent@1.7.0' 2>&1 | tee evidence/terminal-performance/pi-dependencies.txt
+          node --version | tee evidence/terminal-performance/node-version.txt
+          "$RUNNER_TEMP/pi-baseline/node_modules/.bin/pi" --version | tee evidence/terminal-performance/pi-version.txt
+          julia --project --threads=4,1 --color=no -e 'using Pkg; Pkg.instantiate()' 2>&1 | tee evidence/terminal-performance/package-dependencies.txt
+          julia --project=build --threads=4,1 --color=no -e 'using Pkg; Pkg.instantiate()' 2>&1 | tee evidence/terminal-performance/build-dependencies.txt
+      - name: Test PTY frame measurement regressions
+        run: python -m unittest discover -s test -p 'test_terminal_benchmark.py' 2>&1 | tee evidence/terminal-performance/measurement-tests.txt
+      - name: Record uncompiled diagnostic and native PTY precompile trace
+        run: |
+          python scripts/terminal_benchmark.py \
+            --julia "$(command -v julia)" \
+            --pi "$RUNNER_TEMP/pi-baseline/node_modules/.bin/pi" \
+            --runs 1 --samples 3 --report-only \
+            --trace-compile build/terminal-trace.jl \
+            --output evidence/terminal-performance/diagnostic/benchmark.json \
+            2>&1 | tee evidence/terminal-performance/diagnostic.txt
+      - name: Build system image with dynamic compilation enabled
+        run: julia --project=build --threads=4,1 --color=no scripts/build_sysimage.jl build/juliaforever.so build/terminal-trace.jl 2>&1 | tee evidence/terminal-performance/build.txt
+      - name: Enforce startup, resident memory, peak memory and every-action latency
+        run: |
+          python scripts/terminal_benchmark.py \
+            --julia "$(command -v julia)" \
+            --pi "$RUNNER_TEMP/pi-baseline/node_modules/.bin/pi" \
+            --sysimage build/juliaforever.so \
+            --runs 5 --samples 20 \
+            --output evidence/terminal-performance/strict/benchmark.json \
+            2>&1 | tee evidence/terminal-performance/strict.txt
+      - name: Upload performance measurements and build diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: terminal-performance-${{ github.sha }}
+          path: |
+            evidence/terminal-performance/
+            build/terminal-trace.jl
+            build/juliaforever.sources
+            build/juliaforever.version
+          if-no-files-found: error
+          retention-days: 30
+
   publish:
     needs: validate
     if: needs.validate.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -84,7 +156,7 @@ jobs:
         with:
           name: evidence-${{ github.sha }}
           path: ${{ runner.temp }}/execution-evidence
-      - name: Publish verified evidence
+      - name: Publish functional and visual evidence
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
