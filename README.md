@@ -29,7 +29,7 @@ The native GIF uses all 246 wide snapshots and unmodified timestamps; native exp
 
 ## Performance: source run failed all four gates
 
-[Raw current-source report](performance/source-benchmark.json). Five fresh production-launcher processes per harness, no system image, default motion enabled, installed/precompiled dependencies and uncontrolled OS file caches. Pi baseline: 1.7.0. PTY timing includes delivery of the completed frame and excludes emulator paint, compositing and physical display.
+[Raw current-source report](performance/source-benchmark.json) · [measurement scope and remaining costs](performance/review.md) · [raw terminal captures](performance/source-captures.zip) · [production and interaction traces](performance/diagnostic-traces.zip). Five fresh production-launcher processes per harness, no system image, default motion enabled, installed/precompiled dependencies and uncontrolled OS file caches. Pi baseline: 1.7.0. PTY timing includes delivery of the completed frame and excludes emulator paint, compositing and physical display.
 
 | Gate | Julia Forever | Pi baseline / limit | Result |
 |---|---:|---:|---|
