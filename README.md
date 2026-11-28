@@ -27,15 +27,35 @@ All four previews preserve every decoded pixel of their native exports. [Hashes 
 
 The native GIF uses all 246 wide snapshots and unmodified timestamps; native export coalesces them to 235 encoded frames, 1200 × 720 pixels, 26.66 seconds. GIF timing uses 10 ms units with a **20 ms minimum**; the initial timestamp offset is omitted and colors undergo 256-color quantization. No FPS override or timestamp rewrite was applied. Demonstration states include deliberate 150 ms holds. PNGs and `.tach` files retain the stronger fidelity evidence. [GIF review](gif-review.md) · [Export provenance](gif-export.toml) · [Frame inspection](gif-inspection.json) · [Export procedure](export_native_gif.jl).
 
-## Performance: source run failed all four gates
+## Compiled performance: all four gates failed
 
-[Raw current-source report](performance/source-benchmark.json) · [measurement scope and remaining costs](performance/review.md) · [raw terminal captures](performance/source-captures.zip) · [production and interaction traces](performance/diagnostic-traces.zip). Five fresh production-launcher processes per harness, no system image, default motion enabled, installed/precompiled dependencies and uncontrolled OS file caches. Pi baseline: 1.7.0. PTY timing includes delivery of the completed frame and excludes emulator paint, compositing and physical display.
+[Raw compiled report](performance/compiled-benchmark.json) · [Summary](performance/compiled-summary.json) · [Complete CI artifact](performance/compiled-ci.zip) · [Build and benchmark log](performance/compiled-ci.log) · [Measurement boundary and remaining costs](performance/review.md).
+
+The compiler-enabled system image built successfully. The strict run completed five alternating fresh-process trials per harness and all 139 scenario actions. It used Julia 1.13.4, Tachikoma 2.8.1, PackageCompiler 2.4.5 and Pi 1.7.0 on the same Linux CI runner with four logical CPUs, with default motion enabled and tracing disabled. Its source is clean synthetic merge `fcf6ed35bcc69e097ab2e752927d94e640939acd`; only the README benchmark table differs from PR head `c09d8bd`.
 
 | Gate | Julia Forever | Pi baseline / limit | Result |
 |---|---:|---:|---|
-| Median first usable prompt | 15.320 s | 0.469 s | FAIL |
-| Maximum settled RSS | 614.57 MiB | 100.27 MiB | FAIL |
-| Maximum startup peak RSS | 614.57 MiB | 100.27 MiB | FAIL |
-| Every observed action below 10 ms | 881.043 ms maximum | <10 ms | FAIL |
+| Median launch to usable prompt | 859.471 ms | 369.025 ms | FAIL |
+| Maximum settled RSS | 346.480 MiB | 109.066 MiB | FAIL |
+| Maximum startup peak RSS | 346.480 MiB | 109.191 MiB | FAIL |
+| Every observed action below 10 ms | 68.380 ms maximum | <10 ms | FAIL |
 
-The production first-input maximum was 881.043 ms. The separate 139-action scenario had median 0.880 ms and maximum 769.154 ms; its low median does not satisfy the maximum gate. **Compiled qualification is pending in CI.** No earlier-commit timings are reused as current proof. Recording/GIF durations are demonstration timings, not latency measurements.
+| Interaction | Observed maximum |
+|---|---:|
+| Production first-input acknowledgement, five trials | 0.494 ms |
+| Menu open/navigation/selection, four actions | 0.457 ms |
+| Enter acknowledgement, 41 submissions | 14.992 ms |
+| Legacy Escape to restored screen | 68.380 ms |
+| Kitty Escape to restored screen | 16.796 ms |
+
+The 139-action median was 0.868 ms and p95 was 7.484 ms. One Enter submission exceeded the budget while the CPU component was sampling. The strict job correctly exited 1; **the PR remains a draft and no performance pass is claimed**.
+
+Startup is process-cold with installed dependencies and uncontrolled OS file caches. The latency clock includes delivery of completed native PTY output, excluding emulator paint, compositing and physical display. The system image SHA-256 is `735a5a42e328b2f1890cf5af22fc4457600f09fedcc1031345dd1013eed2ce7e`; the artifact preserves its source/version stamps and raw traces.
+
+## Source diagnostic on the local runner
+
+[Raw source report](performance/source-benchmark.json) · [Summary](performance/source-summary.json) · [Raw terminal captures](performance/source-captures.zip) · [Production and interaction traces](performance/diagnostic-traces.zip).
+
+This separate, uncompiled run also completed five trials per harness and 139 actions: median startup 15.320 s versus Pi 0.469 s, maximum settled/peak RSS 614.570 MiB versus 100.270 MiB, and maximum latency including startup acknowledgement 881.043 ms. Its interaction median was 0.880 ms and maximum 769.154 ms. All four gates failed. These local and CI runs use different machines; their figures are not a controlled before/after speedup comparison.
+
+The native recording and GIF are visual demonstrations. Their deliberate holds, frame delays and playback duration are not latency measurements.

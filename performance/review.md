@@ -1,6 +1,6 @@
 # Performance review
 
-Source: `c09d8bd986e3345f63b011bad67fe67f36b7b178`. The [source report](source-benchmark.json) failed all four gates. The corrected compiled run is pending in [CI](https://github.com/D3MZ/julia-forever-5/actions/runs/46176425218/job/141076151478).
+Source: `c09d8bd986e3345f63b011bad67fe67f36b7b178`. The [source report](source-benchmark.json) failed all four gates. The corrected [compiled run](compiled-benchmark.json) also completed and failed all four gates in [CI](https://github.com/D3MZ/julia-forever-5/actions/runs/46176425218/job/141076151478): 859.471 ms median usable startup, 346.480 MiB maximum settled RSS, 14.992 ms maximum Enter acknowledgement and 68.380 ms overall maximum. Pi measured 369.025 ms startup and 109.066 MiB RSS. The compiled and local source measurements used different runners.
 
 ## Measurement boundary
 

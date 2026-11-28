@@ -1,0 +1,57 @@
+{
+  "source": "fcf6ed35bcc69e097ab2e752927d94e640939acd",
+  "dirty": false,
+  "mode": "compiled system image; no tracing",
+  "startup_trials_per_program": 5,
+  "actions": 139,
+  "startup_usable_median_ms": {
+    "juliaforever": 859.471161,
+    "pi": 369.025188
+  },
+  "maximum_startup_rss_mib": {
+    "juliaforever": 346.48046875,
+    "pi": 109.06640625
+  },
+  "maximum_startup_peak_rss_mib": {
+    "juliaforever": 346.48046875,
+    "pi": 109.19140625
+  },
+  "maximum_latency_including_startup_ms": 68.380171,
+  "production_first_input_ms": {
+    "count": 5,
+    "minimum": 0.433109,
+    "median": 0.445097,
+    "p95": 0.49391,
+    "maximum": 0.49391
+  },
+  "interaction_summary_ms": {
+    "count": 139,
+    "minimum": 0.346652,
+    "median": 0.867761,
+    "p95": 7.483938,
+    "maximum": 68.380171
+  },
+  "submission_ms": {
+    "count": 41,
+    "median": 0.828003,
+    "maximum": 14.991972
+  },
+  "menu_ms": {
+    "count": 4,
+    "median": 0.42811699999999997,
+    "maximum": 0.456685
+  },
+  "acceptance": {
+    "startup_faster_than_pi": false,
+    "resident_memory_less_than_pi": false,
+    "startup_peak_memory_less_than_pi": false,
+    "every_action_under_10ms": false
+  },
+  "machine": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu": "",
+    "logical_cpus": 4
+  },
+  "julia_version": "julia version 1.13.4",
+  "sysimage_sha256": "735a5a42e328b2f1890cf5af22fc4457600f09fedcc1031345dd1013eed2ce7e"
+}
