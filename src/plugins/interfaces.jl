@@ -29,7 +29,15 @@ eventlabel(event::Event) = string(nameof(typeof(event)))
 eventlines(event::Event) = (eventlabel(event), eventtext(event), "")
 plainview(session::Session) = join(Iterators.flatten(eventlines.(session.history)), "\n")
 jsonview(session::Session) = (; session=string(session.id), events=map(event -> (; type=string(nameof(typeof(event))), content=eventtext(event)), session.history))
-terminalview(session::Session; draft="", status="Ready", usage="", queued=String[]) = (; session=session.id, lines=String[Iterators.flatten(eventlines.(session.history))...], streaming="", draft=String(draft), status=String(status), usage=String(usage), queued)
+function terminallines(session::Session)
+    lines = String[]
+    for index in 1:length(session.history)
+        append!(lines, eventlines(session.history[index]))
+    end
+    lines
+end
+
+terminalview(session::Session; draft="", status="Ready", usage="", queued=String[]) = (; session=session.id, lines=terminallines(session), streaming="", draft=String(draft), status=String(status), usage=String(usage), queued)
 presentedview(snapshot) = presentedview(snapshot, Val(isempty(snapshot.queued)))
 presentedview(snapshot, ::Val{true}) = snapshot
 presentedview(snapshot, ::Val{false}) = merge(snapshot, (; lines=[snapshot.lines; collect(Iterators.flatten(eventlines.(UserMessage.(snapshot.queued))))]))

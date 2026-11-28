@@ -77,3 +77,41 @@ end
     @test calls == [(32, 4), (78, 4)]
     close(model.terminal)
 end
+
+@testset "Long conversations preserve Unicode, compaction and scroll position" begin
+    events = Event[UserMessage("Opening café e\u0301界")]
+    for index in 2:96
+        push!(events, isodd(index) ? UserMessage("Question $index") : FinalResponse("Answer $index"))
+    end
+    append!(events, (ContextChanged("Summary café e\u0301界"), ToolRequests((ToolCall(:probe, :measure, (; label="測定")),); content="Inspect counters"), ToolsCompleted((ToolResult(:probe, "測定 42"),)), FinalResponse("Latest completion café e\u0301界")))
+    session = Session(:longunicode, Tuple(events))
+    snapshot = terminalview(session)
+    @test length(session.history) == 100
+    @test snapshot.lines isa Vector{String}
+    @test typeof(snapshot) === typeof(terminalview(Session(:empty)))
+    @test "Opening café e\u0301界" in snapshot.lines
+    @test "Latest completion café e\u0301界" in snapshot.lines
+    @test occursin("Summary café e\u0301界", join(snapshot.lines, '\n'))
+    @test "probe = 測定 42" in snapshot.lines
+
+    model = TerminalModel(Returns(nothing), snapshot; threaded=false)
+    tail = terminalbuffer(model; width=80, height=24)
+    @test Tachikoma.find_text(tail, "Latest completion") !== nothing
+    @test Tachikoma.find_text(tail, "probe =") !== nothing
+    @test model.panes[:longunicode].following
+    Tachikoma.update!(model, Tachikoma.KeyEvent(:home))
+    firstpage = terminalbuffer(model; width=80, height=24)
+    @test Tachikoma.find_text(firstpage, "Opening café") !== nothing
+    @test !model.panes[:longunicode].following
+    Tachikoma.update!(model, Tachikoma.KeyEvent(:end_key))
+    @test Tachikoma.find_text(terminalbuffer(model; width=80, height=24), "Latest completion") !== nothing
+
+    continued = appendhistory(compact(session, "Retain the result λ"), (UserMessage("Continue after compaction"), FinalResponse("Post-compaction reply")))
+    put!(model.inbox, Notice(:longunicode, :continuation, :finished, continued))
+    Tachikoma.pre_render!(model)
+    @test typeof(model.views[:longunicode]) === typeof(snapshot)
+    @test Tachikoma.find_text(terminalbuffer(model; width=80, height=24), "Post-compaction reply") !== nothing
+    @test continued.history[1:100] === session.history
+    @test length(session.history) == 100
+    close(model.terminal)
+end

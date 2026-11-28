@@ -137,12 +137,20 @@ restore(commit::Commit) = appendhistory(commit.previous, commit.events)
 
 Sessions and event tuples are immutable values. Payloads are immutable snapshots by contract. Forking selects context explicitly; it does not mutate the parent. Compaction appends a context event while retaining the complete original journal.
 
-The context projection is ordinary function composition:
+The context projection is the chronological fold of append and reset maps. A local typed accumulator implements the same composition without creating a new nested function type for each history length:
 
 ```julia
-contextmap(event::Event) = history -> (history..., event)
-contextmap(event::ContextChanged) = Returns((UserMessage(event.content),))
-contexthistory(history::Tuple) = ∘(reverse(map(contextmap, history))..., identity)(())
+contextstep!(history::Vector{Event}, event::Event) = push!(history, event)
+contextstep!(history::Vector{Event}, event::ContextChanged) = push!(empty!(history), UserMessage(event.content))
+
+Base.@nospecializeinfer function contexthistory(@nospecialize(history::Tuple))
+    projected = Event[]
+    sizehint!(projected, length(history))
+    for index in 1:length(history)
+        contextstep!(projected, history[index])
+    end
+    Tuple(projected)
+end
 ```
 
 The runtime interprets actions, appends returned events, writes the journal, and publishes notices. Provider deltas are transient notices; complete responses and tool results are committed events. `restore` never re-executes a model or tool.

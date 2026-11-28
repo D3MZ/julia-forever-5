@@ -4,6 +4,8 @@ The terminal uses Tachikoma's widgets, native cell buffers, differential output 
 
 The layout puts component panels beside the transcript on wide terminals and below it on narrow terminals. Transcript wrapping is cached; CPU samples and transcript length use stable UI types. `JULIAFOREVER_REDUCED_MOTION=1` disables feedback animation.
 
+Transcript projection indexes the stable `Session` value into a string vector. Context projection uses a chronological append/reset reduction with inference specialization disabled for the history tuple. Both preserve the immutable session history and avoid compiling a new growing tuple expression or composed function for each conversation length.
+
 References: [Gum](https://github.com/charmbracelet/gum), [Crush](https://github.com/charmbracelet/crush), [Pi](https://github.com/earendil-works/pi), Tachikoma [performance](https://kahliburke.github.io/Tachikoma.jl/v2.6.1/performance) and [recording](https://kahliburke.github.io/Tachikoma.jl/v2.6.1/recording). The implementation is checked against the repository's Tachikoma 2.8.1 dependency.
 
 ## Modify the running harness
@@ -75,7 +77,7 @@ Inspect the wide CPU panel, narrow command menu, replaced renderer and continued
 
 ## Build and measure startup
 
-The optional system image retains Julia's compiler so agents can define new methods after startup. It compiles common input, rendering, output and component paths ahead of launch. Installation and compilation are separate from process-cold startup. The builder defaults `JULIA_IMAGE_THREADS` to one to limit compilation memory; this is independent of the running application's worker count. The [Julia documentation](https://docs.julialang.org/en/v1/manual/environment-variables/#JULIA_IMAGE_THREADS) defines that setting.
+The optional system image retains Julia's compiler so agents can define new methods after startup. It compiles common input, rendering, output and component paths ahead of launch. Installation and compilation are separate from process-cold startup. The builder defaults `JULIA_IMAGE_THREADS` to one and `JULIA_HEAP_SIZE_HINT` to `2G` for its compilation children. These control build resource use independently of the running application; the heap hint is not a hard resident-memory limit. The [Julia documentation](https://docs.julialang.org/en/v1/manual/environment-variables/#JULIA_IMAGE_THREADS) defines those settings.
 
 ```sh
 npm install --prefix /tmp/juliaforever-pi @earendil-works/pi-coding-agent@1.7.0
