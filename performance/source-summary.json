@@ -1,0 +1,39 @@
+{
+  "source": "c09d8bd986e3345f63b011bad67fe67f36b7b178",
+  "dirty": false,
+  "mode": "source; no system image; no tracing",
+  "startup_trials_per_program": 5,
+  "actions": 139,
+  "startup_usable_median_ms": {
+    "juliaforever": 15320.365169,
+    "pi": 469.326584
+  },
+  "maximum_startup_rss_mib": {
+    "juliaforever": 614.5703125,
+    "pi": 100.26953125
+  },
+  "maximum_latency_including_startup_ms": 881.042743,
+  "interaction_summary_ms": {
+    "count": 139,
+    "minimum": 0.385699,
+    "median": 0.88045,
+    "p95": 57.682549,
+    "maximum": 769.153531
+  },
+  "submission_ms": {
+    "count": 41,
+    "median": 0.806761,
+    "maximum": 17.538391
+  },
+  "menu_ms": {
+    "count": 4,
+    "median": 11.5395365,
+    "maximum": 74.662189
+  },
+  "acceptance": {
+    "startup_faster_than_pi": false,
+    "resident_memory_less_than_pi": false,
+    "startup_peak_memory_less_than_pi": false,
+    "every_action_under_10ms": false
+  }
+}

@@ -5,36 +5,36 @@
       "source": "terminal-wide-cpu-live.png",
       "preview": "preview-cpu.png",
       "source_bytes": 2593041,
-      "preview_bytes": 40816,
-      "source_sha256": "b75a37eb1ae63a72038970fdffab302d1debc8e2849dea529a5b8536049e4e31",
-      "preview_sha256": "beee87dc96079b53a4e49f9dd4ef18d5e7d8595f206d21278f3245ce4914e0cd",
+      "preview_bytes": 41569,
+      "source_sha256": "f4fe2a384a0e7755bc9948e2b8f59c397f6fdd989ddc1e098812825346ee392d",
+      "preview_sha256": "439186cd3b413ae5870fa91561609b0d96420ef8e1ac05752405305ffa459dcc",
       "pixels_identical": true
     },
     {
       "source": "terminal-narrow-selection.png",
       "preview": "preview-narrow.png",
       "source_bytes": 999121,
-      "preview_bytes": 39742,
-      "source_sha256": "a5a09c7daac1b75d179b0f740639c6730776d516ed37c390c9f2ced27f13a76b",
-      "preview_sha256": "13f15620a53e3255b566b2b464f659f62f54014674e925e72e21e6261f94a29e",
+      "preview_bytes": 39727,
+      "source_sha256": "0fc6034ac9345fadcc75a35b3d40c334ec3e1a79327cadb732ac0b1bd941ff72",
+      "preview_sha256": "b18318ddef75a73516a2ca358b0c07b6d5ad90237448d77772512e93a7ed9bd9",
       "pixels_identical": true
     },
     {
       "source": "terminal-wide-presentation-replaced.png",
       "preview": "preview-presentation.png",
       "source_bytes": 2593041,
-      "preview_bytes": 76055,
-      "source_sha256": "6ab153a1980631308b914ec697991e0ba2185f9c9e2ca32941f893a8105d69dd",
-      "preview_sha256": "536cf6ac1da4da109cce3bdd04d8af6fe72a2068b6a72b8be2f56b9ede2c3e71",
+      "preview_bytes": 76874,
+      "source_sha256": "f43b9205c66bfa6338c7e928815d6535dd295e60eb7477f859293003761e8a85",
+      "preview_sha256": "070147151c539edb81332a9569f8d249ce5a66848755c0519f94b86ad4c3eba7",
       "pixels_identical": true
     },
     {
       "source": "terminal-wide-new-provider-response.png",
       "preview": "preview-provider.png",
       "source_bytes": 2593041,
-      "preview_bytes": 57860,
-      "source_sha256": "0ec39ecfa31ef1cd798c22e078b6730dc18b55ab3396ffb6c60f9bcaf551c1e7",
-      "preview_sha256": "da37e450a5ba0ded0f5ce8044e55247e23ccad16accb9fd029c6a46ba919a5ad",
+      "preview_bytes": 58685,
+      "source_sha256": "57442eed25af1228d5d6dd6c4ac24b5a417067a3ce00f154dfb5dd490e50cf34",
+      "preview_sha256": "64d37a9505f07781f706425090711b54c236864b94ac0c7715dae147491cab58",
       "pixels_identical": true
     }
   ]

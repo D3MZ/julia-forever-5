@@ -5,15 +5,16 @@ root = pwd()
 push!(LOAD_PATH, joinpath(root, "recording"))
 import FreeTypeAbstraction, ColorTypes
 
-directory = joinpath(root, "evidence", "terminal-c93913f")
+directory = @__DIR__
 report = TOML.parsefile(joinpath(directory, "recording.toml"))
 @assert report["source"] == readchomp(`git -C $root rev-parse HEAD`)
 @assert report["dirty"] == false
 recording = joinpath(directory, "terminal-wide.tach")
 recordinghash = bytes2hex(open(sha256, recording))
-@assert recordinghash == only(filter(item -> item["file"] == "terminal-wide.tach", report["recordings"]))["sha256"]
+recordingmetadata = only(filter(item -> item["file"] == "terminal-wide.tach", report["recordings"]))
+@assert recordinghash == recordingmetadata["sha256"]
 width, height, cells, timestamps, pixels = Tachikoma.load_tach(recording)
-@assert length(cells) == length(timestamps) == 246
+@assert length(cells) == length(timestamps) == recordingmetadata["frames"]
 font = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 output = joinpath(directory, "terminal-wide.gif")
 println("Exporting all $(length(cells)) native frames at $(width * 10) × $(height * 20) pixels")
