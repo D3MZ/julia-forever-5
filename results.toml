@@ -1,6 +1,6 @@
 julia = "1.13.4"
-schema = 1
-source = "a5badebbbbce671d87ad345c10ed7a72e3c773e2"
+schema = 2
+source = "fea30276d6a55f6f5cf0ec07f7ae91df8f6a908e"
 threads = 4
 
 [[checks]]
@@ -140,6 +140,214 @@ requires = ""
 name = "cli"
 provides = "Service{:cli}"
 requires = ""
+
+[[contracts]]
+detail = "The real tools write and read a file, list its directory, find its second line, and execute a shell command."
+expected = "pass"
+id = "workspace-effects"
+method = "executed"
+name = "Filesystem and shell tools"
+roles = ["tools", "files", "shell"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "Successive Julia tool calls share one session workspace; another session cannot see its bindings."
+expected = "pass"
+id = "session-code"
+method = "executed"
+name = "Persistent session code mode"
+roles = ["tools", "code"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "A discovered SKILL.md becomes system context; streamed deltas and committed tool results reach the next provider request."
+expected = "pass"
+id = "context-streaming"
+method = "executed"
+name = "Skills and streamed inference"
+roles = ["skills", "context", "provider"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "Usage accumulates all four model replies; cost remains unspecified until explicit input, cached, and output prices are supplied."
+expected = "pass"
+id = "reported-usage"
+method = "executed"
+name = "Provider usage and explicit prices"
+roles = ["provider", "usage"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "An independently opened journal restores the complete session; later commits preserve the existing file bytes."
+expected = "pass"
+id = "journal-restore"
+method = "executed"
+name = "Disk journal and restoration"
+roles = ["journal"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "Compaction appends a context marker. Request projection uses the summary while the original journal events remain intact."
+expected = "pass"
+id = "context-compaction"
+method = "executed"
+name = "Compaction preserves original history"
+roles = ["context", "journal"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "A new ToolSpec routes an Invocation to an added plugin slot; the unchanged core commits its result and completes the run."
+expected = "pass"
+id = "tool-extension"
+method = "executed"
+name = "Additional capability without core edits"
+roles = ["tools", "provider", "kernel"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "An agent starts a child with an explicit one-event prefix, lists its task, and retrieves its final value through the public tool API; child events stay in the child's history."
+expected = "pass"
+id = "child-results"
+method = "executed"
+name = "Spawn, status, and explicit result retrieval"
+roles = ["spawn", "tools", "kernel"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "Omitting through starts an independent conversation; the child does not inherit the parent's in-progress tool call."
+expected = "pass"
+id = "child-context"
+method = "executed"
+name = "Child context is explicitly selected"
+roles = ["spawn", "context", "kernel"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "A TOML profile and explicit override configure a live host; slash commands fork, select skills/model, switch, restore, and compact sessions."
+expected = "pass"
+id = "host-commands"
+method = "executed"
+name = "Profiles, commands, and history selection"
+roles = ["configuration", "commands", "skills", "journal"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "Terminal, plain text, and JSON views project the same committed history; command completion and key mapping remain separate policies."
+expected = "pass"
+id = "history-projections"
+method = "executed"
+name = "Independent presentation projections"
+roles = ["terminal", "web", "cli", "commands", "keybindings"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "The pure limit policy stops after one model reply, before executing its requested external tool."
+expected = "pass"
+id = "execution-limits"
+method = "executed"
+name = "Limits stop at action boundaries"
+roles = ["limits", "policy", "tools", "kernel"]
+source = "test/scenarios.jl"
+status = "pass"
+[[contracts]]
+detail = "512 coordinated reader/writer rounds produced 0 mixed-generation captures. Concurrency coverage is limited to this scheduling sample."
+expected = "pass"
+id = "coherent-profile"
+method = "executed"
+name = "Concurrent profile capture preserves a complete registry generation"
+roles = ["Components", "kernel"]
+source = "test/contracts.jl"
+status = "pass"
+[[contracts]]
+detail = "Gated active, queued, and subsequent runs returned original, original, replacement respectively; the same-session history contains 6 events."
+expected = "pass"
+id = "run-profile-pinning"
+method = "executed"
+name = "Active and queued runs retain their submitted profile"
+roles = ["provider", "kernel"]
+source = "test/contracts.jl"
+status = "pass"
+[[contracts]]
+detail = "A child stopped during a gated tool finished with ToolsCompleted; a later parent retrieved status=stopped, response=nothing, and 3 history events through agentresult. The outcome also passed through the provider JSON encoder."
+expected = "pass"
+id = "stopped-child-result"
+method = "executed"
+name = "A stopped child exposes its outcome without requiring a final response"
+roles = ["spawn", "tools", "kernel"]
+source = "test/contracts.jl"
+status = "pass"
+[[contracts]]
+detail = "The replacement parser accepted /assist=true; terminal completion discovered it=false. Completion still reads the fixed built-in command vocabulary."
+expected = "fail"
+id = "command-discovery"
+method = "executed"
+name = "Terminal completion discovers accepted replacement commands"
+roles = ["commands", "terminal"]
+source = "test/contracts.jl"
+status = "fail"
+[[contracts]]
+detail = "The rendered terminal showed the remapped shortcut correctly=true; hint text contains Ctrl+Z stop=true. Ctrl+X produced 0 submissions and Ctrl+Z submitted /cancel."
+expected = "pass"
+id = "effective-key-hints"
+method = "executed"
+name = "Displayed shortcuts and dispatch use the same effective bindings"
+roles = ["keybindings", "terminal"]
+source = "test/contracts.jl"
+status = "pass"
+[[contracts]]
+detail = "After unregistering the wrapper, its captured IOBuffer remained open=true. The probe closed it explicitly; components(plugins) installs a no-op shutdown callback."
+expected = "boundary"
+id = "callback-resource-ownership"
+method = "executed"
+name = "Callback wrappers leave resource ownership with the caller"
+roles = ["Components", "kernel"]
+source = "src/components.jl"
+status = "boundary"
+[[contracts]]
+detail = "publish calls the logging callback before emitting each notice. The contract does not isolate runs from a slow or failing logger."
+expected = "boundary"
+id = "synchronous-logging"
+method = "source-review"
+name = "Notice logging executes synchronously"
+roles = ["logging", "kernel"]
+source = "src/run.jl"
+status = "boundary"
+[[contracts]]
+detail = "A run retains callable references. No ownership count postpones a separately managed service's teardown; resource acquisition, cleanup, and quiescence remain explicit responsibilities."
+expected = "boundary"
+id = "captured-resource-lifetime"
+method = "source-review"
+name = "Captured profiles do not lease external resources"
+roles = ["Components", "kernel"]
+source = "src/components.jl"
+status = "boundary"
+[[contracts]]
+detail = "Each adapter consumes its supplied Channel. Independent observers of one host require an explicit fan-out; sharing one queue does not provide broadcast delivery."
+expected = "boundary"
+id = "shared-event-consumer"
+method = "source-review"
+name = "A supplied event channel has one consuming interface"
+roles = ["terminal", "web", "cli"]
+source = "src/plugins/interfaces.jl"
+status = "boundary"
+[[contracts]]
+detail = "Payloads must obey the immutable-snapshot contract. These checks do not establish isolation from plugins that mutate captured objects, globals, or external resources."
+expected = "untested"
+id = "adversarial-state-isolation"
+method = "unverified"
+name = "Adversarial shared-state isolation is unverified"
+roles = ["kernel", "context", "journal"]
+source = "src/core.jl"
+status = "untested"
+[[contracts]]
+detail = "The executed scenarios cover specific contracts and combinations. Neither this report nor the callback replacement matrix proves every functional requirement independent under every valid implementation."
+expected = "untested"
+id = "all-functional-influences"
+method = "unverified"
+name = "Exhaustive functional influence and substitution coverage is unverified"
+roles = ["policy", "context", "provider", "authentication", "tools", "code", "files", "shell", "journal", "logging", "skills", "spawn", "usage", "limits", "configuration", "keybindings", "commands", "terminal", "web", "cli"]
+source = "test/scenarios.jl"
+status = "untested"
 
 [matrix]
 labels = ["policy", "context", "provider", "authentication", "tools", "code", "files", "shell", "journal", "logging", "skills", "spawn", "usage", "limits", "configuration", "keybindings", "commands", "terminal", "web", "cli"]
