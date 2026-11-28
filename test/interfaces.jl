@@ -126,7 +126,7 @@ end
 @testset "Tachikoma owns its view mutations" begin
     submitted = String[]
     initial = Session(:interface)
-    model = TerminalModel(text -> (push!(submitted, text); "Accepted"), initial)
+    model = TerminalModel(text -> (push!(submitted, text); "Accepted"), initial; threaded=false)
     Tachikoma.update!(model, Tachikoma.KeyEvent('x'))
     Tachikoma.update!(model, Tachikoma.KeyEvent(:enter))
     @test submitted == ["x"]
@@ -136,7 +136,7 @@ end
     put!(model.inbox, Notice(:interface, :ui, :commit, commit))
     put!(model.inbox, Notice(:interface, :ui, :delta, StreamDelta(:text, "First ")))
     put!(model.inbox, Notice(:interface, :ui, :delta, StreamDelta(:text, "second")))
-    @test model.views[:interface].lines === ()
+    @test isempty(model.views[:interface].lines)
     Tachikoma.pre_render!(model)
     @test model.views[:interface].streaming == "First second"
     @test model.views[:interface].status == "Streaming"
@@ -192,7 +192,7 @@ end
     put!(release, true)
     finished = fetch(handle)
     notices = collect(handle.events)
-    map(_ -> take!(wakes), notices)
+    map(_ -> take!(wakes), 1:(length(notices) + 1))
     Tachikoma.pre_render!(model)
     @test last(finished.history).content == "Complete"
     @test model.views[:responsive].status == "Complete"

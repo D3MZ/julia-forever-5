@@ -1,9 +1,18 @@
 struct Host
     state::Base.Lockable{Base.RefValue{NamedTuple},ReentrantLock}
     events::Channel{Notice}
+    runtime::Components.Runtime
+    terminal::Union{Nothing,TerminalControl}
 end
 
-Host(agent::AgentSpec=AgentSpec(); session=Session(:main)) = Host(Base.Lockable(Ref{NamedTuple}((; agent, active=session.id, sessions=NamedTuple{(session.id,)}((session,)), runs=(;), pending=(;)))), Channel{Notice}(Inf))
+function Host(agent::AgentSpec=AgentSpec(); session=Session(:main), terminal=nothing)
+    runtime = Components.Runtime()
+    agent = AgentSpec(ownedplugins(agent.plugins, runtime), agent.settings)
+    Components.register!(runtime, components(agent.plugins)...)
+    host = Host(Base.Lockable(Ref{NamedTuple}((; agent, active=session.id, sessions=NamedTuple{(session.id,)}((session,)), runs=(;), pending=(;)))), Channel{Notice}(Inf), runtime, terminal)
+    bindworkspace!(agent.plugins.code, (; host, runtime, terminal))
+    host
+end
 hoststate(host::Host) = lock(values -> values[], host.state)
 activesession(host::Host) = lock(value -> getproperty(value[].sessions, value[].active), host.state)
 
@@ -14,8 +23,35 @@ function updatehost(host::Host, change)
 end
 
 function install!(host::Host, agent::AgentSpec)
-    updatehost(host, state -> merge(state, (; agent)))
+    agent = AgentSpec(ownedplugins(agent.plugins, host.runtime), agent.settings)
+    lock(host.state) do value
+        Components.reconfigure!(host.runtime, components(agent.plugins); remove=Tuple(((), name) for name in keys(value[].agent.plugins)))
+        bindworkspace!(agent.plugins.code, (; host, runtime=host.runtime, terminal=host.terminal))
+        value[] = merge(value[], (; agent))
+    end
     agent
+end
+
+function install!(host::Host, changes::NamedTuple)
+    lock(host.state) do value
+        agent = value[].agent
+        proposed = ownedplugins(changes, host.runtime)
+        Components.reconfigure!(host.runtime, components(proposed); remove=Tuple(((), name) for name in keys(proposed) ∩ keys(agent.plugins)))
+        plugins = pluginvalues(host.runtime, keys(merge(agent.plugins, proposed)))
+        bindworkspace!(plugins.code, (; host, runtime=host.runtime, terminal=host.terminal))
+        value[] = merge(value[], (; agent=AgentSpec(plugins, agent.settings)))
+        value[].agent
+    end
+end
+
+function install!(host::Host)
+    updatehost(host, state -> begin
+        resolved = pluginvalues(host.runtime, keys(state.agent.plugins))
+        plugins = ownedplugins(resolved, host.runtime)
+        plugins.code === resolved.code || Components.replace!(host.runtime, only(components((; code=plugins.code))))
+        bindworkspace!(plugins.code, (; host, runtime=host.runtime, terminal=host.terminal))
+        merge(state, (; agent=AgentSpec(plugins, state.agent.settings)))
+    end).agent
 end
 
 remember(host::Host, notice::Notice) = remember(host, Val(notice.kind), notice.value)
@@ -41,6 +77,8 @@ function submit(host::Host, text::AbstractString)
     parsed = Base.invokelatest(hoststate(host).agent.plugins.commands, text)
     Base.invokelatest(dispatchcommand, host, Val(parsed.name), parsed.argument)
 end
+
+(host::Host)(text::AbstractString) = submit(host, text)
 
 function submit(host::Host, event::Event)
     lock(host.state) do value

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+executable=${JULIA:-julia}
+threads=${JULIAFOREVER_THREADS:-4,1}
+extension=so
+[ "$(uname -s)" != Darwin ] || extension=dylib
+image=${JULIAFOREVER_SYSIMAGE:-"$root/build/juliaforever.$extension"}
+stamp="$(dirname -- "$image")/juliaforever.sources"
+version="$(dirname -- "$image")/juliaforever.version"
+if [ -f "$image" ] && [ -f "$stamp" ] && [ -f "$version" ]; then
+    if [ "$("$executable" --version)" = "$(cat "$version")" ] && (cd "$root" && shasum -a 256 --check "$stamp" >/dev/null 2>&1); then
+        exec "$executable" --startup-file=no --project="$root" --threads="$threads" --sysimage="$image" "$root/bin/juliaforever.jl" "$@"
+    fi
+fi
+exec "$executable" --startup-file=no --project="$root" --threads="$threads" "$root/bin/juliaforever.jl" "$@"

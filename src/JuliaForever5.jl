@@ -10,6 +10,7 @@ export Model, Authentication, authheaders, provider, requestbody, requesturl, re
 export context, contexthistory, spawnplan, usage, limits, toolplan, toolcatalog, basetools, FileTools, ShellTools, CodeMode
 export Journal, MemoryJournal, Skill, discoverskills, loadskills, configuration, readconfig, baseplugins, defaultsettings, configuredagent
 export Host, hoststate, activesession, install!, submit, command, commandcompletions, keybindings, keycommand, terminalview, plainview, jsonview, TerminalModel, launchterminal, launchcli, serveweb, terminalbuffer, renderterminal
+export TerminalTheme, TerminalPresentation, TerminalControl, TerminalPanel, terminalprofile, terminalrender, terminalinput!, cpucomponent, bindworkspace!
 
 include("core.jl")
 include("run.jl")

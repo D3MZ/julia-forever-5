@@ -48,9 +48,27 @@ end
 
 struct CodeMode
     workspaces::Base.Lockable{Dict{Symbol,Base.Lockable{Module,ReentrantLock}},ReentrantLock}
+    bindings::Base.Lockable{Base.RefValue{NamedTuple},ReentrantLock}
 end
 
-CodeMode() = CodeMode(Base.Lockable(Dict{Symbol,Base.Lockable{Module,ReentrantLock}}()))
+CodeMode(; bindings=(;)) = CodeMode(Base.Lockable(Dict{Symbol,Base.Lockable{Module,ReentrantLock}}()), Base.Lockable(Ref{NamedTuple}(bindings)))
+
+ownedcode(code, runtime) = code
+
+function ownedcode(code::CodeMode, runtime)
+    lock(code.bindings) do bindings
+        ownedcode(code, bindings, runtime, Val(get(bindings[], :runtime, runtime) === runtime))
+    end
+end
+
+ownedcode(code, bindings, runtime, ::Val{true}) = (bindings[] = merge(bindings[], (; runtime)); code)
+ownedcode(code, bindings, runtime, ::Val{false}) = CodeMode(; bindings=merge(Base.structdiff(bindings[], (; host=nothing, runtime=nothing, terminal=nothing)), (; runtime)))
+ownedslot(::Val, value, runtime) = value
+ownedslot(::Val{:code}, value, runtime) = ownedcode(value, runtime)
+ownedplugins(plugins::NamedTuple, runtime) = NamedTuple{keys(plugins)}(map((name, value) -> ownedslot(Val(name), value, runtime), keys(plugins), values(plugins)))
+
+bindworkspace!(code, bindings::NamedTuple) = code
+bindworkspace!(code::CodeMode, bindings::NamedTuple) = lock(values -> values[] = merge(values[], bindings), code.bindings)
 
 function (code::CodeMode)(request)
     workspace = lock(code.workspaces) do workspaces
@@ -59,6 +77,8 @@ function (code::CodeMode)(request)
         end
     end
     lock(workspace) do scope
+        bindings = lock(values -> values[], code.bindings)
+        foreach(pair -> Core.eval(scope, Expr(:(=), first(pair), QuoteNode(last(pair)))), pairs(bindings))
         value = Core.eval(scope, Meta.parseall(request.arguments.code))
         sprint(show, MIME"text/plain"(), value)
     end

@@ -42,7 +42,7 @@ D_{ij} &= [\mathrm{owner}(FR_i)=P_j], & D &= I_{20}
 \end{aligned}
 ```
 
-The FRs below describe independently replaceable implementation choices with the shared kernel and event contracts fixed. Every base Components declaration has `requires=()`. Plugins receive ordinary values; none receives the registry or calls another plugin.
+The FRs below describe independently replaceable implementation choices with the shared kernel and event contracts fixed. Every base Components declaration has `requires=()`. Execution plugins receive ordinary values. The Julia workspace is an explicit mutation boundary: its `host`, `runtime`, and `terminal` capabilities let generated code install component changes.
 
 | # | Functional requirement | Plugin / design parameter | Implemented behavior |
 |---:|---|---|---|
@@ -102,7 +102,9 @@ updated = AgentSpec(pluginvalues(runtime, keys(plugins)), settings)
 install!(host, updated)
 ```
 
-Installation replaces the host's profile atomically. Subsequent host submissions capture the installed profile; running and already-queued runs retain theirs. Children inherit their spawning run's profile. No registry lookup occurs inside a plugin.
+Installation replaces the host's profile atomically. Subsequent host submissions capture the installed profile; running and already-queued runs retain theirs. Children inherit their spawning run's profile. Ordinary execution callbacks receive that captured profile without a registry lookup.
+
+`pluginvalues` reads the complete profile under one registry lock. A shared `AgentSpec` gives each `Host` an isolated persistent Julia workspace, including when both use the session name `:main`. Bind additional workspace values through `hoststate(host).agent.plugins.code`. Installing another host's CodeMode returns the effective profile with an isolated workspace.
 
 ```math
 P_r=P_{\mathrm{caller}}(t_{\mathrm{submit}}),\qquad
@@ -197,15 +199,20 @@ export JULIAFOREVER_MODEL='YOUR_MODEL_ID'
 julia --project --threads=auto,1 bin/juliaforever.jl
 ```
 
+The terminal uses a Gum-inspired neon palette, a keyboard command palette, immediate submission echo, and component panels. POSIX input and output wake rendering through a channel; the screen stays still when idle. Feedback lasts 120 ms and can be disabled with `JULIAFOREVER_REDUCED_MOTION=1`.
+
+See [live terminal components and performance evidence](docs/terminal.md) for the CPU-monitor proof, native recordings, strict latency tests, and the compiled launcher. Performance targets are gates; a failed or missing measurement is not a pass.
+
 Select `JULIAFOREVER_PROTOCOL=chat`, `responses`, `anthropic`, or `gemini`. Endpoints are API roots, such as `https://api.openai.com/v1`. OpenAI-compatible services use the `chat` protocol with a different endpoint and credential source.
 
 A TOML profile is provided in [`examples/profile.toml`](examples/profile.toml):
 
 ```julia
 agent = configuredagent("examples/profile.toml")
-host = Host(agent)
+terminal = TerminalControl()
+host = Host(agent; terminal)
 bindings = agent.plugins.keybindings(agent.settings.keys)
-agent.plugins.terminal(text -> submit(host, text), activesession(host); bindings, events=host.events)
+agent.plugins.terminal(host, activesession(host); bindings, events=host.events, terminal)
 ```
 
 Other entry points:
