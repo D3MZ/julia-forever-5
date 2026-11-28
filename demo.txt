@@ -8,7 +8,8 @@ PASS  Independent plugin replacement: All 20 base Components have no service dep
 PASS  Independent plugin removal: Unregistering logging preserves every unrelated plugin instance; no derived agent or interpreter component is rebuilt.
 PASS  Additional capability without core edits: A new ToolSpec routes an Invocation to an added plugin slot; the unchanged core commits its result and completes the run.
 PASS  Spawn, status, and explicit result retrieval: An agent starts a child with an explicit one-event prefix, lists its task, and retrieves its final value through the public tool API; child events stay in the child's history.
+PASS  Child context is explicitly selected: Omitting through starts an independent conversation; the child does not inherit the parent's in-progress tool call.
 PASS  Profiles, commands, and history selection: A TOML profile and explicit override configure a live host; slash commands fork, select skills/model, switch, restore, and compact sessions.
 PASS  Independent presentation projections: Terminal, plain text, and JSON views project the same committed history; command completion and key mapping remain separate policies.
 PASS  Limits stop at action boundaries: The pure limit policy stops after one model reply, before executing its requested external tool.
-Recorded 32 events in evidence/results.toml
+Recorded 40 events in evidence/results.toml

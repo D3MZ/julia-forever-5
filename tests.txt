@@ -1,17 +1,17 @@
   Installing known registries into `~/.julia`
        Added `General` registry to ~/.julia/registries
      Cloning git-repo `https://github.com/D3MZ/Components.jl`
-   Installed CodecZlib ────────── v0.7.9
-   Installed URIs ─────────────── v1.7.3
    Installed StructUtils ──────── v2.12.1
+   Installed URIs ─────────────── v1.7.3
+   Installed CodecZstd ────────── v0.8.7
    Installed TranscodingStreams ─ v0.11.3
    Installed PrecompileTools ──── v1.4.0
+   Installed CodecZlib ────────── v0.7.9
    Installed HTTP ─────────────── v2.16.0
    Installed EnumX ────────────── v1.0.7
-   Installed Parsers ──────────── v3.0.6
-   Installed CodecZstd ────────── v0.8.7
-   Installed JSON ─────────────── v1.13.4
    Installed Preferences ──────── v1.6.1
+   Installed Parsers ──────────── v3.0.6
+   Installed JSON ─────────────── v1.13.4
    Installed Tachikoma ────────── v2.8.1
    Installed Reseau ───────────── v1.7.1
     Updating `~/work/julia-forever-5/julia-forever-5/Project.toml`
@@ -75,25 +75,25 @@
   [8e850ede] + nghttp2_jll v1.70.0+0
   [3f19e933] + p7zip_jll v17.8.5+0
 Precompiling packages...
+   0.6 s  ✓ Components
    0.6 s  ✓ EnumX
-   0.7 s  ✓ Components
-   0.9 s  ✓ URIs
-   0.9 s  ✓ TranscodingStreams
-   0.5 s  ✓ CodecZlib
+   0.8 s  ✓ URIs
+   1.0 s  ✓ TranscodingStreams
    0.9 s  ✓ Preferences
-   1.0 s  ✓ CodecZstd
-   2.1 s  ✓ StructUtils
+   0.6 s  ✓ CodecZlib
+   1.9 s  ✓ StructUtils
    0.6 s  ✓ PrecompileTools
-   9.4 s  ✓ Tachikoma
-  26.9 s  ✓ Parsers
-  37.6 s  ✓ Reseau
-  17.1 s  ✓ JSON
+   1.0 s  ✓ CodecZstd
+   9.3 s  ✓ Tachikoma
+  26.5 s  ✓ Parsers
+  38.7 s  ✓ Reseau
+  20.2 s  ✓ JSON
    0.5 s  ✓ JSON → JSONSerializationExt
-  56.4 s  ✓ HTTP
+  59.3 s  ✓ HTTP
    1.8 s  ✓ JuliaForever5
-  16 dependencies successfully precompiled in 98 seconds. 32 already precompiled.
+  16 dependencies successfully precompiled in 102 seconds. 32 already precompiled.
      Testing JuliaForever5
-      Status `/tmp/jl_Gy6HAq/Project.toml`
+      Status `/tmp/jl_O5YSjK/Project.toml`
   [1f1b981e] Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
   [cd3eb016] HTTP v2.16.0
   [682c06a0] JSON v1.13.4
@@ -103,7 +103,7 @@ Precompiling packages...
   [9e88b42a] Serialization v1.11.0
   [fa267f1f] TOML v1.0.3
   [8dfed614] Test v1.11.0
-      Status `/tmp/jl_Gy6HAq/Manifest.toml`
+      Status `/tmp/jl_O5YSjK/Manifest.toml`
   [944b1d66] CodecZlib v0.7.9
   [6b39b394] CodecZstd v0.8.7
   [1f1b981e] Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
@@ -159,25 +159,25 @@ Precompiling packages...
   [3f19e933] p7zip_jll v17.8.5+0
      Testing Running tests...
 Test Summary:          | Pass  Total   Time
-Full harness scenarios |   13     13  43.7s
+Full harness scenarios |   14     14  49.7s
 Test Summary:                                       | Pass  Total   Time
-Provider protocols preserve tool and native history |   57     57  12.7s
+Provider protocols preserve tool and native history |   57     57  12.9s
 Test Summary:              | Pass  Total  Time
 Independent authentication |    5      5  0.1s
 Test Summary:             | Pass  Total  Time
-Actual HTTP SSE transport |    5      5  5.7s
+Actual HTTP SSE transport |    5      5  5.8s
 Test Summary:                  | Pass  Total  Time
-Input and presentation plugins |   20     20  2.3s
+Input and presentation plugins |   20     20  2.4s
 Test Summary:                     | Pass  Total  Time
 Tachikoma owns its view mutations |   13     13  0.6s
 Test Summary:                                           | Pass  Total  Time
 Transcript follows output and supports native scrolling |    5      5  0.5s
 Test Summary:                                   | Pass  Total  Time
-UI remains responsive while a native task waits |    9      9  1.4s
+UI remains responsive while a native task waits |    9      9  1.5s
 Test Summary:                  | Pass  Total  Time
 HTTP command and run endpoints |    5      5  2.8s
 Test Summary:                                     | Pass  Total  Time
-One waiting provider does not block another agent |    3      3  0.8s
+One waiting provider does not block another agent |    3      3  0.9s
 Test Summary:                                        | Pass  Total  Time
 Tool batch starts all tasks and preserves call order |    3      3  1.2s
 Test Summary:                                                        | Pass  Total  Time
@@ -185,11 +185,11 @@ Spawning returns before child completion and cancellation propagates |    8     
 Test Summary:                                           | Pass  Total  Time
 Same-session host submissions queue inside worker tasks |    6      6  1.3s
 Test Summary:                            | Pass  Total  Time
-Compaction queues between complete turns |    8      8  1.4s
+Compaction queues between complete turns |    8      8  1.5s
 Test Summary:                          | Pass  Total  Time
 Resume discards a completed stale tail |    4      4  0.3s
 Test Summary:                               | Pass  Total  Time
 Resume retains an unfinished session writer |    5      5  1.0s
 Test Summary:                                          | Pass  Total  Time
-Cancellation stops the executing run and queued inputs |    6      6  1.5s
+Cancellation stops the executing run and queued inputs |    6      6  1.4s
      Testing JuliaForever5 tests passed 

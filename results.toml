@@ -1,6 +1,6 @@
 julia = "1.13.4"
 schema = 1
-source = "3a713612bedb73b3ec1ae2837976aca880d59ef8"
+source = "c75cfd6511b137ea0925cd073bed382e5a6b3d7f"
 threads = 4
 
 [[checks]]
@@ -42,6 +42,10 @@ passed = true
 [[checks]]
 detail = "An agent starts a child with an explicit one-event prefix, lists its task, and retrieves its final value through the public tool API; child events stay in the child's history."
 name = "Spawn, status, and explicit result retrieval"
+passed = true
+[[checks]]
+detail = "Omitting through starts an independent conversation; the child does not inherit the parent's in-progress tool call."
+name = "Child context is explicitly selected"
 passed = true
 [[checks]]
 detail = "A TOML profile and explicit override configure a live host; slash commands fork, select skills/model, switch, restore, and compact sessions."
@@ -249,6 +253,38 @@ session = "worker"
 content = "Child result"
 event = "FinalResponse"
 session = "worker"
+[[trace]]
+content = "freshparent"
+event = "UserMessage"
+session = "freshparent"
+[[trace]]
+content = "spawned: spawn(name = \"freshworker\", prompt = \"child\")"
+event = "ToolRequests"
+session = "freshparent"
+[[trace]]
+content = "spawned = (run = \"freshworker\", session = \"freshworker\")"
+event = "ToolsCompleted"
+session = "freshparent"
+[[trace]]
+content = "retrieved: agentresult(name = \"freshworker\",); listed: agentsNamedTuple()"
+event = "ToolRequests"
+session = "freshparent"
+[[trace]]
+content = "retrieved = (session = \"freshworker\", response = \"Child result\"); listed = ((run = \"freshworker\", done = true),)"
+event = "ToolsCompleted"
+session = "freshparent"
+[[trace]]
+content = "Child result"
+event = "FinalResponse"
+session = "freshparent"
+[[trace]]
+content = "child"
+event = "UserMessage"
+session = "freshworker"
+[[trace]]
+content = "Child result"
+event = "FinalResponse"
+session = "freshworker"
 [[trace]]
 content = "A complete turn"
 event = "UserMessage"
