@@ -1,0 +1,41 @@
+{
+  "pillow": "13.0.0",
+  "previews": [
+    {
+      "source": "terminal-wide-cpu-live.png",
+      "preview": "preview-cpu.png",
+      "source_bytes": 2593041,
+      "preview_bytes": 41196,
+      "source_sha256": "7cee2a12c5e041fbc642715d1c534a4039578aa1059241757accdc40a810618b",
+      "preview_sha256": "08bf0c1b34fc3f01499bd3bfed1831e3cabd8c6cf9f9e583320b148f0f4fdcdf",
+      "pixels_identical": true
+    },
+    {
+      "source": "terminal-narrow-selection.png",
+      "preview": "preview-narrow.png",
+      "source_bytes": 999121,
+      "preview_bytes": 39632,
+      "source_sha256": "a60acd41f8504e7fb25bd71ce542775ab2af2a5009f13061dca93e2bc7a3e525",
+      "preview_sha256": "30cdf38ecce6f22424d70bee7cf26e34bc5cf36d9686459e99eb8da608cee5a6",
+      "pixels_identical": true
+    },
+    {
+      "source": "terminal-wide-presentation-replaced.png",
+      "preview": "preview-presentation.png",
+      "source_bytes": 2593041,
+      "preview_bytes": 76055,
+      "source_sha256": "6ab153a1980631308b914ec697991e0ba2185f9c9e2ca32941f893a8105d69dd",
+      "preview_sha256": "536cf6ac1da4da109cce3bdd04d8af6fe72a2068b6a72b8be2f56b9ede2c3e71",
+      "pixels_identical": true
+    },
+    {
+      "source": "terminal-wide-new-provider-response.png",
+      "preview": "preview-provider.png",
+      "source_bytes": 2593041,
+      "preview_bytes": 57860,
+      "source_sha256": "0ec39ecfa31ef1cd798c22e078b6730dc18b55ab3396ffb6c60f9bcaf551c1e7",
+      "preview_sha256": "da37e450a5ba0ded0f5ce8044e55247e23ccad16accb9fd029c6a46ba919a5ad",
+      "pixels_identical": true
+    }
+  ]
+}
