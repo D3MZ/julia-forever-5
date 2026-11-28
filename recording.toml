@@ -1,4 +1,4 @@
-source = "e6b0e29f7dd13f91f54640c256c211efcbdea807"
+source = "c93913f61a501a6656745a5d57e51aeba73a8b2f"
 timing = "Native recorder wall-clock timestamps include scripted milestone holds; latency acceptance is measured separately through a PTY and excludes these holds"
 scripted_hold_seconds = 0.15
 tachikoma = "2.8.1"
@@ -10,7 +10,7 @@ schema = 1
 
 [[steps]]
 height = 36
-seconds = 2.442095994949341
+seconds = 2.1475799083709717
 label = "ready"
 recording = "terminal-wide.tach"
 panels = []
@@ -21,7 +21,7 @@ status = "Ready"
 frame = 1
 [[steps]]
 height = 36
-seconds = 2.859837055206299
+seconds = 2.5081870555877686
 label = "commands"
 recording = "terminal-wide.tach"
 panels = []
@@ -32,7 +32,7 @@ status = "Ready"
 frame = 2
 [[steps]]
 height = 36
-seconds = 3.023935079574585
+seconds = 2.6720240116119385
 label = "menu-selection"
 recording = "terminal-wide.tach"
 panels = []
@@ -43,18 +43,18 @@ status = "Ready"
 frame = 3
 [[steps]]
 height = 36
-seconds = 3.39827299118042
+seconds = 3.011612892150879
 label = "menu-accepted"
 recording = "terminal-wide.tach"
 panels = []
-bytes = 684
+bytes = 1617
 width = 120
 selected = "main"
 status = "Ready"
 frame = 4
 [[steps]]
 height = 36
-seconds = 3.5500011444091797
+seconds = 3.1634390354156494
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -65,7 +65,7 @@ status = "Ready"
 frame = 5
 [[steps]]
 height = 36
-seconds = 3.5503151416778564
+seconds = 3.163749933242798
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -76,7 +76,7 @@ status = "Ready"
 frame = 6
 [[steps]]
 height = 36
-seconds = 3.550575017929077
+seconds = 3.1639890670776367
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -87,7 +87,7 @@ status = "Ready"
 frame = 7
 [[steps]]
 height = 36
-seconds = 3.5508060455322266
+seconds = 3.1642138957977295
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -98,7 +98,7 @@ status = "Ready"
 frame = 8
 [[steps]]
 height = 36
-seconds = 3.5510361194610596
+seconds = 3.164491891860962
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -109,7 +109,7 @@ status = "Ready"
 frame = 9
 [[steps]]
 height = 36
-seconds = 3.5512821674346924
+seconds = 3.164785861968994
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -120,7 +120,7 @@ status = "Ready"
 frame = 10
 [[steps]]
 height = 36
-seconds = 3.5515642166137695
+seconds = 3.1650679111480713
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -131,7 +131,7 @@ status = "Ready"
 frame = 11
 [[steps]]
 height = 36
-seconds = 3.5518100261688232
+seconds = 3.1653590202331543
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -142,7 +142,7 @@ status = "Ready"
 frame = 12
 [[steps]]
 height = 36
-seconds = 3.5520291328430176
+seconds = 3.1656088829040527
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -153,7 +153,7 @@ status = "Ready"
 frame = 13
 [[steps]]
 height = 36
-seconds = 3.552239179611206
+seconds = 3.1658480167388916
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -164,7 +164,7 @@ status = "Ready"
 frame = 14
 [[steps]]
 height = 36
-seconds = 3.5524420738220215
+seconds = 3.166049003601074
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -175,7 +175,7 @@ status = "Ready"
 frame = 15
 [[steps]]
 height = 36
-seconds = 3.552666187286377
+seconds = 3.1662509441375732
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -186,7 +186,7 @@ status = "Ready"
 frame = 16
 [[steps]]
 height = 36
-seconds = 3.552870988845825
+seconds = 3.1664788722991943
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -197,7 +197,7 @@ status = "Ready"
 frame = 17
 [[steps]]
 height = 36
-seconds = 3.553089141845703
+seconds = 3.166728973388672
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -208,7 +208,7 @@ status = "Ready"
 frame = 18
 [[steps]]
 height = 36
-seconds = 3.553292989730835
+seconds = 3.1669459342956543
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -219,7 +219,7 @@ status = "Ready"
 frame = 19
 [[steps]]
 height = 36
-seconds = 3.553556203842163
+seconds = 3.1675000190734863
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -230,7 +230,7 @@ status = "Ready"
 frame = 20
 [[steps]]
 height = 36
-seconds = 3.5537610054016113
+seconds = 3.167757987976074
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -241,7 +241,7 @@ status = "Ready"
 frame = 21
 [[steps]]
 height = 36
-seconds = 3.5539650917053223
+seconds = 3.168022871017456
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -252,7 +252,7 @@ status = "Ready"
 frame = 22
 [[steps]]
 height = 36
-seconds = 3.5541670322418213
+seconds = 3.1683270931243896
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -263,7 +263,7 @@ status = "Ready"
 frame = 23
 [[steps]]
 height = 36
-seconds = 3.5544931888580322
+seconds = 3.168570041656494
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -274,7 +274,7 @@ status = "Ready"
 frame = 24
 [[steps]]
 height = 36
-seconds = 3.5547091960906982
+seconds = 3.1688289642333984
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -285,7 +285,7 @@ status = "Ready"
 frame = 25
 [[steps]]
 height = 36
-seconds = 3.5549139976501465
+seconds = 3.169184923171997
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -296,7 +296,7 @@ status = "Ready"
 frame = 26
 [[steps]]
 height = 36
-seconds = 3.5551180839538574
+seconds = 3.169739007949829
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -307,7 +307,7 @@ status = "Ready"
 frame = 27
 [[steps]]
 height = 36
-seconds = 3.555321216583252
+seconds = 3.1706159114837646
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -318,7 +318,7 @@ status = "Ready"
 frame = 28
 [[steps]]
 height = 36
-seconds = 3.555608034133911
+seconds = 3.1713368892669678
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -329,7 +329,7 @@ status = "Ready"
 frame = 29
 [[steps]]
 height = 36
-seconds = 3.555824041366577
+seconds = 3.172175884246826
 label = "typed-main-add-a-cpu-monitor"
 recording = "terminal-wide.tach"
 panels = []
@@ -340,106 +340,106 @@ status = "Ready"
 frame = 30
 [[steps]]
 height = 36
-seconds = 3.821953058242798
+seconds = 3.416095018386841
 label = "submitted-main-add-a-cpu-monitor"
 recording = "terminal-wide.tach"
 panels = []
-bytes = 1205
+bytes = 1209
 width = 120
 selected = "main"
 status = "Queued"
 frame = 31
 [[steps]]
 height = 36
-seconds = 8.46086311340332
+seconds = 7.691206932067871
 label = "cpu-installed"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 2724
+bytes = 2631
 width = 120
 selected = "main"
 status = "Complete"
 frame = 32
 [[steps]]
 height = 36
-seconds = 8.659393072128296
+seconds = 7.8977720737457275
 label = "cpu-live"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 185
+bytes = 273
 width = 120
 selected = "main"
 status = "Complete"
 frame = 33
 [[steps]]
 height = 26
-seconds = 0.00034308433532714844
+seconds = 0.0003750324249267578
 label = "cpu-live"
 recording = "terminal-narrow.tach"
 panels = ["cpu"]
-bytes = 5707
+bytes = 5507
 width = 64
 selected = "main"
 status = "Complete"
 frame = 1
 [[steps]]
 height = 26
-seconds = 0.1515800952911377
+seconds = 0.15195894241333008
 label = "commands"
 recording = "terminal-narrow.tach"
 panels = ["cpu"]
-bytes = 2457
+bytes = 2379
 width = 64
 selected = "main"
 status = "Complete"
 frame = 2
 [[steps]]
 height = 26
-seconds = 0.30245399475097656
+seconds = 0.30393290519714355
 label = "selection"
 recording = "terminal-narrow.tach"
 panels = ["cpu"]
-bytes = 885
+bytes = 935
 width = 64
 selected = "main"
 status = "Complete"
 frame = 3
 [[steps]]
 height = 26
-seconds = 0.453510046005249
+seconds = 0.4560260772705078
 label = ""
 recording = "terminal-narrow.tach"
 panels = ["cpu"]
-bytes = 3504
+bytes = 3288
 width = 64
 selected = "main"
 status = "Complete"
 frame = 4
 [[steps]]
 height = 36
-seconds = 9.268344163894653
+seconds = 8.509896993637085
 label = "resized-wide"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 7699
+bytes = 7489
 width = 120
 selected = "main"
 status = "Complete"
 frame = 34
 [[steps]]
 height = 36
-seconds = 9.420422077178955
+seconds = 8.662369966506958
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 319
+bytes = 262
 width = 120
 selected = "main"
 status = "Complete"
 frame = 35
 [[steps]]
 height = 36
-seconds = 9.420860052108765
+seconds = 8.662960052490234
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -450,7 +450,7 @@ status = "Complete"
 frame = 36
 [[steps]]
 height = 36
-seconds = 9.421211004257202
+seconds = 8.663547992706299
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -461,7 +461,7 @@ status = "Complete"
 frame = 37
 [[steps]]
 height = 36
-seconds = 9.421545028686523
+seconds = 8.663855075836182
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -472,7 +472,7 @@ status = "Complete"
 frame = 38
 [[steps]]
 height = 36
-seconds = 9.421830177307129
+seconds = 8.664150953292847
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -483,7 +483,7 @@ status = "Complete"
 frame = 39
 [[steps]]
 height = 36
-seconds = 9.422113180160522
+seconds = 8.664478063583374
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -494,7 +494,7 @@ status = "Complete"
 frame = 40
 [[steps]]
 height = 36
-seconds = 9.422397136688232
+seconds = 8.664845943450928
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -505,7 +505,7 @@ status = "Complete"
 frame = 41
 [[steps]]
 height = 36
-seconds = 9.422698020935059
+seconds = 8.665194988250732
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -516,7 +516,7 @@ status = "Complete"
 frame = 42
 [[steps]]
 height = 36
-seconds = 9.422986030578613
+seconds = 8.665627002716064
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -527,7 +527,7 @@ status = "Complete"
 frame = 43
 [[steps]]
 height = 36
-seconds = 9.42327618598938
+seconds = 8.66608190536499
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -538,7 +538,7 @@ status = "Complete"
 frame = 44
 [[steps]]
 height = 36
-seconds = 9.423639059066772
+seconds = 8.666518926620483
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -549,7 +549,7 @@ status = "Complete"
 frame = 45
 [[steps]]
 height = 36
-seconds = 9.42392611503601
+seconds = 8.666794061660767
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -560,7 +560,7 @@ status = "Complete"
 frame = 46
 [[steps]]
 height = 36
-seconds = 9.424208164215088
+seconds = 8.667075872421265
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -571,7 +571,7 @@ status = "Complete"
 frame = 47
 [[steps]]
 height = 36
-seconds = 9.424525022506714
+seconds = 8.66737699508667
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -582,7 +582,7 @@ status = "Complete"
 frame = 48
 [[steps]]
 height = 36
-seconds = 9.424813985824585
+seconds = 8.66767692565918
 label = "typed-main-stream-a-reply"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -593,18 +593,18 @@ status = "Complete"
 frame = 49
 [[steps]]
 height = 36
-seconds = 9.57633900642395
+seconds = 8.819468975067139
 label = "submitted-main-stream-a-reply"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 1374
+bytes = 1418
 width = 120
 selected = "main"
 status = "Queued"
 frame = 50
 [[steps]]
 height = 36
-seconds = 10.034738063812256
+seconds = 9.263921022415161
 label = "stream-1"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -615,51 +615,51 @@ status = "Streaming"
 frame = 51
 [[steps]]
 height = 36
-seconds = 10.205087184906006
+seconds = 9.424669981002808
 label = "stream-2"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 320
+bytes = 400
 width = 120
 selected = "main"
 status = "Streaming"
 frame = 52
 [[steps]]
 height = 36
-seconds = 10.357730150222778
+seconds = 9.577384948730469
 label = "stream-3"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 322
+bytes = 258
 width = 120
 selected = "main"
 status = "Streaming"
 frame = 53
 [[steps]]
 height = 36
-seconds = 10.634522199630737
+seconds = 9.82365608215332
 label = "stream-complete"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 832
+bytes = 1087
 width = 120
 selected = "main"
 status = "Complete"
 frame = 54
 [[steps]]
 height = 36
-seconds = 10.786661148071289
+seconds = 9.976309061050415
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 2490
+bytes = 2442
 width = 120
 selected = "main"
 status = "Complete"
 frame = 55
 [[steps]]
 height = 36
-seconds = 10.787078142166138
+seconds = 9.977318048477173
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -670,7 +670,7 @@ status = "Complete"
 frame = 56
 [[steps]]
 height = 36
-seconds = 10.787425994873047
+seconds = 9.986886978149414
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -681,7 +681,7 @@ status = "Complete"
 frame = 57
 [[steps]]
 height = 36
-seconds = 10.78776216506958
+seconds = 9.987147092819214
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -692,7 +692,7 @@ status = "Complete"
 frame = 58
 [[steps]]
 height = 36
-seconds = 10.788058042526245
+seconds = 9.987401008605957
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -703,7 +703,7 @@ status = "Complete"
 frame = 59
 [[steps]]
 height = 36
-seconds = 10.788340091705322
+seconds = 9.9876389503479
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -714,7 +714,7 @@ status = "Complete"
 frame = 60
 [[steps]]
 height = 36
-seconds = 10.788702011108398
+seconds = 9.987875938415527
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -725,7 +725,7 @@ status = "Complete"
 frame = 61
 [[steps]]
 height = 36
-seconds = 10.788982152938843
+seconds = 9.988729000091553
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -736,7 +736,7 @@ status = "Complete"
 frame = 62
 [[steps]]
 height = 36
-seconds = 10.8003511428833
+seconds = 9.98958706855774
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -747,7 +747,7 @@ status = "Complete"
 frame = 63
 [[steps]]
 height = 36
-seconds = 10.800647020339966
+seconds = 9.990380048751831
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -758,7 +758,7 @@ status = "Complete"
 frame = 64
 [[steps]]
 height = 36
-seconds = 10.800885200500488
+seconds = 9.991179943084717
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -769,7 +769,7 @@ status = "Complete"
 frame = 65
 [[steps]]
 height = 36
-seconds = 10.801124095916748
+seconds = 9.992064952850342
 label = "typed-main-new-review"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -780,40 +780,40 @@ status = "Complete"
 frame = 66
 [[steps]]
 height = 36
-seconds = 10.952599048614502
+seconds = 10.143707036972046
 label = "new-session"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 1699
+bytes = 1607
 width = 120
 selected = "main"
 status = "Queued"
 frame = 67
 [[steps]]
 height = 36
-seconds = 11.128806114196777
+seconds = 10.321383953094482
 label = "session-review"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 2409
+bytes = 2506
 width = 120
 selected = "review"
 status = "Ready"
 frame = 68
 [[steps]]
 height = 36
-seconds = 11.279942035675049
+seconds = 10.473927021026611
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 661
+bytes = 610
 width = 120
 selected = "review"
 status = "Ready"
 frame = 69
 [[steps]]
 height = 36
-seconds = 11.280271053314209
+seconds = 10.47478699684143
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -824,7 +824,7 @@ status = "Ready"
 frame = 70
 [[steps]]
 height = 36
-seconds = 11.280580997467041
+seconds = 10.475534915924072
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -835,7 +835,7 @@ status = "Ready"
 frame = 71
 [[steps]]
 height = 36
-seconds = 11.280829191207886
+seconds = 10.476283073425293
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -846,7 +846,7 @@ status = "Ready"
 frame = 72
 [[steps]]
 height = 36
-seconds = 11.281082153320312
+seconds = 10.477007865905762
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -857,7 +857,7 @@ status = "Ready"
 frame = 73
 [[steps]]
 height = 36
-seconds = 11.281331062316895
+seconds = 10.477763891220093
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -868,7 +868,7 @@ status = "Ready"
 frame = 74
 [[steps]]
 height = 36
-seconds = 11.281760215759277
+seconds = 10.478502988815308
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -879,7 +879,7 @@ status = "Ready"
 frame = 75
 [[steps]]
 height = 36
-seconds = 11.282016038894653
+seconds = 10.479249000549316
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -890,7 +890,7 @@ status = "Ready"
 frame = 76
 [[steps]]
 height = 36
-seconds = 11.282274007797241
+seconds = 10.479974031448364
 label = "typed-review-continue"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -901,73 +901,73 @@ status = "Ready"
 frame = 77
 [[steps]]
 height = 36
-seconds = 11.433885097503662
+seconds = 10.6316499710083
 label = "submitted-review-continue"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 1594
+bytes = 1560
 width = 120
 selected = "review"
 status = "Queued"
 frame = 78
 [[steps]]
 height = 36
-seconds = 11.729129076004028
+seconds = 10.887014865875244
 label = "review-response"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 1516
+bytes = 1692
 width = 120
 selected = "review"
 status = "Complete"
 frame = 79
 [[steps]]
 height = 36
-seconds = 12.072588205337524
+seconds = 11.215889930725098
 label = "session-main"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 2887
+bytes = 2987
 width = 120
 selected = "main"
 status = "Queued"
 frame = 80
 [[steps]]
 height = 36
-seconds = 12.251038074493408
+seconds = 11.39250898361206
 label = "scroll-history"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 1209
+bytes = 1376
 width = 120
 selected = "main"
 status = "Queued"
 frame = 81
 [[steps]]
 height = 36
-seconds = 12.402921199798584
+seconds = 11.543725967407227
 label = "scroll-latest"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 404
+bytes = 598
 width = 120
 selected = "main"
 status = "Queued"
 frame = 82
 [[steps]]
 height = 36
-seconds = 12.5555260181427
+seconds = 11.69483995437622
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 646
+bytes = 684
 width = 120
 selected = "main"
 status = "Queued"
 frame = 83
 [[steps]]
 height = 36
-seconds = 12.556390047073364
+seconds = 11.695388078689575
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -978,7 +978,7 @@ status = "Queued"
 frame = 84
 [[steps]]
 height = 36
-seconds = 12.557144165039062
+seconds = 11.695709943771362
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -989,7 +989,7 @@ status = "Queued"
 frame = 85
 [[steps]]
 height = 36
-seconds = 12.557924032211304
+seconds = 11.69599986076355
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1000,7 +1000,7 @@ status = "Queued"
 frame = 86
 [[steps]]
 height = 36
-seconds = 12.558683156967163
+seconds = 11.6964430809021
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1011,7 +1011,7 @@ status = "Queued"
 frame = 87
 [[steps]]
 height = 36
-seconds = 12.55940318107605
+seconds = 11.696737051010132
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1022,7 +1022,7 @@ status = "Queued"
 frame = 88
 [[steps]]
 height = 36
-seconds = 12.560144186019897
+seconds = 11.697021961212158
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1033,7 +1033,7 @@ status = "Queued"
 frame = 89
 [[steps]]
 height = 36
-seconds = 12.561026096343994
+seconds = 11.697566032409668
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1044,7 +1044,7 @@ status = "Queued"
 frame = 90
 [[steps]]
 height = 36
-seconds = 12.561806201934814
+seconds = 11.697854995727539
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1055,7 +1055,7 @@ status = "Queued"
 frame = 91
 [[steps]]
 height = 36
-seconds = 12.562582015991211
+seconds = 11.698556900024414
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1066,7 +1066,7 @@ status = "Queued"
 frame = 92
 [[steps]]
 height = 36
-seconds = 12.56337308883667
+seconds = 11.698945999145508
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1077,7 +1077,7 @@ status = "Queued"
 frame = 93
 [[steps]]
 height = 36
-seconds = 12.564135074615479
+seconds = 11.699272871017456
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1088,7 +1088,7 @@ status = "Queued"
 frame = 94
 [[steps]]
 height = 36
-seconds = 12.564892053604126
+seconds = 11.699611902236938
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1099,7 +1099,7 @@ status = "Queued"
 frame = 95
 [[steps]]
 height = 36
-seconds = 12.565661191940308
+seconds = 11.70036792755127
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1110,7 +1110,7 @@ status = "Queued"
 frame = 96
 [[steps]]
 height = 36
-seconds = 12.566402196884155
+seconds = 11.701127052307129
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1121,7 +1121,7 @@ status = "Queued"
 frame = 97
 [[steps]]
 height = 36
-seconds = 12.56716513633728
+seconds = 11.701994895935059
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1132,7 +1132,7 @@ status = "Queued"
 frame = 98
 [[steps]]
 height = 36
-seconds = 12.567936182022095
+seconds = 11.702774047851562
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1143,7 +1143,7 @@ status = "Queued"
 frame = 99
 [[steps]]
 height = 36
-seconds = 12.568688154220581
+seconds = 11.70355486869812
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1154,7 +1154,7 @@ status = "Queued"
 frame = 100
 [[steps]]
 height = 36
-seconds = 12.569456100463867
+seconds = 11.70456600189209
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1165,7 +1165,7 @@ status = "Queued"
 frame = 101
 [[steps]]
 height = 36
-seconds = 12.570250034332275
+seconds = 11.70562195777893
 label = "typed-main-replace-the-monitor"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1176,29 +1176,29 @@ status = "Queued"
 frame = 102
 [[steps]]
 height = 36
-seconds = 12.722256183624268
+seconds = 11.858623027801514
 label = "submitted-main-replace-the-monitor"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 1607
+bytes = 1620
 width = 120
 selected = "main"
 status = "Queued"
 frame = 103
 [[steps]]
 height = 36
-seconds = 14.206537008285522
+seconds = 13.139802932739258
 label = "component-replaced"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
-bytes = 5605
+bytes = 5645
 width = 120
 selected = "main"
 status = "Complete"
 frame = 104
 [[steps]]
 height = 36
-seconds = 14.375100135803223
+seconds = 13.305198907852173
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1209,7 +1209,7 @@ status = "Complete"
 frame = 105
 [[steps]]
 height = 36
-seconds = 14.375548124313354
+seconds = 13.306030988693237
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1220,7 +1220,7 @@ status = "Complete"
 frame = 106
 [[steps]]
 height = 36
-seconds = 14.375890016555786
+seconds = 13.306814908981323
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1231,7 +1231,7 @@ status = "Complete"
 frame = 107
 [[steps]]
 height = 36
-seconds = 14.376744031906128
+seconds = 13.307581901550293
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1242,7 +1242,7 @@ status = "Complete"
 frame = 108
 [[steps]]
 height = 36
-seconds = 14.37712812423706
+seconds = 13.308264017105103
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1253,7 +1253,7 @@ status = "Complete"
 frame = 109
 [[steps]]
 height = 36
-seconds = 14.377506017684937
+seconds = 13.3089759349823
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1264,7 +1264,7 @@ status = "Complete"
 frame = 110
 [[steps]]
 height = 36
-seconds = 14.37804102897644
+seconds = 13.309733867645264
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1275,7 +1275,7 @@ status = "Complete"
 frame = 111
 [[steps]]
 height = 36
-seconds = 14.378612995147705
+seconds = 13.3106689453125
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1286,7 +1286,7 @@ status = "Complete"
 frame = 112
 [[steps]]
 height = 36
-seconds = 14.379062175750732
+seconds = 13.311470031738281
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1297,7 +1297,7 @@ status = "Complete"
 frame = 113
 [[steps]]
 height = 36
-seconds = 14.37936019897461
+seconds = 13.312247037887573
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1308,7 +1308,7 @@ status = "Complete"
 frame = 114
 [[steps]]
 height = 36
-seconds = 14.379717111587524
+seconds = 13.313015937805176
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1319,7 +1319,7 @@ status = "Complete"
 frame = 115
 [[steps]]
 height = 36
-seconds = 14.380004167556763
+seconds = 13.314265966415405
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1330,7 +1330,7 @@ status = "Complete"
 frame = 116
 [[steps]]
 height = 36
-seconds = 14.380370140075684
+seconds = 13.31515097618103
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1341,7 +1341,7 @@ status = "Complete"
 frame = 117
 [[steps]]
 height = 36
-seconds = 14.380757093429565
+seconds = 13.315897941589355
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1352,7 +1352,7 @@ status = "Complete"
 frame = 118
 [[steps]]
 height = 36
-seconds = 14.381131172180176
+seconds = 13.316561937332153
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1363,7 +1363,7 @@ status = "Complete"
 frame = 119
 [[steps]]
 height = 36
-seconds = 14.381455183029175
+seconds = 13.317483901977539
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1374,7 +1374,7 @@ status = "Complete"
 frame = 120
 [[steps]]
 height = 36
-seconds = 14.381801128387451
+seconds = 13.318225860595703
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1385,7 +1385,7 @@ status = "Complete"
 frame = 121
 [[steps]]
 height = 36
-seconds = 14.382091045379639
+seconds = 13.318917989730835
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1396,7 +1396,7 @@ status = "Complete"
 frame = 122
 [[steps]]
 height = 36
-seconds = 14.382378101348877
+seconds = 13.319627046585083
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1407,7 +1407,7 @@ status = "Complete"
 frame = 123
 [[steps]]
 height = 36
-seconds = 14.382768154144287
+seconds = 13.320345878601074
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1418,7 +1418,7 @@ status = "Complete"
 frame = 124
 [[steps]]
 height = 36
-seconds = 14.38389801979065
+seconds = 13.321388006210327
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1429,7 +1429,7 @@ status = "Complete"
 frame = 125
 [[steps]]
 height = 36
-seconds = 14.384720087051392
+seconds = 13.322268962860107
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1440,7 +1440,7 @@ status = "Complete"
 frame = 126
 [[steps]]
 height = 36
-seconds = 14.385836124420166
+seconds = 13.322999000549316
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1451,7 +1451,7 @@ status = "Complete"
 frame = 127
 [[steps]]
 height = 36
-seconds = 14.386866092681885
+seconds = 13.323884010314941
 label = "typed-main-change-the-presentation"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1462,7 +1462,7 @@ status = "Complete"
 frame = 128
 [[steps]]
 height = 36
-seconds = 14.53966498374939
+seconds = 13.476607084274292
 label = "submitted-main-change-the-presentation"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1473,7 +1473,7 @@ status = "Queued"
 frame = 129
 [[steps]]
 height = 36
-seconds = 16.920345067977905
+seconds = 15.218254089355469
 label = "presentation-replaced"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1484,7 +1484,7 @@ status = "Complete"
 frame = 130
 [[steps]]
 height = 36
-seconds = 17.077884197235107
+seconds = 15.375192880630493
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1495,7 +1495,7 @@ status = "Complete"
 frame = 131
 [[steps]]
 height = 36
-seconds = 17.07881999015808
+seconds = 15.376090049743652
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1506,7 +1506,7 @@ status = "Complete"
 frame = 132
 [[steps]]
 height = 36
-seconds = 17.079678058624268
+seconds = 15.376893043518066
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1517,7 +1517,7 @@ status = "Complete"
 frame = 133
 [[steps]]
 height = 36
-seconds = 17.080449104309082
+seconds = 15.377677917480469
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1528,7 +1528,7 @@ status = "Complete"
 frame = 134
 [[steps]]
 height = 36
-seconds = 17.08123803138733
+seconds = 15.378462076187134
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1539,7 +1539,7 @@ status = "Complete"
 frame = 135
 [[steps]]
 height = 36
-seconds = 17.082056999206543
+seconds = 15.379249095916748
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1550,7 +1550,7 @@ status = "Complete"
 frame = 136
 [[steps]]
 height = 36
-seconds = 17.082993030548096
+seconds = 15.380009889602661
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1561,7 +1561,7 @@ status = "Complete"
 frame = 137
 [[steps]]
 height = 36
-seconds = 17.083755016326904
+seconds = 15.380788087844849
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1572,7 +1572,7 @@ status = "Complete"
 frame = 138
 [[steps]]
 height = 36
-seconds = 17.084627151489258
+seconds = 15.381556034088135
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1583,7 +1583,7 @@ status = "Complete"
 frame = 139
 [[steps]]
 height = 36
-seconds = 17.085554122924805
+seconds = 15.382292032241821
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1594,7 +1594,7 @@ status = "Complete"
 frame = 140
 [[steps]]
 height = 36
-seconds = 17.086294174194336
+seconds = 15.383073091506958
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1605,7 +1605,7 @@ status = "Complete"
 frame = 141
 [[steps]]
 height = 36
-seconds = 17.087046146392822
+seconds = 15.383848905563354
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1616,7 +1616,7 @@ status = "Complete"
 frame = 142
 [[steps]]
 height = 36
-seconds = 17.08779001235962
+seconds = 15.384621858596802
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1627,7 +1627,7 @@ status = "Complete"
 frame = 143
 [[steps]]
 height = 36
-seconds = 17.088696002960205
+seconds = 15.385531902313232
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1638,7 +1638,7 @@ status = "Complete"
 frame = 144
 [[steps]]
 height = 36
-seconds = 17.089593172073364
+seconds = 15.386394023895264
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1649,7 +1649,7 @@ status = "Complete"
 frame = 145
 [[steps]]
 height = 36
-seconds = 17.09064221382141
+seconds = 15.387156009674072
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1660,7 +1660,7 @@ status = "Complete"
 frame = 146
 [[steps]]
 height = 36
-seconds = 17.09142017364502
+seconds = 15.387930870056152
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1671,7 +1671,7 @@ status = "Complete"
 frame = 147
 [[steps]]
 height = 36
-seconds = 17.092279195785522
+seconds = 15.388699054718018
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1682,7 +1682,7 @@ status = "Complete"
 frame = 148
 [[steps]]
 height = 36
-seconds = 17.09307312965393
+seconds = 15.389491081237793
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1693,7 +1693,7 @@ status = "Complete"
 frame = 149
 [[steps]]
 height = 36
-seconds = 17.093918085098267
+seconds = 15.390378952026367
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1704,7 +1704,7 @@ status = "Complete"
 frame = 150
 [[steps]]
 height = 36
-seconds = 17.09468698501587
+seconds = 15.391162872314453
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1715,7 +1715,7 @@ status = "Complete"
 frame = 151
 [[steps]]
 height = 36
-seconds = 17.095437049865723
+seconds = 15.392042875289917
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1726,7 +1726,7 @@ status = "Complete"
 frame = 152
 [[steps]]
 height = 36
-seconds = 17.096194982528687
+seconds = 15.392905950546265
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1737,7 +1737,7 @@ status = "Complete"
 frame = 153
 [[steps]]
 height = 36
-seconds = 17.096949100494385
+seconds = 15.393725872039795
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1748,7 +1748,7 @@ status = "Complete"
 frame = 154
 [[steps]]
 height = 36
-seconds = 17.097913026809692
+seconds = 15.394547939300537
 label = "typed-main-change-the-input-handler"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1759,7 +1759,7 @@ status = "Complete"
 frame = 155
 [[steps]]
 height = 36
-seconds = 17.25067901611328
+seconds = 15.547163009643555
 label = "submitted-main-change-the-input-handler"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1770,7 +1770,7 @@ status = "Queued"
 frame = 156
 [[steps]]
 height = 36
-seconds = 19.718197107315063
+seconds = 17.257757902145386
 label = "input-replaced"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1781,7 +1781,7 @@ status = "Complete"
 frame = 157
 [[steps]]
 height = 36
-seconds = 19.877796173095703
+seconds = 17.417062044143677
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1792,7 +1792,7 @@ status = "Complete"
 frame = 158
 [[steps]]
 height = 36
-seconds = 19.87864899635315
+seconds = 17.417999982833862
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1803,7 +1803,7 @@ status = "Complete"
 frame = 159
 [[steps]]
 height = 36
-seconds = 19.879722118377686
+seconds = 17.41880702972412
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1814,7 +1814,7 @@ status = "Complete"
 frame = 160
 [[steps]]
 height = 36
-seconds = 19.88093900680542
+seconds = 17.419580936431885
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1825,7 +1825,7 @@ status = "Complete"
 frame = 161
 [[steps]]
 height = 36
-seconds = 19.882163047790527
+seconds = 17.4203519821167
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1836,7 +1836,7 @@ status = "Complete"
 frame = 162
 [[steps]]
 height = 36
-seconds = 19.88339900970459
+seconds = 17.42111897468567
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1847,7 +1847,7 @@ status = "Complete"
 frame = 163
 [[steps]]
 height = 36
-seconds = 19.884618997573853
+seconds = 17.42191505432129
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1858,7 +1858,7 @@ status = "Complete"
 frame = 164
 [[steps]]
 height = 36
-seconds = 19.88580012321472
+seconds = 17.42269206047058
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1869,7 +1869,7 @@ status = "Complete"
 frame = 165
 [[steps]]
 height = 36
-seconds = 19.886783123016357
+seconds = 17.423444032669067
 label = "typed-main-continue"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1880,7 +1880,7 @@ status = "Complete"
 frame = 166
 [[steps]]
 height = 36
-seconds = 20.039561986923218
+seconds = 17.576140880584717
 label = "submitted-main-continue"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1891,7 +1891,7 @@ status = "Queued"
 frame = 167
 [[steps]]
 height = 36
-seconds = 20.753843069076538
+seconds = 18.107510089874268
 label = "custom-key-submitted"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1902,7 +1902,7 @@ status = "Complete"
 frame = 168
 [[steps]]
 height = 36
-seconds = 20.905822038650513
+seconds = 18.259870052337646
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1913,7 +1913,7 @@ status = "Complete"
 frame = 169
 [[steps]]
 height = 36
-seconds = 20.90618920326233
+seconds = 18.260751962661743
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1924,7 +1924,7 @@ status = "Complete"
 frame = 170
 [[steps]]
 height = 36
-seconds = 20.90653419494629
+seconds = 18.261559009552002
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1935,7 +1935,7 @@ status = "Complete"
 frame = 171
 [[steps]]
 height = 36
-seconds = 20.906833171844482
+seconds = 18.262310028076172
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1946,7 +1946,7 @@ status = "Complete"
 frame = 172
 [[steps]]
 height = 36
-seconds = 20.907121181488037
+seconds = 18.26309299468994
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1957,7 +1957,7 @@ status = "Complete"
 frame = 173
 [[steps]]
 height = 36
-seconds = 20.907407999038696
+seconds = 18.26386594772339
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1968,7 +1968,7 @@ status = "Complete"
 frame = 174
 [[steps]]
 height = 36
-seconds = 20.907806158065796
+seconds = 18.264610052108765
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1979,7 +1979,7 @@ status = "Complete"
 frame = 175
 [[steps]]
 height = 36
-seconds = 20.908100128173828
+seconds = 18.26538395881653
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -1990,7 +1990,7 @@ status = "Complete"
 frame = 176
 [[steps]]
 height = 36
-seconds = 20.908384084701538
+seconds = 18.266121864318848
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2001,7 +2001,7 @@ status = "Complete"
 frame = 177
 [[steps]]
 height = 36
-seconds = 20.9087131023407
+seconds = 18.266956090927124
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2012,7 +2012,7 @@ status = "Complete"
 frame = 178
 [[steps]]
 height = 36
-seconds = 20.908996105194092
+seconds = 18.267698049545288
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2023,7 +2023,7 @@ status = "Complete"
 frame = 179
 [[steps]]
 height = 36
-seconds = 20.909277200698853
+seconds = 18.268485069274902
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2034,7 +2034,7 @@ status = "Complete"
 frame = 180
 [[steps]]
 height = 36
-seconds = 20.90979313850403
+seconds = 18.269252061843872
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2045,7 +2045,7 @@ status = "Complete"
 frame = 181
 [[steps]]
 height = 36
-seconds = 20.91053605079651
+seconds = 18.269991874694824
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2056,7 +2056,7 @@ status = "Complete"
 frame = 182
 [[steps]]
 height = 36
-seconds = 20.910948991775513
+seconds = 18.270731925964355
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2067,7 +2067,7 @@ status = "Complete"
 frame = 183
 [[steps]]
 height = 36
-seconds = 20.911436080932617
+seconds = 18.271461009979248
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2078,7 +2078,7 @@ status = "Complete"
 frame = 184
 [[steps]]
 height = 36
-seconds = 20.911766052246094
+seconds = 18.272182941436768
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2089,7 +2089,7 @@ status = "Complete"
 frame = 185
 [[steps]]
 height = 36
-seconds = 20.912053108215332
+seconds = 18.27292799949646
 label = ""
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2100,7 +2100,7 @@ status = "Complete"
 frame = 186
 [[steps]]
 height = 36
-seconds = 20.912344217300415
+seconds = 18.273704051971436
 label = "typed-main-remove-the-monitor"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2111,7 +2111,7 @@ status = "Complete"
 frame = 187
 [[steps]]
 height = 36
-seconds = 21.065004110336304
+seconds = 18.426528930664062
 label = "submitted-main-remove-the-monitor"
 recording = "terminal-wide.tach"
 panels = ["cpu"]
@@ -2122,7 +2122,7 @@ status = "Queued"
 frame = 188
 [[steps]]
 height = 36
-seconds = 22.798611164093018
+seconds = 19.95399498939514
 label = "component-removed"
 recording = "terminal-wide.tach"
 panels = []
@@ -2133,7 +2133,7 @@ status = "Complete"
 frame = 189
 [[steps]]
 height = 36
-seconds = 22.959854125976562
+seconds = 20.116833925247192
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2144,7 +2144,7 @@ status = "Complete"
 frame = 190
 [[steps]]
 height = 36
-seconds = 22.96023201942444
+seconds = 20.117706060409546
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2155,7 +2155,7 @@ status = "Complete"
 frame = 191
 [[steps]]
 height = 36
-seconds = 22.960594177246094
+seconds = 20.11849594116211
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2166,7 +2166,7 @@ status = "Complete"
 frame = 192
 [[steps]]
 height = 36
-seconds = 22.96088409423828
+seconds = 20.119302988052368
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2177,7 +2177,7 @@ status = "Complete"
 frame = 193
 [[steps]]
 height = 36
-seconds = 22.96123218536377
+seconds = 20.120203971862793
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2188,7 +2188,7 @@ status = "Complete"
 frame = 194
 [[steps]]
 height = 36
-seconds = 22.961661100387573
+seconds = 20.12137007713318
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2199,7 +2199,7 @@ status = "Complete"
 frame = 195
 [[steps]]
 height = 36
-seconds = 22.961949110031128
+seconds = 20.12211799621582
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2210,7 +2210,7 @@ status = "Complete"
 frame = 196
 [[steps]]
 height = 36
-seconds = 22.962234020233154
+seconds = 20.122963905334473
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2221,7 +2221,7 @@ status = "Complete"
 frame = 197
 [[steps]]
 height = 36
-seconds = 22.962579011917114
+seconds = 20.12371587753296
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2232,7 +2232,7 @@ status = "Complete"
 frame = 198
 [[steps]]
 height = 36
-seconds = 22.963476181030273
+seconds = 20.12454605102539
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2243,7 +2243,7 @@ status = "Complete"
 frame = 199
 [[steps]]
 height = 36
-seconds = 22.964460134506226
+seconds = 20.125303983688354
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2254,7 +2254,7 @@ status = "Complete"
 frame = 200
 [[steps]]
 height = 36
-seconds = 22.965326070785522
+seconds = 20.126357078552246
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2265,7 +2265,7 @@ status = "Complete"
 frame = 201
 [[steps]]
 height = 36
-seconds = 22.966333150863647
+seconds = 20.127153873443604
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2276,7 +2276,7 @@ status = "Complete"
 frame = 202
 [[steps]]
 height = 36
-seconds = 22.966973066329956
+seconds = 20.127980947494507
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2287,7 +2287,7 @@ status = "Complete"
 frame = 203
 [[steps]]
 height = 36
-seconds = 22.9674551486969
+seconds = 20.128730058670044
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2298,7 +2298,7 @@ status = "Complete"
 frame = 204
 [[steps]]
 height = 36
-seconds = 22.968409061431885
+seconds = 20.12962293624878
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2309,7 +2309,7 @@ status = "Complete"
 frame = 205
 [[steps]]
 height = 36
-seconds = 22.969233989715576
+seconds = 20.130348920822144
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2320,7 +2320,7 @@ status = "Complete"
 frame = 206
 [[steps]]
 height = 36
-seconds = 22.970035076141357
+seconds = 20.131088972091675
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2331,7 +2331,7 @@ status = "Complete"
 frame = 207
 [[steps]]
 height = 36
-seconds = 22.971054077148438
+seconds = 20.13190197944641
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2342,7 +2342,7 @@ status = "Complete"
 frame = 208
 [[steps]]
 height = 36
-seconds = 22.97195315361023
+seconds = 20.13271188735962
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2353,7 +2353,7 @@ status = "Complete"
 frame = 209
 [[steps]]
 height = 36
-seconds = 22.972928047180176
+seconds = 20.133459091186523
 label = "typed-main-replace-the-provider"
 recording = "terminal-wide.tach"
 panels = []
@@ -2364,7 +2364,7 @@ status = "Complete"
 frame = 210
 [[steps]]
 height = 36
-seconds = 23.12595820426941
+seconds = 20.286329984664917
 label = "submitted-main-replace-the-provider"
 recording = "terminal-wide.tach"
 panels = []
@@ -2375,7 +2375,7 @@ status = "Queued"
 frame = 211
 [[steps]]
 height = 36
-seconds = 26.19775700569153
+seconds = 23.108377933502197
 label = "provider-replaced"
 recording = "terminal-wide.tach"
 panels = []
@@ -2386,7 +2386,7 @@ status = "Complete"
 frame = 212
 [[steps]]
 height = 36
-seconds = 26.349584102630615
+seconds = 23.26096200942993
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2397,7 +2397,7 @@ status = "Complete"
 frame = 213
 [[steps]]
 height = 36
-seconds = 26.349910020828247
+seconds = 23.26192307472229
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2408,7 +2408,7 @@ status = "Complete"
 frame = 214
 [[steps]]
 height = 36
-seconds = 26.35020613670349
+seconds = 23.262707948684692
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2419,7 +2419,7 @@ status = "Complete"
 frame = 215
 [[steps]]
 height = 36
-seconds = 26.350524187088013
+seconds = 23.26348304748535
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2430,7 +2430,7 @@ status = "Complete"
 frame = 216
 [[steps]]
 height = 36
-seconds = 26.350807189941406
+seconds = 23.26456594467163
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2441,7 +2441,7 @@ status = "Complete"
 frame = 217
 [[steps]]
 height = 36
-seconds = 26.35606098175049
+seconds = 23.265443086624146
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2452,7 +2452,7 @@ status = "Complete"
 frame = 218
 [[steps]]
 height = 36
-seconds = 26.356747150421143
+seconds = 23.266270875930786
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2463,7 +2463,7 @@ status = "Complete"
 frame = 219
 [[steps]]
 height = 36
-seconds = 26.357269048690796
+seconds = 23.267056941986084
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2474,7 +2474,7 @@ status = "Complete"
 frame = 220
 [[steps]]
 height = 36
-seconds = 26.35782217979431
+seconds = 23.26791787147522
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2485,7 +2485,7 @@ status = "Complete"
 frame = 221
 [[steps]]
 height = 36
-seconds = 26.358304023742676
+seconds = 23.268699884414673
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2496,7 +2496,7 @@ status = "Complete"
 frame = 222
 [[steps]]
 height = 36
-seconds = 26.358821153640747
+seconds = 23.26953387260437
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2507,7 +2507,7 @@ status = "Complete"
 frame = 223
 [[steps]]
 height = 36
-seconds = 26.359316110610962
+seconds = 23.27030301094055
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2518,7 +2518,7 @@ status = "Complete"
 frame = 224
 [[steps]]
 height = 36
-seconds = 26.359819173812866
+seconds = 23.27109408378601
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2529,7 +2529,7 @@ status = "Complete"
 frame = 225
 [[steps]]
 height = 36
-seconds = 26.360291004180908
+seconds = 23.27185606956482
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2540,7 +2540,7 @@ status = "Complete"
 frame = 226
 [[steps]]
 height = 36
-seconds = 26.360783100128174
+seconds = 23.272618055343628
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2551,7 +2551,7 @@ status = "Complete"
 frame = 227
 [[steps]]
 height = 36
-seconds = 26.361248016357422
+seconds = 23.27338194847107
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2562,7 +2562,7 @@ status = "Complete"
 frame = 228
 [[steps]]
 height = 36
-seconds = 26.361776113510132
+seconds = 23.274100065231323
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2573,7 +2573,7 @@ status = "Complete"
 frame = 229
 [[steps]]
 height = 36
-seconds = 26.362243175506592
+seconds = 23.274888038635254
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2584,7 +2584,7 @@ status = "Complete"
 frame = 230
 [[steps]]
 height = 36
-seconds = 26.3627450466156
+seconds = 23.27570104598999
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2595,7 +2595,7 @@ status = "Complete"
 frame = 231
 [[steps]]
 height = 36
-seconds = 26.363208055496216
+seconds = 23.276506900787354
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2606,7 +2606,7 @@ status = "Complete"
 frame = 232
 [[steps]]
 height = 36
-seconds = 26.363704204559326
+seconds = 23.277268886566162
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2617,7 +2617,7 @@ status = "Complete"
 frame = 233
 [[steps]]
 height = 36
-seconds = 26.36417508125305
+seconds = 23.27797794342041
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2628,7 +2628,7 @@ status = "Complete"
 frame = 234
 [[steps]]
 height = 36
-seconds = 26.36466908454895
+seconds = 23.27877402305603
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2639,7 +2639,7 @@ status = "Complete"
 frame = 235
 [[steps]]
 height = 36
-seconds = 26.365143060684204
+seconds = 23.279555082321167
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2650,7 +2650,7 @@ status = "Complete"
 frame = 236
 [[steps]]
 height = 36
-seconds = 26.365673065185547
+seconds = 23.280457973480225
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2661,7 +2661,7 @@ status = "Complete"
 frame = 237
 [[steps]]
 height = 36
-seconds = 26.366145133972168
+seconds = 23.28144407272339
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2672,7 +2672,7 @@ status = "Complete"
 frame = 238
 [[steps]]
 height = 36
-seconds = 26.366644144058228
+seconds = 23.282171964645386
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2683,7 +2683,7 @@ status = "Complete"
 frame = 239
 [[steps]]
 height = 36
-seconds = 26.36711311340332
+seconds = 23.282958030700684
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2694,7 +2694,7 @@ status = "Complete"
 frame = 240
 [[steps]]
 height = 36
-seconds = 26.367618083953857
+seconds = 23.283719062805176
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2705,7 +2705,7 @@ status = "Complete"
 frame = 241
 [[steps]]
 height = 36
-seconds = 26.368101119995117
+seconds = 23.284481048583984
 label = ""
 recording = "terminal-wide.tach"
 panels = []
@@ -2716,7 +2716,7 @@ status = "Complete"
 frame = 242
 [[steps]]
 height = 36
-seconds = 26.368643045425415
+seconds = 23.285290956497192
 label = "typed-main-continue-with-the-new-provider"
 recording = "terminal-wide.tach"
 panels = []
@@ -2727,7 +2727,7 @@ status = "Complete"
 frame = 243
 [[steps]]
 height = 36
-seconds = 26.521093130111694
+seconds = 23.438118934631348
 label = "new-provider-submitted"
 recording = "terminal-wide.tach"
 panels = []
@@ -2738,7 +2738,7 @@ status = "Queued"
 frame = 244
 [[steps]]
 height = 36
-seconds = 27.85356903076172
+seconds = 24.528291940689087
 label = "new-provider-response"
 recording = "terminal-wide.tach"
 panels = []
@@ -2749,7 +2749,7 @@ status = "Complete"
 frame = 245
 [[steps]]
 height = 36
-seconds = 28.0192551612854
+seconds = 24.693624019622803
 label = "reduced-motion"
 recording = "terminal-wide.tach"
 panels = []
@@ -2819,15 +2819,15 @@ passed = true
 
 [[recordings]]
 height = 36
-seconds = 28.0192551612854
+seconds = 24.693624019622803
 frames = 246
 width = 120
 file = "terminal-wide.tach"
-sha256 = "5637348fe59b0e18aad7aa6df87b239e68c2cb81effbdb05655c249e90314702"
+sha256 = "8807ba7be4104e1a2d2939b1de0233e4ffa9651324eb9703fa9b71716a7a9602"
 [[recordings]]
 height = 26
-seconds = 0.453510046005249
+seconds = 0.4560260772705078
 frames = 4
 width = 64
 file = "terminal-narrow.tach"
-sha256 = "a507ff1af7ae2b331a2fa6e18ae6fd31c018036ff88ef1a9edbf6f178bc60926"
+sha256 = "8a0d368d1c2a97f7bf92f89fc425153e11c398ca8e890c97ee36f382b2cd36b2"

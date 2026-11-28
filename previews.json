@@ -5,18 +5,18 @@
       "source": "terminal-wide-cpu-live.png",
       "preview": "preview-cpu.png",
       "source_bytes": 2593041,
-      "preview_bytes": 41196,
-      "source_sha256": "7cee2a12c5e041fbc642715d1c534a4039578aa1059241757accdc40a810618b",
-      "preview_sha256": "08bf0c1b34fc3f01499bd3bfed1831e3cabd8c6cf9f9e583320b148f0f4fdcdf",
+      "preview_bytes": 40816,
+      "source_sha256": "b75a37eb1ae63a72038970fdffab302d1debc8e2849dea529a5b8536049e4e31",
+      "preview_sha256": "beee87dc96079b53a4e49f9dd4ef18d5e7d8595f206d21278f3245ce4914e0cd",
       "pixels_identical": true
     },
     {
       "source": "terminal-narrow-selection.png",
       "preview": "preview-narrow.png",
       "source_bytes": 999121,
-      "preview_bytes": 39632,
-      "source_sha256": "a60acd41f8504e7fb25bd71ce542775ab2af2a5009f13061dca93e2bc7a3e525",
-      "preview_sha256": "30cdf38ecce6f22424d70bee7cf26e34bc5cf36d9686459e99eb8da608cee5a6",
+      "preview_bytes": 39742,
+      "source_sha256": "a5a09c7daac1b75d179b0f740639c6730776d516ed37c390c9f2ced27f13a76b",
+      "preview_sha256": "13f15620a53e3255b566b2b464f659f62f54014674e925e72e21e6261f94a29e",
       "pixels_identical": true
     },
     {
