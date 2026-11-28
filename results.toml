@@ -1,0 +1,138 @@
+julia = "1.13.4"
+schema = 1
+source = "1a8fe639f21926bf2bd39f6872650d6223e73216"
+
+[[checks]]
+detail = "Two tools execute in request order; the provider receives both results and completes."
+name = "Provider → tools → final"
+passed = true
+[[checks]]
+detail = "Every event reaches the journal before observers or the next inference; collect(run) persists the complete run."
+name = "Commit before continuation"
+passed = true
+[[checks]]
+detail = "Earlier session values remain unchanged; each recorded Commit reconstructs its observed snapshot without invoking effects."
+name = "Append-only snapshots and replay"
+passed = true
+[[checks]]
+detail = "Components rebuilds dependent agents while preserving the existing journal and tool services."
+name = "Replace provider and observer"
+passed = true
+[[checks]]
+detail = "The replacement appends a new turn; only the new observer receives it and all earlier events survive."
+name = "Replacement preserves history"
+passed = true
+[[checks]]
+detail = "Restoring the last committed snapshot leaves provider, journal, and observer counts unchanged."
+name = "Replay has no effects"
+passed = true
+[[checks]]
+detail = "A plugin adds event and action types through dispatch; the three-action batch loses no action and preserves its order."
+name = "Third-party events and actions"
+passed = true
+[[checks]]
+detail = "Request projection uses ordinary f ∘ g ∘ h; the provider receives the composed result without changes to the agent core."
+name = "Native function composition"
+passed = true
+[[checks]]
+detail = "Each scoped agent gets its own provider and inherits the shared journal through Components dependency resolution."
+name = "Scoped provider composition"
+passed = true
+[[checks]]
+detail = "Two Threads.@spawn runs use explicitly selected context, retain separate histories, and never append to their parent."
+name = "Independent forks and native tasks"
+passed = true
+
+[[components]]
+name = "provider"
+provides = "JuliaForever5.Provider"
+requires = ""
+[[components]]
+name = "tools"
+provides = "JuliaForever5.Tools"
+requires = ""
+[[components]]
+name = "journal"
+provides = "JuliaForever5.Journal"
+requires = ""
+[[components]]
+name = "observer"
+provides = "JuliaForever5.Observer"
+requires = ""
+[[components]]
+name = "request"
+provides = "JuliaForever5.Request"
+requires = ""
+[[components]]
+name = "policy"
+provides = "JuliaForever5.Policy"
+requires = ""
+[[components]]
+name = "interpreter"
+provides = "JuliaForever5.Interpreter"
+requires = "JuliaForever5.Provider, JuliaForever5.Tools, JuliaForever5.Request"
+[[components]]
+name = "committer"
+provides = "JuliaForever5.Committer"
+requires = "JuliaForever5.Journal, JuliaForever5.Observer"
+[[components]]
+name = "agent"
+provides = "JuliaForever5.AgentSpec"
+requires = "JuliaForever5.Policy, JuliaForever5.Interpreter, JuliaForever5.Committer"
+
+[[trace]]
+content = "Calculate 2 + 5 and 3 × 4"
+event = "UserMessage"
+session = "tools"
+[[trace]]
+content = "sum: add(2, 5); product: multiply(3, 4)"
+event = "ToolRequests"
+session = "tools"
+[[trace]]
+content = "sum = 7; product = 12"
+event = "ToolsCompleted"
+session = "tools"
+[[trace]]
+content = "sum = 7; product = 12"
+event = "FinalResponse"
+session = "tools"
+[[trace]]
+content = "Continue with the replacement"
+event = "UserMessage"
+session = "tools"
+[[trace]]
+content = "replacement provider"
+event = "FinalResponse"
+session = "tools"
+[[trace]]
+content = "hello"
+event = "PluginMessage"
+session = "extension"
+[[trace]]
+content = "first"
+event = "Stamped"
+session = "extension"
+[[trace]]
+content = "second"
+event = "Stamped"
+session = "extension"
+[[trace]]
+content = "projected:HELLO"
+event = "FinalResponse"
+session = "extension"
+[[trace]]
+content = "left input"
+event = "UserMessage"
+session = "left"
+[[trace]]
+content = "right input"
+event = "UserMessage"
+session = "right"
+[[trace]]
+content = "left:3"
+event = "FinalResponse"
+session = "left"
+[[trace]]
+content = "right:5"
+event = "FinalResponse"
+session = "right"

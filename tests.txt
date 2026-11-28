@@ -1,0 +1,46 @@
+  Installing known registries into `~/.julia`
+       Added `General` registry to ~/.julia/registries
+     Cloning git-repo `https://github.com/D3MZ/Components.jl`
+    Updating `~/work/julia-forever-5/julia-forever-5/Project.toml`
+  [1f1b981e] + Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
+    Updating `~/work/julia-forever-5/julia-forever-5/Manifest.toml`
+  [1f1b981e] + Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
+Precompiling packages...
+   0.2 s  ✓ Components
+   0.2 s  ✓ JuliaForever5
+  2 dependencies successfully precompiled in 0 seconds
+     Testing JuliaForever5
+      Status `/tmp/jl_w07Ahx/Project.toml`
+  [1f1b981e] Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
+  [62de21a2] JuliaForever5 v0.1.0 `~/work/julia-forever-5/julia-forever-5`
+  [9e88b42a] Serialization v1.11.0
+  [8dfed614] Test v1.11.0
+      Status `/tmp/jl_w07Ahx/Manifest.toml`
+  [1f1b981e] Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
+  [62de21a2] JuliaForever5 v0.1.0 `~/work/julia-forever-5/julia-forever-5`
+  [2a0f44e3] Base64 v1.11.0
+  [b77e0a4c] InteractiveUtils v1.11.0
+  [ac6e5ff7] JuliaSyntaxHighlighting v1.12.0
+  [56ddb016] Logging v1.11.0
+  [d6f4376e] Markdown v1.11.0
+  [9a3f8284] Random v1.11.0
+  [ea8e919c] SHA v1.0.0
+  [9e88b42a] Serialization v1.11.0
+  [f489334b] StyledStrings v1.11.0
+  [8dfed614] Test v1.11.0
+     Testing Running tests...
+Test Summary:      | Pass  Total  Time
+Plugin composition |   10     10  8.6s
+Test Summary:                         | Pass  Total  Time
+Validation precedes lifecycle effects |    7      7  0.7s
+Test Summary:                 | Pass  Total  Time
+Journal failure stops effects |    3      3  1.0s
+Test Summary:                                  | Pass  Total  Time
+Observer failure preserves its committed input |    9      9  1.5s
+Test Summary:                                      | Pass  Total  Time
+Interpreters must produce events and make progress |    4      4  0.0s
+Test Summary:                          | Pass  Total  Time
+Contribution registration owns cleanup |    5      5  1.3s
+Test Summary:                   | Pass  Total  Time
+Iteration inspection and resume |   17     17  1.9s
+     Testing JuliaForever5 tests passed 

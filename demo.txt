@@ -1,0 +1,11 @@
+PASS  Provider → tools → final: Two tools execute in request order; the provider receives both results and completes.
+PASS  Commit before continuation: Every event reaches the journal before observers or the next inference; collect(run) persists the complete run.
+PASS  Append-only snapshots and replay: Earlier session values remain unchanged; each recorded Commit reconstructs its observed snapshot without invoking effects.
+PASS  Replace provider and observer: Components rebuilds dependent agents while preserving the existing journal and tool services.
+PASS  Replacement preserves history: The replacement appends a new turn; only the new observer receives it and all earlier events survive.
+PASS  Replay has no effects: Restoring the last committed snapshot leaves provider, journal, and observer counts unchanged.
+PASS  Third-party events and actions: A plugin adds event and action types through dispatch; the three-action batch loses no action and preserves its order.
+PASS  Native function composition: Request projection uses ordinary f ∘ g ∘ h; the provider receives the composed result without changes to the agent core.
+PASS  Scoped provider composition: Each scoped agent gets its own provider and inherits the shared journal through Components dependency resolution.
+PASS  Independent forks and native tasks: Two Threads.@spawn runs use explicitly selected context, retain separate histories, and never append to their parent.
+Recorded 14 events in evidence/results.toml
