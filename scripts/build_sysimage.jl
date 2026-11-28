@@ -1,5 +1,7 @@
 using PackageCompiler, Libdl, SHA
 
+# Bound compiler peak memory independently of the application's worker threads.
+get!(ENV, "JULIA_IMAGE_THREADS", "1")
 root = dirname(@__DIR__)
 output = abspath(get(ARGS, 1, joinpath(root, "build", "juliaforever.$(Libdl.dlext)")))
 mkpath(dirname(output))
@@ -7,7 +9,7 @@ sources = sort(vcat([joinpath(folder, name) for (folder, _, names) in walkdir(jo
 fingerprint() = join((bytes2hex(open(sha256, path)) * "  " * relpath(path, root) for path in sources), '\n') * "\n"
 before = fingerprint()
 trace = abspath(get(ARGS, 2, joinpath(root, "build", "terminal-trace.jl")))
-@info "Building terminal system image" julia=VERSION compiler=Base.pkgversion(PackageCompiler) output trace
+@info "Building terminal system image" julia=VERSION compiler=Base.pkgversion(PackageCompiler) image_threads=ENV["JULIA_IMAGE_THREADS"] output trace
 flush(stderr)
 
 # Keep the compiler: newly generated component methods must remain executable.

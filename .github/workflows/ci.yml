@@ -63,6 +63,7 @@ jobs:
     env:
       JULIA_NUM_THREADS: '4,1'
       JULIA_CPU_TARGET: generic
+      JULIA_IMAGE_THREADS: '1'
     defaults:
       run:
         shell: bash

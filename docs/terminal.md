@@ -75,7 +75,7 @@ Inspect the wide CPU panel, narrow command menu, replaced renderer and continued
 
 ## Build and measure startup
 
-The optional system image retains Julia's compiler so agents can define new methods after startup. It compiles common input, rendering, output and component paths ahead of launch. Installation and compilation are separate from process-cold startup.
+The optional system image retains Julia's compiler so agents can define new methods after startup. It compiles common input, rendering, output and component paths ahead of launch. Installation and compilation are separate from process-cold startup. The builder defaults `JULIA_IMAGE_THREADS` to one to limit compilation memory; this is independent of the running application's worker count. The [Julia documentation](https://docs.julialang.org/en/v1/manual/environment-variables/#JULIA_IMAGE_THREADS) defines that setting.
 
 ```sh
 npm install --prefix /tmp/juliaforever-pi @earendil-works/pi-coding-agent@1.7.0
