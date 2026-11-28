@@ -12,6 +12,9 @@ export Journal, MemoryJournal, Skill, discoverskills, loadskills, configuration,
 export Host, hoststate, activesession, install!, submit, command, commandcompletions, keybindings, keycommand, terminalview, plainview, jsonview, TerminalModel, launchterminal, launchcli, serveweb, terminalbuffer, renderterminal
 export TerminalTheme, TerminalPresentation, TerminalControl, TerminalPanel, terminalprofile, terminalrender, terminalinput!, cpucomponent, bindworkspace!
 
+export ComponentController, componentcatalog, setcomponent!, webstate
+export subscribe, unsubscribe!
+
 include("core.jl")
 include("run.jl")
 include("components.jl")
@@ -22,5 +25,7 @@ include("plugins/providers.jl")
 include("plugins/interfaces.jl")
 include("defaults.jl")
 include("host.jl")
+include("observers.jl")
+include("webhost.jl")
 
 end

@@ -11,13 +11,13 @@ Versions are resolved at each benchmark run; measurements come from the same mac
 <!-- harness-benchmark:start -->
 | Agent | Version | On-disk payload | Cold start | Cold-start RSS | First TUI paint | Session RSS |
 |---|---|---:|---:|---:|---:|---:|
-| **Julia Forever** | 0.1.0 | 457.72 MiB | 590.03 ms | 443.11 MiB | 2,383.67 ms | 481.49 MiB |
-| [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) | 1.7.0 | 239.46 MiB | 193.98 ms | 104.73 MiB | 405.11 ms | 137.24 MiB |
-| [DSH](https://www.npmjs.com/package/@deepseek-ai/dsh) | 0.2.2-rc.5 / TUI 0.20.2 | 1,146.62 MiB | 91.01 ms | 67.02 MiB | — | — |
-| [Claude Code](https://www.npmjs.com/package/@anthropic-ai/claude-code) | 2.1.332 | 383.69 MiB | 11.82 ms | 31.73 MiB | — | — |
-| [Codex](https://www.npmjs.com/package/@openai/codex) | 0.172.0 | 503.25 MiB | 7.66 ms | 31.73 MiB | — | — |
+| **Julia Forever** | 0.1.0 | 457.80 MiB | 467.84 ms | 443.33 MiB | 2,344.92 ms | 474.48 MiB |
+| [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) | 1.7.0 | 239.46 MiB | 161.38 ms | 101.75 MiB | 341.32 ms | 134.88 MiB |
+| [DSH](https://www.npmjs.com/package/@deepseek-ai/dsh) | 0.2.2-rc.5 / TUI 0.20.2 | 1,146.62 MiB | 52.83 ms | 67.11 MiB | — | — |
+| [Claude Code](https://www.npmjs.com/package/@anthropic-ai/claude-code) | 2.1.332 | 383.69 MiB | 7.68 ms | 32.81 MiB | — | — |
+| [Codex](https://www.npmjs.com/package/@openai/codex) | 0.172.0 | 503.25 MiB | 4.49 ms | 31.60 MiB | — | — |
 
-Measured source: [`a5badebbbbce`](https://github.com/D3MZ/julia-forever-5/commit/a5badebbbbce671d87ad345c10ed7a72e3c773e2). [Raw trials, setup logs and terminal screens](https://github.com/D3MZ/julia-forever-5/actions/runs/46168620922).
+Measured source: [`fea30276d6a5`](https://github.com/D3MZ/julia-forever-5/commit/fea30276d6a55f6f5cf0ec07f7ae91df8f6a908e). [Raw trials, setup logs and terminal screens](https://github.com/D3MZ/julia-forever-5/actions/runs/46172071466).
 
 Unavailable measurements (see logs): DSH, Claude Code, Codex.
 <!-- harness-benchmark:end -->
@@ -30,15 +30,14 @@ Cold start measures a fresh process executing `--version` (warm filesystem cache
 
 [Benchmark implementation and build instructions](scripts/benchmark/README.md) · [Benchmark workflow and raw results](https://github.com/D3MZ/julia-forever-5/actions/workflows/benchmark.yml).
 
-## Axiomatic design
+## Plugin contracts and replacement isolation
 
 A plugin is a function over its own input values. The profile is their product:
 
 ```math
 \begin{aligned}
 P &= \prod_{i=1}^{20} P_i, & f_i &: X_i \to Y_i \\
-\mathrm{replace}_j(P,g)_i &= \begin{cases}g&i=j\\P_i&i\ne j\end{cases} \\
-D_{ij} &= [\mathrm{owner}(FR_i)=P_j], & D &= I_{20}
+\mathrm{replace}_j(P,g)_i &= \begin{cases}g&i=j\\P_i&i\ne j\end{cases}
 \end{aligned}
 ```
 
@@ -77,7 +76,27 @@ R_{ij}=[P_i^{\mathrm{after\ replace}_j}\ne P_i^{\mathrm{before\ replace}_j}]
 
 ![Measured component replacement influence](https://raw.githubusercontent.com/D3MZ/julia-forever-5/evidence/axiomatic.svg)
 
-The image is generated from the replacement measurements in `results.toml`. Off-diagonal cells must be zero. The tests also inspect every declaration's empty dependency set and exercise unrelated operations after replacement. This measures replacement isolation. Answer content still depends on the supplied context, model, and tool results; that dataflow is implemented by the shared kernel.
+The image is generated from the replacement measurements in `results.toml`. Off-diagonal cells must be zero. This test installs a marker callback in each slot, records callback identity, restores the original, and then executes the restored profile. It measures registration and replacement isolation; it does not test arbitrary replacements' behavior. Answer content still depends on context, model, and tool results through the shared kernel.
+
+An Axiomatic Design matrix describes which design parameters affect functional requirements. Assigning one owner to each requirement does not measure that influence. The replacement matrix above is a narrower implementation measurement; neither a diagonal identity matrix nor an empty `requires` tuple proves information hiding, behavioral substitution, or resource isolation.
+
+### Behavioral contract audit
+
+![Behavioral contract audit](https://raw.githubusercontent.com/D3MZ/julia-forever-5/evidence/contracts.svg)
+
+Rows describe specific contract probes or reviewed limits; columns identify the participating plugin roles, kernel, and Components runtime. A row's result applies to that interaction, not to each column as a separate cause. There is no diagonal target: intended dataflow can cross several roles while preserving their contracts.
+
+| Cell | Meaning |
+|---|---|
+| **P — passed probe** | The named executed scenario preserved its asserted contract. |
+| **F — reproduced gap** | The named executed scenario exposed a known missing behavior. |
+| **L — documented limit** | The row identifies an explicitly scoped limitation, with execution or source-review evidence. |
+| **? — not verified** | No verification of this claim is provided. |
+| **· — not assessed** | This row makes no contract assertion for this role; the cell is not proof of isolation. |
+
+Each record in `results.toml` includes its observed status, independent expected status, participants, evidence method, source, and detail. CI rejects a regression in a promised contract and requires the audit to be updated when a known gap changes. A successful workflow can therefore contain explicitly red known-gap rows and amber limitations; they are never relabeled as passed behavior. Passing probes cover their stated cases, not all implementations, schedules, or inputs.
+
+The audit covers coherent profile acquisition, active/queued/future run replacement, stopped-child result retrieval, effective shortcut presentation, command discovery, and the existing execution scenarios. Resource ownership and unverified combinations remain visible. [Probe implementations](test/contracts.jl) · [Detailed report](https://github.com/D3MZ/julia-forever-5/blob/evidence/contracts.md) · [Raw observations](https://github.com/D3MZ/julia-forever-5/blob/evidence/results.toml).
 
 Pure profile replacement uses Julia directly:
 
@@ -102,9 +121,11 @@ updated = AgentSpec(pluginvalues(runtime, keys(plugins)), settings)
 install!(host, updated)
 ```
 
-Installation replaces the host's profile atomically. Subsequent host submissions capture the installed profile; running and already-queued runs retain theirs. Children inherit their spawning run's profile. Ordinary execution callbacks receive that captured profile without a registry lookup.
+`pluginvalues` resolves all requested services with Components' atomic tuple lookup before extracting their callbacks, so concurrent registry reconfiguration cannot mix generations within one acquired profile. Installation then replaces the host's profile atomically. Subsequent host submissions capture the installed profile; running and already-queued runs retain theirs. Children inherit their spawning run's profile. Ordinary execution callbacks receive that captured profile without a registry lookup.
 
-`pluginvalues` reads the complete profile under one registry lock. A shared `AgentSpec` gives each `Host` an isolated persistent Julia workspace, including when both use the session name `:main`. Bind additional workspace values through `hoststate(host).agent.plugins.code`. Installing another host's CodeMode returns the effective profile with an isolated workspace.
+A shared `AgentSpec` gives each `Host` an isolated persistent Julia workspace, including when both use the session name `:main`. Bind additional workspace values through `hoststate(host).agent.plugins.code`. Installing another host's CodeMode returns the effective profile with an isolated workspace.
+
+The base adapter registers already constructed callbacks with no-op shutdown. These captured references are not resource leases. Installing or removing a slot does not stop an already running terminal/server, drain its readers, or migrate its private state. Components can order real start/stop callbacks when supplied; ownership and draining of active users must be explicit before such cleanup is connected to retained run profiles.
 
 ```math
 P_r=P_{\mathrm{caller}}(t_{\mathrm{submit}}),\qquad
@@ -191,6 +212,8 @@ Tool execution can overlap; results retain request order. Actions that need prev
 
 The shared kernel schedules child requests returned by the `spawn` plugin. Children start with empty history by default; `through` explicitly selects an inherited prefix. Child results enter a parent only through an explicit `agentresult` call, including a later turn in the same parent session. Same-session continuations retain the child handle registry. Their notices can share a UI observer without sharing conversations.
 
+For a child ending in `FinalResponse`, `agentresult` returns `(; session, response)`. A child ending without a final response returns `(; session, response=nothing, status=:stopped, history)`, retaining its complete committed history. This covers cooperative cancellation during tool execution, limits, empty histories, and custom policies without treating a tool result or user message as an assistant response.
+
 ```julia
 handle = spawnrun(agent, session, UserMessage("Work on this."))
 stop!(handle)
@@ -227,10 +250,10 @@ Other entry points:
 
 ```julia
 agent.plugins.cli(text -> submit(host, text); events=host.events)
-server = agent.plugins.web(text -> submit(host, text); events=host.events, host="127.0.0.1", port=8080)
+server = serveweb(host; host="127.0.0.1", port=8080)
 ```
 
-The CLI task and HTTP server return without waiting for an agent response. Each adapter can observe the host stream, including children that finish after their parent. A supplied channel has one consumer; each interface can also operate with its submitted handles' local streams.
+The CLI task and HTTP server return without waiting for an agent response. Each adapter can observe the host stream, including children that finish after their parent. `serveweb(host)` owns an independent host subscription. Other simultaneous adapters can use `events=subscribe(host)`; `unsubscribe!(host, events)` detaches a reader. The legacy `host.events` channel remains available to its original consumer, and each interface can also operate with its submitted handles' local streams.
 
 At CLI input completion, the output task waits for the lifecycle relation below, after printing each finished notice. A native condition suspends the waiting task:
 
@@ -238,7 +261,25 @@ At CLI input completion, the output task waits for the lifecycle relation below,
 (\mathrm{submitted}\cup\mathrm{started})\subseteq\mathrm{finished}.
 ```
 
-The web interface exposes `/events/<cursor>` for host-wide observation and `/runs/<id>` for a single run. Its selected session uses the same `/switch` and `/cancel` commands.
+The web interface exposes `/events/<cursor>` for host-wide observation and `/runs/<id>` for a single run. The browser receives Julia-rendered fragments from `/view` and condition-based long polling at `/view/<cursor>`, with a replay cursor for reconnects. Its selected session uses the same `/switch` and `/cancel` commands, with an explicit session target so another interface cannot redirect its submission.
+
+### Web component
+
+```sh
+julia --project --threads=auto,1 examples/web.jl
+```
+
+Open `http://127.0.0.1:8080`. The web component uses the terminal's dark plum, pink, cyan, and violet palette, with a conversation rail, streaming transcript, code blocks, anchored composer, command palette, and mobile navigation. Enter submits; Shift+Enter inserts a newline; Ctrl/Cmd+K opens commands. Tool details expand on demand.
+
+Julia owns the page, conversation rendering, Markdown, session projections, component discovery, search, and command presentation. [HypertextLiteral.jl](https://github.com/JuliaPluto/HypertextLiteral.jl) provides escaped HTML composition; Julia's `Markdown` standard library parses messages. The renderer loads when the default web component starts. A small JavaScript bridge handles browser input, focus, clipboard access, and applying the rendered fragments; there is no frontend build or JavaScript application framework.
+
+**Components** reads the running Components registry. Search matches names, roles, descriptions, and categories. Optional components can be disabled and restored; required contracts show a disabled switch and its reason. Changes apply to new runs and future interface launches. Existing runs retain the profile captured at submission. A browser reload reads the confirmed host state; this does not imply persistence across Julia process restarts.
+
+The host owns `ComponentController`; the web adapter receives snapshot, catalogue, and control callbacks. The adapter never receives the registry or invokes a peer plugin. A new registered `Service{:name}` appears without editing or rebuilding the frontend. Optional metadata supplies its display name, description, category, and advertised tool names. [API, component contracts, and design references](docs/web.md).
+
+![Web conversation from the actual Julia host](https://raw.githubusercontent.com/D3MZ/julia-forever-5/evidence/web/desktop-chat.png)
+
+[Component catalogue](https://github.com/D3MZ/julia-forever-5/blob/evidence/web/components.png) · [Disabled component](https://github.com/D3MZ/julia-forever-5/blob/evidence/web/components-filtered.png) · [Live registration](https://github.com/D3MZ/julia-forever-5/blob/evidence/web/components-discovered.png) · [Mobile conversation](https://github.com/D3MZ/julia-forever-5/blob/evidence/web/mobile-chat.png) · [All web evidence](https://github.com/D3MZ/julia-forever-5/tree/evidence/web)
 
 ### Configuration composition
 
@@ -299,7 +340,7 @@ The kernel routes `Invocation{:arithmetic}` to that slot. Neither tool resolutio
 
 Restoration uses the same threaded run API with an empty action policy. The worker awaits the preceding session run, reads the journal, and publishes the restored session without re-executing actions. The host lock covers scheduling only. Disk journal locks are scoped to individual sessions.
 
-Logging consumes notices independently. Skills are instruction resources loaded from selected `SKILL.md` files. Usage projects provider-reported counts from history, with thinking included in total output and exposed separately as reasoning. Imported protocol histories are encoded for the destination; native continuation blocks and signatures remain unchanged.
+Logging receives diagnostic notices separately from journal storage; callbacks run synchronously in the publishing task. Skills are instruction resources loaded from selected `SKILL.md` files. Usage projects provider-reported counts from history, with thinking included in total output and exposed separately as reasoning. Imported protocol histories are encoded for the destination; native continuation blocks and signatures remain unchanged.
 
 With supplied per-million rates, the cost estimate is:
 
@@ -309,7 +350,7 @@ With supplied per-million rates, the cost estimate is:
 
 Provider-specific billing categories, such as cache-write duration, can be represented by replacing the usage plugin.
 
-Functions assume valid inputs. There is no custom error-handling, retry, or rollback layer.
+Core functions assume valid inputs. The HTTP boundary validates browser requests; the execution kernel has no custom retry or rollback layer.
 
 ## Validation and screenshots
 
@@ -317,11 +358,17 @@ Functions assume valid inputs. There is no custom error-handling, retry, or roll
 julia --project --threads=4,1 -e 'using Pkg; Pkg.test()'
 julia --project --threads=4,1 examples/demo.jl
 julia --project --threads=4,1 examples/evidence.jl evidence/results.toml
+python -m pip install playwright==1.65.2
+python -m playwright install chromium
+python scripts/render_evidence.py evidence/results.toml
+python scripts/web_evidence.py --output evidence/web
 ```
 
 Tests exercise real plugin execution, file/shell/Julia tools, disk restoration, skill loading, protocol continuation, local HTTP/SSE streaming, actual Tachikoma rendering, web requests, and gated concurrent runs. The gates demonstrate that a fast peer finishes while another provider remains suspended, without timing thresholds. Provider fixtures and localhost servers make CI independent of paid credentials.
 
-CI publishes logs, raw measurements, the replacement matrix, a native Tachikoma render, and screenshots to the [evidence branch](https://github.com/D3MZ/julia-forever-5/tree/evidence). The source commit and workflow run are recorded with each result.
+Web checks run a real Julia HTTP server and deterministic provider. They verify registry discovery, reversible component toggles, unchanged unrelated slots, profile pinning, independent event subscriptions, targeted session submission, streaming, child sessions, keyboard controls, and viewport bounds. CI captures desktop/mobile conversations, component search and toggles, live registration, streaming, a child session, and the command palette. Each PNG includes a separate recorded backend state and source hashes. Screenshots are execution evidence; functional and layout assertions detect regressions. Pixel-baseline comparison is not claimed.
+
+CI publishes logs, raw measurements, the replacement matrix, behavioral contract audit, a native Tachikoma render, and screenshots to the [evidence branch](https://github.com/D3MZ/julia-forever-5/tree/evidence). The source commit and workflow run are recorded with each result.
 
 ![Actual Tachikoma rendering from the executed tool scenario](https://raw.githubusercontent.com/D3MZ/julia-forever-5/evidence/terminal.png)
 
@@ -338,7 +385,10 @@ CI publishes logs, raw measurements, the replacement matrix, a native Tachikoma 
 | `src/plugins/tools.jl` | Catalog, filesystem, shell, Julia workspaces |
 | `src/plugins/storage.jl` | Journals, logging, skills, configuration |
 | `src/plugins/providers.jl` | Four protocol codecs, credentials, SSE transport |
-| `src/plugins/interfaces.jl` | Pure views and commands; Tachikoma, CLI, HTTP adapters |
+| `src/plugins/interfaces.jl` | Shared projections and commands; Tachikoma and CLI adapters |
+| `src/plugins/web.jl`, `src/plugins/webviews.jl`, `src/plugins/web/` | Independent HTTP adapter, Julia views, and browser bridge/styles |
+| `src/webhost.jl` | Host-owned component discovery, reversible controls, and web composition |
+| `src/observers.jl` | Independent host notice subscriptions |
 | `src/defaults.jl` | Complete base profile |
 | `src/host.jl` | Session selection and command dispatch |
 

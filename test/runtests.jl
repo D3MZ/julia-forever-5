@@ -9,6 +9,14 @@ include("scenarios.jl")
             @test check.passed
         end
     end
+    @testset "Behavioral contract audit" begin
+        @test allunique(contract.id for contract in observed.contracts)
+        for contract in observed.contracts
+            @testset "$(contract.name) [$(contract.status)]" begin
+                @test contract.status == contract.expected
+            end
+        end
+    end
 end
 flush(stdout)
 
@@ -24,6 +32,10 @@ flush(stdout)
 include("terminalcomponents.jl")
 include("terminalstyle.jl")
 include("terminalperformance.jl")
+flush(stdout)
+include("observers.jl")
+include("web.jl")
+include("webviews.jl")
 flush(stdout)
 include("swarm.jl")
 flush(stdout)

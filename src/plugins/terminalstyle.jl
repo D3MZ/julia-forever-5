@@ -119,7 +119,8 @@ function terminalstatus!(model, area, buffer, theme)
     snapshot = model.views[model.selected]
     color = getproperty(theme, get(STATUSCOLORS, snapshot.status, :warning))
     left = [Tachikoma.Span(" $(snapshot.status) ", Tachikoma.Style(fg=color, bg=theme.background, bold=true)), Tachikoma.Span(snapshot.usage, Tachikoma.Style(fg=theme.muted, bg=theme.background))]
-    hints = area.width >= 100 ? "Enter send  / commands  Tab session  Ctrl+X stop  Esc quit " : "Enter send  / commands "
+    bindings = area.width >= 100 ? model.ui.bindings : filter(pair -> last(pair) === :submit, model.ui.bindings)
+    hints = "/ commands  " * bindinghints(bindings) * " "
     Tachikoma.render(Tachikoma.StatusBar(; left, right=[Tachikoma.Span(hints, Tachikoma.Style(fg=theme.muted, bg=theme.background))], style=Tachikoma.Style(bg=theme.background)), area, buffer)
 end
 
