@@ -1,46 +1,195 @@
   Installing known registries into `~/.julia`
        Added `General` registry to ~/.julia/registries
      Cloning git-repo `https://github.com/D3MZ/Components.jl`
+   Installed CodecZlib ────────── v0.7.9
+   Installed URIs ─────────────── v1.7.3
+   Installed StructUtils ──────── v2.12.1
+   Installed TranscodingStreams ─ v0.11.3
+   Installed PrecompileTools ──── v1.4.0
+   Installed HTTP ─────────────── v2.16.0
+   Installed EnumX ────────────── v1.0.7
+   Installed Parsers ──────────── v3.0.6
+   Installed CodecZstd ────────── v0.8.7
+   Installed JSON ─────────────── v1.13.4
+   Installed Preferences ──────── v1.6.1
+   Installed Tachikoma ────────── v2.8.1
+   Installed Reseau ───────────── v1.7.1
     Updating `~/work/julia-forever-5/julia-forever-5/Project.toml`
   [1f1b981e] + Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
+  [cd3eb016] + HTTP v2.16.0
+  [682c06a0] + JSON v1.13.4
+  [468859d6] + Tachikoma v2.8.1
+  [56ddb016] ~ Logging ⇒ v1.11.0
+  [9e88b42a] ~ Serialization ⇒ v1.11.0
+  [fa267f1f] ~ TOML ⇒ v1.0.3
     Updating `~/work/julia-forever-5/julia-forever-5/Manifest.toml`
+  [944b1d66] + CodecZlib v0.7.9
+  [6b39b394] + CodecZstd v0.8.7
   [1f1b981e] + Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
+  [4e289a0a] + EnumX v1.0.7
+  [cd3eb016] + HTTP v2.16.0
+  [682c06a0] + JSON v1.13.4
+  [69de0a69] + Parsers v3.0.6
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [802f3686] + Reseau v1.7.1
+  [ec057cc2] + StructUtils v2.12.1
+  [468859d6] + Tachikoma v2.8.1
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [5c2747f8] + URIs v1.7.3
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [b27032c2] + LibCURL v1.0.0
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [56ddb016] ~ Logging ⇒ v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.13.0
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.0.0
+  [9e88b42a] ~ Serialization ⇒ v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] ~ TOML ⇒ v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [deac9b47] + LibCURL_jll v8.22.0+0
+  [e37daf67] + LibGit2_jll v1.9.7+0
+  [29816b5a] + LibSSH2_jll v1.11.104+0
+  [14a3606d] + MozillaCACerts_jll v2026.11.5
+  [458c3c95] + OpenSSL_jll v3.5.8+0
+  [efcefdf7] + PCRE2_jll v10.47.0+0
+  [83775a58] + Zlib_jll v1.3.2+0
+  [3161d3a3] + Zstd_jll v1.5.7+1
+  [8e850ede] + nghttp2_jll v1.70.0+0
+  [3f19e933] + p7zip_jll v17.8.5+0
 Precompiling packages...
-   0.2 s  ✓ Components
-   0.2 s  ✓ JuliaForever5
-  2 dependencies successfully precompiled in 0 seconds
+   0.6 s  ✓ EnumX
+   0.7 s  ✓ Components
+   0.9 s  ✓ URIs
+   0.9 s  ✓ TranscodingStreams
+   0.5 s  ✓ CodecZlib
+   0.9 s  ✓ Preferences
+   1.0 s  ✓ CodecZstd
+   2.1 s  ✓ StructUtils
+   0.6 s  ✓ PrecompileTools
+   9.4 s  ✓ Tachikoma
+  26.9 s  ✓ Parsers
+  37.6 s  ✓ Reseau
+  17.1 s  ✓ JSON
+   0.5 s  ✓ JSON → JSONSerializationExt
+  56.4 s  ✓ HTTP
+   1.8 s  ✓ JuliaForever5
+  16 dependencies successfully precompiled in 98 seconds. 32 already precompiled.
      Testing JuliaForever5
-      Status `/tmp/jl_w07Ahx/Project.toml`
+      Status `/tmp/jl_Gy6HAq/Project.toml`
   [1f1b981e] Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
+  [cd3eb016] HTTP v2.16.0
+  [682c06a0] JSON v1.13.4
   [62de21a2] JuliaForever5 v0.1.0 `~/work/julia-forever-5/julia-forever-5`
+  [468859d6] Tachikoma v2.8.1
+  [56ddb016] Logging v1.11.0
   [9e88b42a] Serialization v1.11.0
+  [fa267f1f] TOML v1.0.3
   [8dfed614] Test v1.11.0
-      Status `/tmp/jl_w07Ahx/Manifest.toml`
+      Status `/tmp/jl_Gy6HAq/Manifest.toml`
+  [944b1d66] CodecZlib v0.7.9
+  [6b39b394] CodecZstd v0.8.7
   [1f1b981e] Components v0.1.0 `https://github.com/D3MZ/Components.jl#022290d`
+  [4e289a0a] EnumX v1.0.7
+  [cd3eb016] HTTP v2.16.0
+  [682c06a0] JSON v1.13.4
   [62de21a2] JuliaForever5 v0.1.0 `~/work/julia-forever-5/julia-forever-5`
+  [69de0a69] Parsers v3.0.6
+  [aea7be01] PrecompileTools v1.4.0
+  [21216c6a] Preferences v1.6.1
+  [802f3686] Reseau v1.7.1
+  [ec057cc2] StructUtils v2.12.1
+  [468859d6] Tachikoma v2.8.1
+  [3bb67fe8] TranscodingStreams v0.11.3
+  [5c2747f8] URIs v1.7.3
+  [0dad84c5] ArgTools v1.1.2
+  [56f22d72] Artifacts v1.11.0
   [2a0f44e3] Base64 v1.11.0
+  [ade2ca70] Dates v1.11.0
+  [f43a241f] Downloads v1.7.0
+  [7b1f6079] FileWatching v1.11.0
   [b77e0a4c] InteractiveUtils v1.11.0
   [ac6e5ff7] JuliaSyntaxHighlighting v1.12.0
+  [b27032c2] LibCURL v1.0.0
+  [76f85450] LibGit2 v1.11.0
+  [8f399da3] Libdl v1.11.0
   [56ddb016] Logging v1.11.0
   [d6f4376e] Markdown v1.11.0
+  [ca575930] NetworkOptions v1.3.0
+  [44cfe95a] Pkg v1.13.0
+  [de0858da] Printf v1.11.0
+  [3fa0cd96] REPL v1.11.0
   [9a3f8284] Random v1.11.0
   [ea8e919c] SHA v1.0.0
   [9e88b42a] Serialization v1.11.0
+  [6462fe0b] Sockets v1.11.0
   [f489334b] StyledStrings v1.11.0
+  [fa267f1f] TOML v1.0.3
+  [a4e569a6] Tar v1.10.0
   [8dfed614] Test v1.11.0
+  [cf7118a7] UUIDs v1.11.0
+  [4ec0a83e] Unicode v1.11.0
+  [e66e0078] CompilerSupportLibraries_jll v1.5.5+2
+  [deac9b47] LibCURL_jll v8.22.0+0
+  [e37daf67] LibGit2_jll v1.9.7+0
+  [29816b5a] LibSSH2_jll v1.11.104+0
+  [14a3606d] MozillaCACerts_jll v2026.11.5
+  [458c3c95] OpenSSL_jll v3.5.8+0
+  [efcefdf7] PCRE2_jll v10.47.0+0
+  [83775a58] Zlib_jll v1.3.2+0
+  [3161d3a3] Zstd_jll v1.5.7+1
+  [8e850ede] nghttp2_jll v1.70.0+0
+  [3f19e933] p7zip_jll v17.8.5+0
      Testing Running tests...
-Test Summary:      | Pass  Total  Time
-Plugin composition |   10     10  8.6s
-Test Summary:                         | Pass  Total  Time
-Validation precedes lifecycle effects |    7      7  0.7s
-Test Summary:                 | Pass  Total  Time
-Journal failure stops effects |    3      3  1.0s
-Test Summary:                                  | Pass  Total  Time
-Observer failure preserves its committed input |    9      9  1.5s
-Test Summary:                                      | Pass  Total  Time
-Interpreters must produce events and make progress |    4      4  0.0s
+Test Summary:          | Pass  Total   Time
+Full harness scenarios |   13     13  43.7s
+Test Summary:                                       | Pass  Total   Time
+Provider protocols preserve tool and native history |   57     57  12.7s
+Test Summary:              | Pass  Total  Time
+Independent authentication |    5      5  0.1s
+Test Summary:             | Pass  Total  Time
+Actual HTTP SSE transport |    5      5  5.7s
+Test Summary:                  | Pass  Total  Time
+Input and presentation plugins |   20     20  2.3s
+Test Summary:                     | Pass  Total  Time
+Tachikoma owns its view mutations |   13     13  0.6s
+Test Summary:                                           | Pass  Total  Time
+Transcript follows output and supports native scrolling |    5      5  0.5s
+Test Summary:                                   | Pass  Total  Time
+UI remains responsive while a native task waits |    9      9  1.4s
+Test Summary:                  | Pass  Total  Time
+HTTP command and run endpoints |    5      5  2.8s
+Test Summary:                                     | Pass  Total  Time
+One waiting provider does not block another agent |    3      3  0.8s
+Test Summary:                                        | Pass  Total  Time
+Tool batch starts all tasks and preserves call order |    3      3  1.2s
+Test Summary:                                                        | Pass  Total  Time
+Spawning returns before child completion and cancellation propagates |    8      8  1.3s
+Test Summary:                                           | Pass  Total  Time
+Same-session host submissions queue inside worker tasks |    6      6  1.3s
+Test Summary:                            | Pass  Total  Time
+Compaction queues between complete turns |    8      8  1.4s
 Test Summary:                          | Pass  Total  Time
-Contribution registration owns cleanup |    5      5  1.3s
-Test Summary:                   | Pass  Total  Time
-Iteration inspection and resume |   17     17  1.9s
+Resume discards a completed stale tail |    4      4  0.3s
+Test Summary:                               | Pass  Total  Time
+Resume retains an unfinished session writer |    5      5  1.0s
+Test Summary:                                          | Pass  Total  Time
+Cancellation stops the executing run and queued inputs |    6      6  1.5s
      Testing JuliaForever5 tests passed 

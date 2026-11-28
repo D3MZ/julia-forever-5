@@ -1,11 +1,14 @@
-PASS  Provider → tools → final: Two tools execute in request order; the provider receives both results and completes.
-PASS  Commit before continuation: Every event reaches the journal before observers or the next inference; collect(run) persists the complete run.
-PASS  Append-only snapshots and replay: Earlier session values remain unchanged; each recorded Commit reconstructs its observed snapshot without invoking effects.
-PASS  Replace provider and observer: Components rebuilds dependent agents while preserving the existing journal and tool services.
-PASS  Replacement preserves history: The replacement appends a new turn; only the new observer receives it and all earlier events survive.
-PASS  Replay has no effects: Restoring the last committed snapshot leaves provider, journal, and observer counts unchanged.
-PASS  Third-party events and actions: A plugin adds event and action types through dispatch; the three-action batch loses no action and preserves its order.
-PASS  Native function composition: Request projection uses ordinary f ∘ g ∘ h; the provider receives the composed result without changes to the agent core.
-PASS  Scoped provider composition: Each scoped agent gets its own provider and inherits the shared journal through Components dependency resolution.
-PASS  Independent forks and native tasks: Two Threads.@spawn runs use explicitly selected context, retain separate histories, and never append to their parent.
-Recorded 14 events in evidence/results.toml
+PASS  Filesystem and shell tools: The real tools write and read a file, list its directory, find its second line, and execute a shell command.
+PASS  Persistent session code mode: Successive Julia tool calls share one session workspace; another session cannot see its bindings.
+PASS  Skills and streamed inference: A discovered SKILL.md becomes system context; streamed deltas and committed tool results reach the next provider request.
+PASS  Provider usage and explicit prices: Usage accumulates all four model replies; cost remains unspecified until explicit input, cached, and output prices are supplied.
+PASS  Disk journal and restoration: An independently opened journal restores the complete session; later commits preserve the existing file bytes.
+PASS  Compaction preserves original history: Compaction appends a context marker. Request projection uses the summary while the original journal events remain intact.
+PASS  Independent plugin replacement: All 20 base Components have no service dependencies; replacing each implementation changes exactly its own slot.
+PASS  Independent plugin removal: Unregistering logging preserves every unrelated plugin instance; no derived agent or interpreter component is rebuilt.
+PASS  Additional capability without core edits: A new ToolSpec routes an Invocation to an added plugin slot; the unchanged core commits its result and completes the run.
+PASS  Spawn, status, and explicit result retrieval: An agent starts a child with an explicit one-event prefix, lists its task, and retrieves its final value through the public tool API; child events stay in the child's history.
+PASS  Profiles, commands, and history selection: A TOML profile and explicit override configure a live host; slash commands fork, select skills/model, switch, restore, and compact sessions.
+PASS  Independent presentation projections: Terminal, plain text, and JSON views project the same committed history; command completion and key mapping remain separate policies.
+PASS  Limits stop at action boundaries: The pure limit policy stops after one model reply, before executing its requested external tool.
+Recorded 32 events in evidence/results.toml
