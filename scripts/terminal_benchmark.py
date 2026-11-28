@@ -219,12 +219,17 @@ def interactions(command, environment, directory, count, output, checkpoint):
         terminal.close()
 
 
+def combine_traces(output, paths):
+    statements = dict.fromkeys(line for path in paths if path.is_file() for line in path.read_text(errors="replace").splitlines() if line)
+    output.write_text("".join(line + "\n" for line in statements))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--julia", default=shutil.which("julia"))
     parser.add_argument("--pi", default=shutil.which("pi"))
     parser.add_argument("--sysimage")
-    parser.add_argument("--trace-compile", help="Write Julia precompile statements while running the real PTY scenario")
+    parser.add_argument("--trace-compile", help="Combine production startup and interaction PTY precompile statements; preserve raw traces beside the report")
     parser.add_argument("--runs", type=int, default=5)
     parser.add_argument("--samples", type=int, default=20)
     parser.add_argument("--output", type=pathlib.Path, default=ROOT / "evidence" / "terminal-benchmark.json")
@@ -249,37 +254,50 @@ def main():
         command.append(f"--sysimage={image}")
     commands = {"juliaforever": [str(ROOT / "bin" / "juliaforever")], "pi": [args.pi, "--offline", "--no-approve"]}
     probe = command.copy()
+    traces = {}
     if args.trace_compile:
         trace = pathlib.Path(args.trace_compile).resolve()
         trace.parent.mkdir(parents=True, exist_ok=True)
-        probe.append(f"--trace-compile={trace}")
+        traces = {f"startup-{index}": args.output.parent.resolve() / f"startup-juliaforever-{index}.trace.jl" for index in range(args.runs)}
+        traces["probe"] = args.output.parent.resolve() / "interactions.trace.jl"
+        for path in (trace, *traces.values()):
+            path.write_text("")
+        probe.append(f"--trace-compile={traces['probe']}")
     probe.append(str(ROOT / "scripts" / "terminal_probe.jl"))
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True))
     results = {"schema": 1, "status": "unverified", "acceptance": {}, "source": source, "dirty": dirty, "machine": {"platform": platform.platform(), "cpu": platform.processor(), "logical_cpus": os.cpu_count()}, "terminal": {"width": 120, "height": 36, "term": "xterm-256color", "reduced_motion": False}, "commands": commands, "interaction_command": probe, "pi_version": PI_VERSION, "scope": "Fresh process with installed/precompiled dependencies and uncontrolled OS file cache; PTY receive of completed visible frame, not emulator paint or photons", "startup": {"juliaforever": [], "pi": []}}
+    if traces:
+        results["trace_compile"] = {"combined": str(trace), "inputs": {name: str(path) for name, path in traces.items()}}
     if args.sysimage:
         results["sysimage_sha256"] = hashlib.file_digest(image.open("rb"), "sha256").hexdigest()
         results["sysimage_sources_sha256"] = hashlib.sha256(stamp.read_bytes()).hexdigest()
     def checkpoint(samples):
         results["interactions"] = {"samples": samples, "status": "incomplete"}
         args.output.write_text(json.dumps(results, indent=2) + "\n")
-    with tempfile.TemporaryDirectory(prefix="juliaforever-benchmark-") as workspace:
-        environment = {key: value for key, value in os.environ.items() if not any(word in key.upper() for word in ("TOKEN", "SECRET", "API_KEY", "CREDENTIAL", "AUTH"))}
-        environment.update(TERM="xterm-256color", COLORTERM="truecolor", PI_OFFLINE="1", PI_CODING_AGENT_DIR=str(pathlib.Path(workspace) / "pi"), JULIA=args.julia, JULIAFOREVER_THREADS="4,1", JULIAFOREVER_SYSIMAGE=str(image) if args.sysimage else "none", JULIAFOREVER_REDUCED_MOTION="0", TACHIKOMA_GFX="none")
-        results["launcher_environment"] = {key: environment[key] for key in ("JULIA", "JULIAFOREVER_THREADS", "JULIAFOREVER_SYSIMAGE", "JULIAFOREVER_REDUCED_MOTION")}
-        version = subprocess.check_output([args.pi, "--version"], env=environment, cwd=workspace, text=True).strip().splitlines()[-1]
-        assert version == PI_VERSION, f"Expected Pi {PI_VERSION}, observed {version}"
-        results["julia_version"] = subprocess.check_output([args.julia, "--version"], text=True).strip()
-        for index in range(args.runs):
-            for name in (("pi", "juliaforever") if index % 2 else ("juliaforever", "pi")):
-                results["startup"][name].append(startup(commands[name], environment, workspace, name, args.output.parent / f"startup-{name}-{index}.ansi"))
-                args.output.write_text(json.dumps(results, indent=2) + "\n")
-        results["interactions"] = interactions(probe, environment, workspace, args.samples, args.output.parent / "interactions.ansi", checkpoint)
-        args.output.write_text(json.dumps(results, indent=2) + "\n")
-        for sample in escapes(command + [str(ROOT / "scripts" / "terminal_probe.jl")], environment, workspace, args.output.parent):
-            results["interactions"]["samples"].append(sample)
+    try:
+        with tempfile.TemporaryDirectory(prefix="juliaforever-benchmark-") as workspace:
+            environment = {key: value for key, value in os.environ.items() if not any(word in key.upper() for word in ("TOKEN", "SECRET", "API_KEY", "CREDENTIAL", "AUTH"))}
+            environment.update(TERM="xterm-256color", COLORTERM="truecolor", PI_OFFLINE="1", PI_CODING_AGENT_DIR=str(pathlib.Path(workspace) / "pi"), JULIA=args.julia, JULIAFOREVER_THREADS="4,1", JULIAFOREVER_SYSIMAGE=str(image) if args.sysimage else "none", JULIAFOREVER_TRACE_COMPILE="", JULIAFOREVER_REDUCED_MOTION="0", TACHIKOMA_GFX="none")
+            results["launcher_environment"] = {key: environment[key] for key in ("JULIA", "JULIAFOREVER_THREADS", "JULIAFOREVER_SYSIMAGE", "JULIAFOREVER_TRACE_COMPILE", "JULIAFOREVER_REDUCED_MOTION")}
+            version = subprocess.check_output([args.pi, "--version"], env=environment, cwd=workspace, text=True).strip().splitlines()[-1]
+            assert version == PI_VERSION, f"Expected Pi {PI_VERSION}, observed {version}"
+            results["julia_version"] = subprocess.check_output([args.julia, "--version"], text=True).strip()
+            for index in range(args.runs):
+                for name in (("pi", "juliaforever") if index % 2 else ("juliaforever", "pi")):
+                    startuptrace = traces.get(f"startup-{index}") if name == "juliaforever" else None
+                    startup_environment = environment | {"JULIAFOREVER_TRACE_COMPILE": str(startuptrace) if startuptrace else ""}
+                    results["startup"][name].append(startup(commands[name], startup_environment, workspace, name, args.output.parent / f"startup-{name}-{index}.ansi"))
+                    args.output.write_text(json.dumps(results, indent=2) + "\n")
+            results["interactions"] = interactions(probe, environment, workspace, args.samples, args.output.parent / "interactions.ansi", checkpoint)
             args.output.write_text(json.dumps(results, indent=2) + "\n")
-        results["interactions"]["summary_ms"] = summary([sample["milliseconds"] for sample in results["interactions"]["samples"]])
+            for sample in escapes(command + [str(ROOT / "scripts" / "terminal_probe.jl")], environment, workspace, args.output.parent):
+                results["interactions"]["samples"].append(sample)
+                args.output.write_text(json.dumps(results, indent=2) + "\n")
+            results["interactions"]["summary_ms"] = summary([sample["milliseconds"] for sample in results["interactions"]["samples"]])
+    finally:
+        if traces:
+            combine_traces(trace, traces.values())
     startupvalues = {name: summary([sample["usable_ms"] for sample in samples]) for name, samples in results["startup"].items()}
     memoryvalues = {name: {metric: max(sample["settled_memory"][metric] for sample in samples) for metric in ("rss_bytes", "peak_rss_bytes")} for name, samples in results["startup"].items()}
     results["startup_summary_ms"] = startupvalues

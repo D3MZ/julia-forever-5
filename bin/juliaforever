@@ -8,9 +8,11 @@ extension=so
 image=${JULIAFOREVER_SYSIMAGE:-"$root/build/juliaforever.$extension"}
 stamp="$(dirname -- "$image")/juliaforever.sources"
 version="$(dirname -- "$image")/juliaforever.version"
+set -- "$root/bin/juliaforever.jl" "$@"
+[ -z "${JULIAFOREVER_TRACE_COMPILE:-}" ] || set -- "--trace-compile=$JULIAFOREVER_TRACE_COMPILE" "$@"
 if [ -f "$image" ] && [ -f "$stamp" ] && [ -f "$version" ]; then
     if [ "$("$executable" --version)" = "$(cat "$version")" ] && (cd "$root" && shasum -a 256 --check "$stamp" >/dev/null 2>&1); then
-        exec "$executable" --startup-file=no --project="$root" --threads="$threads" --sysimage="$image" "$root/bin/juliaforever.jl" "$@"
+        exec "$executable" --startup-file=no --project="$root" --threads="$threads" --sysimage="$image" "$@"
     fi
 fi
-exec "$executable" --startup-file=no --project="$root" --threads="$threads" "$root/bin/juliaforever.jl" "$@"
+exec "$executable" --startup-file=no --project="$root" --threads="$threads" "$@"

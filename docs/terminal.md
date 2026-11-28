@@ -89,7 +89,9 @@ julia --project=build --startup-file=no --threads=4,1 scripts/build_sysimage.jl
 bin/juliaforever
 ```
 
-The launcher checks source hashes and Julia version before using the image. After source or dependency changes, rebuild it. The default filename is `build/juliaforever.so` on Linux and `build/juliaforever.dylib` on macOS. `JULIAFOREVER_SYSIMAGE` selects another image; `none` forces source mode. The launcher defaults to four worker threads and one interactive thread; `JULIAFOREVER_THREADS` overrides this, and `JULIA` selects the executable.
+The launcher checks source hashes and Julia version before using the image. After source or dependency changes, rebuild it. The default filename is `build/juliaforever.so` on Linux and `build/juliaforever.dylib` on macOS. `JULIAFOREVER_SYSIMAGE` selects another image; `none` forces source mode. The launcher defaults to four worker threads and one interactive thread; `JULIAFOREVER_THREADS` overrides this, and `JULIA` selects the executable. `JULIAFOREVER_TRACE_COMPILE=/absolute/path/trace.jl` optionally records compilation through the actual launcher.
+
+The diagnostic `--trace-compile` run records each production startup separately from the interaction fixture. It preserves `startup-juliaforever-*.trace.jl` and `interactions.trace.jl` beside the JSON report and combines their distinct statements into the requested trace file for the image builder. Available traces are combined even if a later scenario fails. This covers the default host and launcher keyword path as well as the deterministic provider. Tracing adds overhead; strict measurements omit `--trace-compile` and explicitly disable inherited launcher tracing.
 
 Run the strict measurement with an explicit image:
 
