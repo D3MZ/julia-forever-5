@@ -1,0 +1,1176 @@
+﻿2026-11-28T18:32:56.0315733Z Current runner version: '2.338.2'
+2026-11-28T18:32:56.0336904Z ##[group]Runner Image Provisioner
+2026-11-28T18:32:56.0337599Z Hosted Compute Agent
+2026-11-28T18:32:56.0338123Z Version: 20261111.635
+2026-11-28T18:32:56.0338690Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T18:32:56.0339286Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T18:32:56.0339899Z Worker ID: {d4cb3e9f-00c0-476b-b193-022a8521631b}
+2026-11-28T18:32:56.0340514Z Region: eastus
+2026-11-28T18:32:56.0340983Z Cloud: Azure
+2026-11-28T18:32:56.0341468Z ##[endgroup]
+2026-11-28T18:32:56.0342847Z ##[group]Operating System
+2026-11-28T18:32:56.0343439Z Ubuntu
+2026-11-28T18:32:56.0343872Z 26.04.1
+2026-11-28T18:32:56.0344281Z LTS
+2026-11-28T18:32:56.0344796Z ##[endgroup]
+2026-11-28T18:32:56.0345250Z ##[group]Runner Image
+2026-11-28T18:32:56.0345805Z Image: ubuntu-26.04
+2026-11-28T18:32:56.0346277Z Version: 20261122.9.1
+2026-11-28T18:32:56.0347274Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T18:32:56.0348502Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T18:32:56.0349371Z ##[endgroup]
+2026-11-28T18:32:56.0350262Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T18:32:56.0352300Z Contents: read
+2026-11-28T18:32:56.0352806Z Metadata: read
+2026-11-28T18:32:56.0353271Z ##[endgroup]
+2026-11-28T18:32:56.0355014Z Secret source: Actions
+2026-11-28T18:32:56.0355790Z Cache mode: write
+2026-11-28T18:32:56.0356740Z Prepare workflow directory
+2026-11-28T18:32:56.0681095Z Prepare all required actions
+2026-11-28T18:32:56.0720715Z Getting action download info
+2026-11-28T18:32:56.2393186Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-28T18:32:56.3326562Z Download action repository 'julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687' (SHA:da908477b5db94c10ffce8cfea9f2b3b9d5db687)
+2026-11-28T18:32:56.4488336Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-11-28T18:32:56.6101184Z Complete job name: validate
+2026-11-28T18:32:56.6827980Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-28T18:32:56.6828783Z with:
+2026-11-28T18:32:56.6829162Z   persist-credentials: false
+2026-11-28T18:32:56.6829614Z   repository: D3MZ/julia-forever-5
+2026-11-28T18:32:56.6832715Z   token: ***
+2026-11-28T18:32:56.6833075Z   ssh-strict: true
+2026-11-28T18:32:56.6833435Z   ssh-user: git
+2026-11-28T18:32:56.6833770Z   clean: true
+2026-11-28T18:32:56.6834132Z   sparse-checkout-cone-mode: true
+2026-11-28T18:32:56.6834556Z   fetch-depth: 1
+2026-11-28T18:32:56.6834905Z   fetch-tags: false
+2026-11-28T18:32:56.6835256Z   show-progress: true
+2026-11-28T18:32:56.6835622Z   lfs: false
+2026-11-28T18:32:56.6835956Z   submodules: false
+2026-11-28T18:32:56.6836326Z   set-safe-directory: true
+2026-11-28T18:32:56.6836740Z   allow-unsafe-pr-checkout: false
+2026-11-28T18:32:56.6837323Z env:
+2026-11-28T18:32:56.6837658Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:32:56.6838043Z ##[endgroup]
+2026-11-28T18:32:56.8757266Z Syncing repository: D3MZ/julia-forever-5
+2026-11-28T18:32:56.8759139Z ##[group]Getting Git version info
+2026-11-28T18:32:56.8759907Z Working directory is '/home/runner/work/julia-forever-5/julia-forever-5'
+2026-11-28T18:32:56.8760922Z [command]/usr/bin/git version
+2026-11-28T18:32:56.8761493Z git version 2.56.1
+2026-11-28T18:32:56.8763216Z ##[endgroup]
+2026-11-28T18:32:56.8766970Z Temporarily overriding HOME='/home/runner/work/_temp/5616bffb-350d-4712-9159-c979b06e0aef' before making global git config changes
+2026-11-28T18:32:56.8768184Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T18:32:56.8769222Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/julia-forever-5/julia-forever-5
+2026-11-28T18:32:56.8792375Z Deleting the contents of '/home/runner/work/julia-forever-5/julia-forever-5'
+2026-11-28T18:32:56.8795119Z ##[group]Determining repository object format
+2026-11-28T18:32:56.8796727Z ##[endgroup]
+2026-11-28T18:32:56.8798031Z ##[group]Initializing the repository
+2026-11-28T18:32:56.8800974Z [command]/usr/bin/git init /home/runner/work/julia-forever-5/julia-forever-5
+2026-11-28T18:32:56.8875732Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T18:32:56.8877139Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T18:32:56.8878015Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T18:32:56.8878692Z hint: call:
+2026-11-28T18:32:56.8879126Z hint:
+2026-11-28T18:32:56.8879634Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T18:32:56.8880203Z hint:
+2026-11-28T18:32:56.8880744Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T18:32:56.8882336Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T18:32:56.8883430Z hint:
+2026-11-28T18:32:56.8884191Z hint: 	git branch -m <name>
+2026-11-28T18:32:56.8884962Z hint:
+2026-11-28T18:32:56.8886029Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T18:32:56.8887665Z Initialized empty Git repository in /home/runner/work/julia-forever-5/julia-forever-5/.git/
+2026-11-28T18:32:56.8904452Z [command]/usr/bin/git remote add origin https://github.com/D3MZ/julia-forever-5
+2026-11-28T18:32:56.8939384Z ##[endgroup]
+2026-11-28T18:32:56.8940721Z ##[group]Disabling automatic garbage collection
+2026-11-28T18:32:56.8941829Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T18:32:56.8982578Z ##[endgroup]
+2026-11-28T18:32:56.8984012Z ##[group]Setting up auth
+2026-11-28T18:32:56.8984605Z Removing SSH command configuration
+2026-11-28T18:32:56.8993345Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T18:32:56.9036211Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T18:32:56.9408925Z Removing HTTP extra header
+2026-11-28T18:32:56.9414028Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T18:32:56.9444029Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T18:32:56.9676096Z Removing includeIf entries pointing to credentials config files
+2026-11-28T18:32:56.9680094Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T18:32:56.9708045Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T18:32:56.9939253Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T18:32:56.9971100Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/julia-forever-5/julia-forever-5/.git.path /home/runner/work/_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config
+2026-11-28T18:32:56.9998516Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/julia-forever-5/julia-forever-5/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config
+2026-11-28T18:32:57.0028497Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config
+2026-11-28T18:32:57.0060011Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config
+2026-11-28T18:32:57.0101133Z ##[endgroup]
+2026-11-28T18:32:57.0103079Z ##[group]Fetching the repository
+2026-11-28T18:32:57.0105259Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fcf6ed35bcc69e097ab2e752927d94e640939acd:refs/remotes/pull/2/merge
+2026-11-28T18:32:57.2279561Z From https://github.com/D3MZ/julia-forever-5
+2026-11-28T18:32:57.2280443Z  * [new ref]         fcf6ed35bcc69e097ab2e752927d94e640939acd -> pull/2/merge
+2026-11-28T18:32:57.2283635Z ##[endgroup]
+2026-11-28T18:32:57.2284447Z ##[group]Determining the checkout info
+2026-11-28T18:32:57.2285175Z ##[endgroup]
+2026-11-28T18:32:57.2288616Z [command]/usr/bin/git sparse-checkout disable
+2026-11-28T18:32:57.2334753Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T18:32:57.2362464Z ##[group]Checking out the ref
+2026-11-28T18:32:57.2364903Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+2026-11-28T18:32:57.2453982Z Note: switching to 'refs/remotes/pull/2/merge'.
+2026-11-28T18:32:57.2454722Z 
+2026-11-28T18:32:57.2455069Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-28T18:32:57.2455907Z changes and commit them, and you can discard any commits you make in this
+2026-11-28T18:32:57.2456680Z state without impacting any branches by switching back to a branch.
+2026-11-28T18:32:57.2457121Z 
+2026-11-28T18:32:57.2457419Z If you want to create a new branch to retain commits you create, you may
+2026-11-28T18:32:57.2458134Z do so (now or later) by using -c with the switch command. Example:
+2026-11-28T18:32:57.2458583Z 
+2026-11-28T18:32:57.2458779Z   git switch -c <new-branch-name>
+2026-11-28T18:32:57.2459066Z 
+2026-11-28T18:32:57.2459256Z Or undo this operation with:
+2026-11-28T18:32:57.2459536Z 
+2026-11-28T18:32:57.2459708Z   git switch -
+2026-11-28T18:32:57.2459927Z 
+2026-11-28T18:32:57.2460268Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-28T18:32:57.2460764Z 
+2026-11-28T18:32:57.2461596Z HEAD is now at fcf6ed3 Merge c09d8bd986e3345f63b011bad67fe67f36b7b178 into ac7a616a5b3c7d07dace1d5b47c5f6a033b0102b
+2026-11-28T18:32:57.2463769Z ##[endgroup]
+2026-11-28T18:32:57.2500462Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T18:32:57.2522689Z fcf6ed35bcc69e097ab2e752927d94e640939acd
+2026-11-28T18:32:57.2531086Z ##[group]Removing auth
+2026-11-28T18:32:57.2531688Z Removing SSH command configuration
+2026-11-28T18:32:57.2534159Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T18:32:57.2560712Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T18:32:57.2802666Z Removing HTTP extra header
+2026-11-28T18:32:57.2803523Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T18:32:57.2833738Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T18:32:57.3069236Z Removing includeIf entries pointing to credentials config files
+2026-11-28T18:32:57.3071336Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T18:32:57.3093985Z includeif.gitdir:/home/runner/work/julia-forever-5/julia-forever-5/.git.path
+2026-11-28T18:32:57.3095218Z includeif.gitdir:/home/runner/work/julia-forever-5/julia-forever-5/.git/worktrees/*.path
+2026-11-28T18:32:57.3096175Z includeif.gitdir:/github/workspace/.git.path
+2026-11-28T18:32:57.3097047Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-28T18:32:57.3100930Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/julia-forever-5/julia-forever-5/.git.path
+2026-11-28T18:32:57.3122300Z /home/runner/work/_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config
+2026-11-28T18:32:57.3131233Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/julia-forever-5/julia-forever-5/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-643cc88a\-9ea9\-47ca\-8d4e\-bfb08b009f4a\.config
+2026-11-28T18:32:57.3170492Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/julia-forever-5/julia-forever-5/.git/worktrees/*.path
+2026-11-28T18:32:57.3190837Z /home/runner/work/_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config
+2026-11-28T18:32:57.3198215Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/julia-forever-5/julia-forever-5/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-643cc88a\-9ea9\-47ca\-8d4e\-bfb08b009f4a\.config
+2026-11-28T18:32:57.3228010Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-28T18:32:57.3247780Z /github/runner_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config
+2026-11-28T18:32:57.3254616Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-643cc88a\-9ea9\-47ca\-8d4e\-bfb08b009f4a\.config
+2026-11-28T18:32:57.3285410Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-28T18:32:57.3306008Z /github/runner_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config
+2026-11-28T18:32:57.3312835Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-643cc88a\-9ea9\-47ca\-8d4e\-bfb08b009f4a\.config
+2026-11-28T18:32:57.3341795Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T18:32:57.3574128Z Removing credentials config '/home/runner/work/_temp/git-credentials-643cc88a-9ea9-47ca-8d4e-bfb08b009f4a.config'
+2026-11-28T18:32:57.3581941Z ##[endgroup]
+2026-11-28T18:32:57.3787439Z ##[group]Run julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687
+2026-11-28T18:32:57.3788168Z with:
+2026-11-28T18:32:57.3788528Z   version: 1.13
+2026-11-28T18:32:57.3788923Z   include-all-prereleases: false
+2026-11-28T18:32:57.3789358Z   arch: default
+2026-11-28T18:32:57.3789718Z   force-arch: false
+2026-11-28T18:32:57.3790102Z   show-versioninfo: false
+2026-11-28T18:32:57.3790548Z env:
+2026-11-28T18:32:57.3790894Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:32:57.3791290Z ##[endgroup]
+2026-11-28T18:32:58.5698466Z [command]/usr/bin/tar xf /home/runner/work/_temp/e143277b-282c-4c47-bcda-359c7dba4065 --strip-components=1 -C /opt/hostedtoolcache/julia/1.13.4/x64
+2026-11-28T18:33:01.7957818Z [command]/opt/hostedtoolcache/julia/1.13.4/x64/bin/julia --version
+2026-11-28T18:33:01.8088865Z julia version 1.13.4
+2026-11-28T18:33:01.8278897Z ##[group]Run mkdir -p evidence
+2026-11-28T18:33:01.8279298Z [36;1mmkdir -p evidence[0m
+2026-11-28T18:33:01.8279774Z [36;1mjulia --project --threads=4,1 --color=no -e 'using Pkg; Pkg.instantiate(); Pkg.test()' 2>&1 | tee evidence/tests.txt[0m
+2026-11-28T18:33:01.8316858Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:33:01.8317203Z env:
+2026-11-28T18:33:01.8317411Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:33:01.8317639Z ##[endgroup]
+2026-11-28T18:33:02.3231314Z   Installing known registries into `~/.julia`
+2026-11-28T18:33:02.9628660Z        Added `General` registry to ~/.julia/registries
+2026-11-28T18:33:03.3961542Z      Cloning git-repo `https://github.com/D3MZ/Components.jl`
+2026-11-28T18:33:04.9055036Z    Installed Tricks ───────────── v0.1.13
+2026-11-28T18:33:04.9116554Z    Installed URIs ─────────────── v1.7.3
+2026-11-28T18:33:04.9174527Z    Installed CodecZlib ────────── v0.7.9
+2026-11-28T18:33:04.9233277Z    Installed CodecZstd ────────── v0.8.7
+2026-11-28T18:33:04.9251179Z    Installed StructUtils ──────── v2.12.1
+2026-11-28T18:33:04.9315806Z    Installed TranscodingStreams ─ v0.11.3
+2026-11-28T18:33:04.9348208Z    Installed PrecompileTools ──── v1.4.0
+2026-11-28T18:33:05.0174057Z    Installed Parsers ──────────── v3.0.6
+2026-11-28T18:33:05.0182287Z    Installed EnumX ────────────── v1.0.7
+2026-11-28T18:33:05.0185337Z    Installed Tachikoma ────────── v2.8.1
+2026-11-28T18:33:05.0196968Z    Installed JSON ─────────────── v1.13.4
+2026-11-28T18:33:05.0197705Z    Installed HypertextLiteral ─── v1.0.0
+2026-11-28T18:33:05.0198847Z    Installed Preferences ──────── v1.6.1
+2026-11-28T18:33:05.0208600Z    Installed HTTP ─────────────── v2.16.0
+2026-11-28T18:33:05.0410210Z    Installed Reseau ───────────── v1.7.1
+2026-11-28T18:33:05.2752251Z     Updating `~/work/julia-forever-5/julia-forever-5/Project.toml`
+2026-11-28T18:33:05.2758691Z   [1f1b981e] + Components v0.1.0 `https://github.com/D3MZ/Components.jl#a5b2431`
+2026-11-28T18:33:05.2759719Z   [cd3eb016] + HTTP v2.16.0
+2026-11-28T18:33:05.2760516Z   [ac1192a8] + HypertextLiteral v1.0.0
+2026-11-28T18:33:05.2760897Z   [682c06a0] + JSON v1.13.4
+2026-11-28T18:33:05.2761229Z   [468859d6] + Tachikoma v2.8.1
+2026-11-28T18:33:05.2763512Z   [56ddb016] ~ Logging ⇒ v1.11.0
+2026-11-28T18:33:05.2764490Z   [d6f4376e] ~ Markdown ⇒ v1.11.0
+2026-11-28T18:33:05.2765088Z   [9e88b42a] ~ Serialization ⇒ v1.11.0
+2026-11-28T18:33:05.2765847Z   [fa267f1f] ~ TOML ⇒ v1.0.3
+2026-11-28T18:33:05.2767488Z     Updating `~/work/julia-forever-5/julia-forever-5/Manifest.toml`
+2026-11-28T18:33:05.2836208Z   [944b1d66] + CodecZlib v0.7.9
+2026-11-28T18:33:05.2836610Z   [6b39b394] + CodecZstd v0.8.7
+2026-11-28T18:33:05.2837469Z   [1f1b981e] + Components v0.1.0 `https://github.com/D3MZ/Components.jl#a5b2431`
+2026-11-28T18:33:05.2838063Z   [4e289a0a] + EnumX v1.0.7
+2026-11-28T18:33:05.2838375Z   [cd3eb016] + HTTP v2.16.0
+2026-11-28T18:33:05.2838684Z   [ac1192a8] + HypertextLiteral v1.0.0
+2026-11-28T18:33:05.2839024Z   [682c06a0] + JSON v1.13.4
+2026-11-28T18:33:05.2839366Z   [69de0a69] + Parsers v3.0.6
+2026-11-28T18:33:05.2839688Z   [aea7be01] + PrecompileTools v1.4.0
+2026-11-28T18:33:05.2840041Z   [21216c6a] + Preferences v1.6.1
+2026-11-28T18:33:05.2840363Z   [802f3686] + Reseau v1.7.1
+2026-11-28T18:33:05.2840677Z   [ec057cc2] + StructUtils v2.12.1
+2026-11-28T18:33:05.2841117Z   [468859d6] + Tachikoma v2.8.1
+2026-11-28T18:33:05.2841459Z   [3bb67fe8] + TranscodingStreams v0.11.3
+2026-11-28T18:33:05.2841813Z   [410a4b4d] + Tricks v0.1.13
+2026-11-28T18:33:05.2842280Z   [5c2747f8] + URIs v1.7.3
+2026-11-28T18:33:05.2842580Z   [0dad84c5] + ArgTools v1.1.2
+2026-11-28T18:33:05.2842898Z   [56f22d72] + Artifacts v1.11.0
+2026-11-28T18:33:05.2843220Z   [2a0f44e3] + Base64 v1.11.0
+2026-11-28T18:33:05.2844482Z   [ade2ca70] + Dates v1.11.0
+2026-11-28T18:33:05.2846038Z   [f43a241f] + Downloads v1.7.0
+2026-11-28T18:33:05.2847585Z   [7b1f6079] + FileWatching v1.11.0
+2026-11-28T18:33:05.2847976Z   [b77e0a4c] + InteractiveUtils v1.11.0
+2026-11-28T18:33:05.2849906Z   [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+2026-11-28T18:33:05.2850581Z   [b27032c2] + LibCURL v1.0.0
+2026-11-28T18:33:05.2851738Z   [76f85450] + LibGit2 v1.11.0
+2026-11-28T18:33:05.2853297Z   [8f399da3] + Libdl v1.11.0
+2026-11-28T18:33:05.2854776Z   [56ddb016] ~ Logging ⇒ v1.11.0
+2026-11-28T18:33:05.2855813Z   [d6f4376e] ~ Markdown ⇒ v1.11.0
+2026-11-28T18:33:05.2856968Z   [ca575930] + NetworkOptions v1.3.0
+2026-11-28T18:33:05.2858193Z   [44cfe95a] + Pkg v1.13.0
+2026-11-28T18:33:05.2859381Z   [de0858da] + Printf v1.11.0
+2026-11-28T18:33:05.2859714Z   [3fa0cd96] + REPL v1.11.0
+2026-11-28T18:33:05.2861052Z   [9a3f8284] + Random v1.11.0
+2026-11-28T18:33:05.2862487Z   [ea8e919c] + SHA v1.0.0
+2026-11-28T18:33:05.2862928Z   [9e88b42a] ~ Serialization ⇒ v1.11.0
+2026-11-28T18:33:05.2864184Z   [6462fe0b] + Sockets v1.11.0
+2026-11-28T18:33:05.2865313Z   [f489334b] + StyledStrings v1.11.0
+2026-11-28T18:33:05.2866610Z   [fa267f1f] ~ TOML ⇒ v1.0.3
+2026-11-28T18:33:05.2867796Z   [a4e569a6] + Tar v1.10.0
+2026-11-28T18:33:05.2868998Z   [cf7118a7] + UUIDs v1.11.0
+2026-11-28T18:33:05.2869313Z   [4ec0a83e] + Unicode v1.11.0
+2026-11-28T18:33:05.2869728Z   [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+2026-11-28T18:33:05.2870716Z   [deac9b47] + LibCURL_jll v8.22.0+0
+2026-11-28T18:33:05.2871914Z   [e37daf67] + LibGit2_jll v1.9.7+0
+2026-11-28T18:33:05.2873280Z   [29816b5a] + LibSSH2_jll v1.11.104+0
+2026-11-28T18:33:05.2874567Z   [14a3606d] + MozillaCACerts_jll v2026.11.5
+2026-11-28T18:33:05.2875732Z   [458c3c95] + OpenSSL_jll v3.5.8+0
+2026-11-28T18:33:05.2877006Z   [efcefdf7] + PCRE2_jll v10.47.0+0
+2026-11-28T18:33:05.2878126Z   [83775a58] + Zlib_jll v1.3.2+0
+2026-11-28T18:33:05.2879395Z   [3161d3a3] + Zstd_jll v1.5.7+1
+2026-11-28T18:33:05.2880581Z   [8e850ede] + nghttp2_jll v1.70.0+0
+2026-11-28T18:33:05.2881777Z   [3f19e933] + p7zip_jll v17.8.5+0
+2026-11-28T18:33:05.3462687Z Precompiling packages...
+2026-11-28T18:33:05.8283584Z    0.4 s  ✓ Components
+2026-11-28T18:33:05.8623220Z    0.4 s  ✓ EnumX
+2026-11-28T18:33:06.0163281Z    0.7 s  ✓ Tricks
+2026-11-28T18:33:06.0613297Z    0.6 s  ✓ URIs
+2026-11-28T18:33:06.3046068Z    0.8 s  ✓ TranscodingStreams
+2026-11-28T18:33:06.7034175Z    0.8 s  ✓ Preferences
+2026-11-28T18:33:06.7828784Z    0.8 s  ✓ HypertextLiteral
+2026-11-28T18:33:06.8480478Z    0.5 s  ✓ CodecZlib
+2026-11-28T18:33:07.1190622Z    0.8 s  ✓ CodecZstd
+2026-11-28T18:33:07.2635359Z    0.6 s  ✓ PrecompileTools
+2026-11-28T18:33:07.4187165Z    1.6 s  ✓ StructUtils
+2026-11-28T18:33:12.5741048Z    5.3 s  ✓ Tachikoma
+2026-11-28T18:33:29.5585717Z   22.3 s  ✓ Parsers
+2026-11-28T18:33:35.4538513Z   28.2 s  ✓ Reseau
+2026-11-28T18:33:43.6875580Z   14.1 s  ✓ JSON
+2026-11-28T18:33:44.0620044Z    0.4 s  ✓ JSON → JSONSerializationExt
+2026-11-28T18:34:22.9850663Z   47.5 s  ✓ HTTP
+2026-11-28T18:34:24.9488440Z    2.0 s  ✓ JuliaForever5
+2026-11-28T18:34:24.9490144Z   18 dependencies successfully precompiled in 80 seconds. 32 already precompiled.
+2026-11-28T18:34:26.0069327Z      Testing JuliaForever5
+2026-11-28T18:34:27.4465618Z       Status `/tmp/jl_iFLAsS/Project.toml`
+2026-11-28T18:34:27.4499154Z   [1f1b981e] Components v0.1.0 `https://github.com/D3MZ/Components.jl#a5b2431`
+2026-11-28T18:34:27.4499662Z   [cd3eb016] HTTP v2.16.0
+2026-11-28T18:34:27.4499956Z   [ac1192a8] HypertextLiteral v1.0.0
+2026-11-28T18:34:27.4500204Z   [682c06a0] JSON v1.13.4
+2026-11-28T18:34:27.4500995Z   [62de21a2] JuliaForever5 v0.1.0 `~/work/julia-forever-5/julia-forever-5`
+2026-11-28T18:34:27.4501427Z   [468859d6] Tachikoma v2.8.1
+2026-11-28T18:34:27.4503540Z   [56ddb016] Logging v1.11.0
+2026-11-28T18:34:27.4506058Z   [d6f4376e] Markdown v1.11.0
+2026-11-28T18:34:27.4506433Z   [9e88b42a] Serialization v1.11.0
+2026-11-28T18:34:27.4513026Z   [fa267f1f] TOML v1.0.3
+2026-11-28T18:34:27.4513380Z   [8dfed614] Test v1.11.0
+2026-11-28T18:34:27.4513736Z       Status `/tmp/jl_iFLAsS/Manifest.toml`
+2026-11-28T18:34:27.4530776Z   [944b1d66] CodecZlib v0.7.9
+2026-11-28T18:34:27.4531331Z   [6b39b394] CodecZstd v0.8.7
+2026-11-28T18:34:27.4532447Z   [1f1b981e] Components v0.1.0 `https://github.com/D3MZ/Components.jl#a5b2431`
+2026-11-28T18:34:27.4533150Z   [4e289a0a] EnumX v1.0.7
+2026-11-28T18:34:27.4533499Z   [cd3eb016] HTTP v2.16.0
+2026-11-28T18:34:27.4533832Z   [ac1192a8] HypertextLiteral v1.0.0
+2026-11-28T18:34:27.4534201Z   [682c06a0] JSON v1.13.4
+2026-11-28T18:34:27.4534635Z   [62de21a2] JuliaForever5 v0.1.0 `~/work/julia-forever-5/julia-forever-5`
+2026-11-28T18:34:27.4535124Z   [69de0a69] Parsers v3.0.6
+2026-11-28T18:34:27.4535438Z   [aea7be01] PrecompileTools v1.4.0
+2026-11-28T18:34:27.4535785Z   [21216c6a] Preferences v1.6.1
+2026-11-28T18:34:27.4536097Z   [802f3686] Reseau v1.7.1
+2026-11-28T18:34:27.4536408Z   [ec057cc2] StructUtils v2.12.1
+2026-11-28T18:34:27.4536731Z   [468859d6] Tachikoma v2.8.1
+2026-11-28T18:34:27.4537055Z   [3bb67fe8] TranscodingStreams v0.11.3
+2026-11-28T18:34:27.4537392Z   [410a4b4d] Tricks v0.1.13
+2026-11-28T18:34:27.4537692Z   [5c2747f8] URIs v1.7.3
+2026-11-28T18:34:27.4537985Z   [0dad84c5] ArgTools v1.1.2
+2026-11-28T18:34:27.4538682Z   [56f22d72] Artifacts v1.11.0
+2026-11-28T18:34:27.4540653Z   [2a0f44e3] Base64 v1.11.0
+2026-11-28T18:34:27.4541739Z   [ade2ca70] Dates v1.11.0
+2026-11-28T18:34:27.4546605Z   [f43a241f] Downloads v1.7.0
+2026-11-28T18:34:27.4552796Z   [7b1f6079] FileWatching v1.11.0
+2026-11-28T18:34:27.4553883Z   [b77e0a4c] InteractiveUtils v1.11.0
+2026-11-28T18:34:27.4554325Z   [ac6e5ff7] JuliaSyntaxHighlighting v1.12.0
+2026-11-28T18:34:27.4554740Z   [b27032c2] LibCURL v1.0.0
+2026-11-28T18:34:27.4555135Z   [76f85450] LibGit2 v1.11.0
+2026-11-28T18:34:27.4555465Z   [8f399da3] Libdl v1.11.0
+2026-11-28T18:34:27.4555767Z   [56ddb016] Logging v1.11.0
+2026-11-28T18:34:27.4556058Z   [d6f4376e] Markdown v1.11.0
+2026-11-28T18:34:27.4556435Z   [ca575930] NetworkOptions v1.3.0
+2026-11-28T18:34:27.4556814Z   [44cfe95a] Pkg v1.13.0
+2026-11-28T18:34:27.4557145Z   [de0858da] Printf v1.11.0
+2026-11-28T18:34:27.4557473Z   [3fa0cd96] REPL v1.11.0
+2026-11-28T18:34:27.4557805Z   [9a3f8284] Random v1.11.0
+2026-11-28T18:34:27.4572919Z   [ea8e919c] SHA v1.0.0
+2026-11-28T18:34:27.4573222Z   [9e88b42a] Serialization v1.11.0
+2026-11-28T18:34:27.4573519Z   [6462fe0b] Sockets v1.11.0
+2026-11-28T18:34:27.4573806Z   [f489334b] StyledStrings v1.11.0
+2026-11-28T18:34:27.4574117Z   [fa267f1f] TOML v1.0.3
+2026-11-28T18:34:27.4574392Z   [a4e569a6] Tar v1.10.0
+2026-11-28T18:34:27.4574659Z   [8dfed614] Test v1.11.0
+2026-11-28T18:34:27.4574930Z   [cf7118a7] UUIDs v1.11.0
+2026-11-28T18:34:27.4575201Z   [4ec0a83e] Unicode v1.11.0
+2026-11-28T18:34:27.4575534Z   [e66e0078] CompilerSupportLibraries_jll v1.5.5+2
+2026-11-28T18:34:27.4575920Z   [deac9b47] LibCURL_jll v8.22.0+0
+2026-11-28T18:34:27.4576229Z   [e37daf67] LibGit2_jll v1.9.7+0
+2026-11-28T18:34:27.4576527Z   [29816b5a] LibSSH2_jll v1.11.104+0
+2026-11-28T18:34:27.4576845Z   [14a3606d] MozillaCACerts_jll v2026.11.5
+2026-11-28T18:34:27.4577153Z   [458c3c95] OpenSSL_jll v3.5.8+0
+2026-11-28T18:34:27.4577430Z   [efcefdf7] PCRE2_jll v10.47.0+0
+2026-11-28T18:34:27.4577707Z   [83775a58] Zlib_jll v1.3.2+0
+2026-11-28T18:34:27.4577992Z   [3161d3a3] Zstd_jll v1.5.7+1
+2026-11-28T18:34:27.4578279Z   [8e850ede] nghttp2_jll v1.70.0+0
+2026-11-28T18:34:27.4578575Z   [3f19e933] p7zip_jll v17.8.5+0
+2026-11-28T18:34:27.7816806Z      Testing Running tests...
+2026-11-28T18:35:28.9077092Z Test Summary:          | Pass  Total   Time
+2026-11-28T18:35:28.9077425Z Full harness scenarios |   38     38  59.4s
+2026-11-28T18:35:39.5466069Z Test Summary:                                       | Pass  Total   Time
+2026-11-28T18:35:39.5466621Z Provider protocols preserve tool and native history |   57     57  10.4s
+2026-11-28T18:35:41.2257857Z Test Summary:                                   | Pass  Total  Time
+2026-11-28T18:35:41.2258434Z Protocol changes preserve portable tool history |   10     10  1.7s
+2026-11-28T18:35:41.2885736Z Test Summary:                                      | Pass  Total  Time
+2026-11-28T18:35:41.2886349Z Usage includes provider reasoning and tool prompts |    5      5  0.1s
+2026-11-28T18:35:41.3889093Z Test Summary:              | Pass  Total  Time
+2026-11-28T18:35:41.3889947Z Independent authentication |    5      5  0.1s
+2026-11-28T18:35:46.2930030Z Test Summary:             | Pass  Total  Time
+2026-11-28T18:35:46.2930490Z Actual HTTP SSE transport |    5      5  4.9s
+2026-11-28T18:35:47.9765391Z Test Summary:                                      | Pass  Total  Time
+2026-11-28T18:35:47.9765977Z Partial TOML profiles preserve executable defaults |    9      9  1.0s
+2026-11-28T18:35:48.6118174Z Test Summary:                                                  | Pass  Total  Time
+2026-11-28T18:35:48.6118846Z Final model protocol supplies endpoint and credential defaults |    8      8  0.6s
+2026-11-28T18:35:49.1117061Z Test Summary:                                                  | Pass  Total  Time
+2026-11-28T18:35:49.1117730Z Explicit environment and profile settings remain authoritative |    8      8  0.5s
+2026-11-28T18:35:49.3022291Z Test Summary:                                       | Pass  Total  Time
+2026-11-28T18:35:49.3022950Z Context reduction preserves chronological semantics |   10     10  0.1s
+2026-11-28T18:35:49.4251578Z Test Summary:                                                  | Pass  Total  Time
+2026-11-28T18:35:49.4252455Z Context projection preserves mixed events and original history |    7      7  0.1s
+2026-11-28T18:35:49.8216400Z Test Summary:                                                   | Pass  Total  Time
+2026-11-28T18:35:49.8216855Z Long histories retain the suffix after the final context change |   20     20  0.4s
+2026-11-28T18:35:50.1913383Z Test Summary:                             | Pass  Total  Time
+2026-11-28T18:35:50.1913924Z A journal load holds only its own session |    4      4  0.3s
+2026-11-28T18:35:51.3035049Z Test Summary:                  | Pass  Total  Time
+2026-11-28T18:35:51.3035506Z Input and presentation plugins |   20     20  1.1s
+2026-11-28T18:35:52.7087872Z Test Summary:                                     | Pass  Total  Time
+2026-11-28T18:35:52.7088572Z Displayed shortcuts follow effective key bindings |   10     10  1.4s
+2026-11-28T18:36:00.9462558Z Test Summary:                                                       | Pass  Total  Time
+2026-11-28T18:36:00.9463134Z CLI EOF drains children and grandchildren through the shared source |    9      9  8.2s
+2026-11-28T18:36:02.2314883Z Test Summary:                               | Pass  Total  Time
+2026-11-28T18:36:02.2315366Z CLI retains the individual RunHandle source |    2      2  1.3s
+2026-11-28T18:36:07.3238881Z Test Summary:                                                 | Pass  Total  Time
+2026-11-28T18:36:07.3239637Z Web feed observes late children and controls the selected run |   14     14  5.1s
+2026-11-28T18:36:07.6723842Z Test Summary:                     | Pass  Total  Time
+2026-11-28T18:36:07.6724328Z Tachikoma owns its view mutations |   13     13  0.3s
+2026-11-28T18:36:07.8448622Z Test Summary:                                           | Pass  Total  Time
+2026-11-28T18:36:07.8449292Z Transcript follows output and supports native scrolling |    5      5  0.2s
+2026-11-28T18:36:09.9528200Z Test Summary:                                   | Pass  Total  Time
+2026-11-28T18:36:09.9528708Z UI remains responsive while a native task waits |   11     11  2.1s
+2026-11-28T18:36:12.9577191Z Test Summary:                  | Pass  Total  Time
+2026-11-28T18:36:12.9577525Z HTTP command and run endpoints |    5      5  3.0s
+2026-11-28T18:36:13.8210354Z Test Summary:                                      | Pass  Total  Time
+2026-11-28T18:36:13.8210952Z Registry snapshots never mix component generations |    2      2  0.8s
+2026-11-28T18:36:24.4349502Z Test Summary:                                      | Pass  Total   Time
+2026-11-28T18:36:24.4350046Z Agent tool calls modify the live component surface |   31     31  10.6s
+2026-11-28T18:36:25.1604011Z Test Summary:                                                 | Pass  Total  Time
+2026-11-28T18:36:25.1604590Z Submission work never blocks the UI or steals newer selection |   12     12  0.7s
+2026-11-28T18:36:27.1191384Z Test Summary:                                                  | Pass  Total  Time
+2026-11-28T18:36:27.1192246Z Queued prompts commit once and retain a fixed UI snapshot type |   11     11  1.9s
+2026-11-28T18:36:37.8431548Z Test Summary:                                                   | Pass  Total   Time
+2026-11-28T18:36:37.8432255Z Host capabilities and same-name workspaces belong to their host |   31     31  10.7s
+2026-11-28T18:36:37.9127097Z Test Summary:                                            | Pass  Total  Time
+2026-11-28T18:36:37.9127641Z Neon presentation retains text, focus, and small layouts |   18     18  0.1s
+2026-11-28T18:36:37.9541305Z Test Summary:                                       | Pass  Total  Time
+2026-11-28T18:36:37.9541737Z Transcript reflow is cached and preserves graphemes |    6      6  0.0s
+2026-11-28T18:36:38.1371436Z Test Summary:                          | Pass  Total  Time
+2026-11-28T18:36:38.1372139Z Command selection and bounded feedback |   14     14  0.0s
+2026-11-28T18:36:38.2328190Z Test Summary:                                                       | Pass  Total  Time
+2026-11-28T18:36:38.2328661Z Component panels use the live renderer in wide and narrow terminals |    3      3  0.1s
+2026-11-28T18:36:38.6193451Z Test Summary:                                                       | Pass  Total  Time
+2026-11-28T18:36:38.6193920Z Long conversations preserve Unicode, compaction and scroll position |   17     17  0.2s
+2026-11-28T18:36:38.6942963Z Test Summary:                                             | Pass  Total  Time
+2026-11-28T18:36:38.6943392Z Terminal wake signals coalesce without blocking producers |    4      4  0.1s
+2026-11-28T18:36:41.4330102Z Test Summary:                                      | Pass  Total  Time
+2026-11-28T18:36:41.4330661Z Event-driven terminal flushes input and stays idle |   15     15  2.7s
+2026-11-28T18:36:41.7637626Z Test Summary:                                  | Pass  Total  Time
+2026-11-28T18:36:41.7638197Z Finite compilation workload and release events |    3      3  0.3s
+2026-11-28T18:36:41.9433981Z Test Summary:                                                 | Pass  Total  Time
+2026-11-28T18:36:41.9434496Z Quitting releases a waiting reader and preserves caller input |    2      2  0.2s
+2026-11-28T18:36:42.0614701Z Test Summary:                               | Pass  Total  Time
+2026-11-28T18:36:42.0615201Z SIGWINCH wakes the terminal without polling |    3      3  0.0s
+2026-11-28T18:36:42.7288452Z Test Summary:                                        | Pass  Total  Time
+2026-11-28T18:36:42.7288997Z Independent interfaces receive complete host streams |    6      6  0.7s
+2026-11-28T18:36:44.0509161Z Test Summary:                             | Pass  Total  Time
+2026-11-28T18:36:44.0509665Z Detached observers cannot interrupt a run |    3      3  1.3s
+2026-11-28T18:36:53.5592824Z Test Summary:                                   | Pass  Total  Time
+2026-11-28T18:36:53.5593290Z Component discovery and functional enable state |   21     21  9.5s
+2026-11-28T18:37:00.8664515Z Test Summary:                                               | Pass  Total  Time
+2026-11-28T18:37:00.8665056Z Registry and host replacements preserve independent changes |    8      8  7.3s
+2026-11-28T18:37:04.4769502Z Test Summary:                                    | Pass  Total  Time
+2026-11-28T18:37:04.4770003Z Component changes preserve captured run profiles |    2      2  3.6s
+2026-11-28T18:37:16.4758744Z Test Summary:                             | Pass  Total   Time
+2026-11-28T18:37:16.4759208Z Web state, mutations, and HTTP boundaries |   26     26  12.0s
+2026-11-28T18:37:21.7086050Z Test Summary:                                                    | Pass  Total  Time
+2026-11-28T18:37:21.7086898Z Web reload retains live text and accepts newly defined callbacks |    9      9  5.2s
+2026-11-28T18:37:24.2657282Z Test Summary:                                      | Pass  Total  Time
+2026-11-28T18:37:24.2657816Z Web cursor waiting and independent browser readers |    5      5  2.5s
+2026-11-28T18:37:25.8567938Z Test Summary:                                             | Pass  Total  Time
+2026-11-28T18:37:25.8568371Z The host entry point executes the installed web component |    4      4  1.6s
+2026-11-28T18:37:28.1573649Z Test Summary:                                                 | Pass  Total  Time
+2026-11-28T18:37:28.1583308Z Browser selection is independent from terminal and other tabs |   16     16  2.3s
+2026-11-28T18:37:31.0323329Z Test Summary:                                                | Pass  Total  Time
+2026-11-28T18:37:31.0324221Z Queued turns retain the currently executing stream on reload |    3      3  2.9s
+2026-11-28T18:37:33.7694000Z Test Summary:                                       | Pass  Total  Time
+2026-11-28T18:37:33.7694429Z Julia renders views, filters, and new session names |   19     19  2.7s
+2026-11-28T18:37:37.4363607Z Test Summary:                                    | Pass  Total  Time
+2026-11-28T18:37:37.4364278Z Julia projections render legacy callback streams |    9      9  3.7s
+2026-11-28T18:37:49.7912513Z Test Summary:                                                       | Pass  Total   Time
+2026-11-28T18:37:49.7913211Z Finished projections precede task return without losing queued work |   19     19  12.3s
+2026-11-28T18:37:54.7795902Z Test Summary:                                  | Pass  Total  Time
+2026-11-28T18:37:54.7796354Z Late web attachment retains unseen queued runs |   13     13  5.0s
+2026-11-28T18:37:55.0485502Z Test Summary:                                       | Pass  Total  Time
+2026-11-28T18:37:55.0485998Z Julia renders untrusted conversation content safely |   21     21  0.1s
+2026-11-28T18:37:55.0583961Z Test Summary:                              | Pass  Total  Time
+2026-11-28T18:37:55.0586516Z Julia renders the page shell and its icons |    5      5  0.0s
+2026-11-28T18:37:56.1200323Z Test Summary:                                               | Pass  Total  Time
+2026-11-28T18:37:56.1200946Z Julia projects the selected child and presentation controls |   29     29  1.0s
+2026-11-28T18:37:56.4232351Z Test Summary:                                        | Pass  Total  Time
+2026-11-28T18:37:56.4232838Z Julia owns dynamic catalogue discovery and filtering |   16     16  0.3s
+2026-11-28T18:38:08.3510452Z Test Summary:                                          | Pass  Total   Time
+2026-11-28T18:38:08.3511006Z Web rendering packages remain outside terminal startup |    1      1  11.9s
+2026-11-28T18:38:08.3574481Z Test Summary:                                                       | Pass  Total  Time
+2026-11-28T18:38:08.3575185Z The browser transports Julia views without duplicating presentation |    5      5  0.0s
+2026-11-28T18:38:09.0646367Z Test Summary:                                          | Pass  Total  Time
+2026-11-28T18:38:09.0646795Z A started notice publishes the handle before execution |    7      7  0.7s
+2026-11-28T18:38:09.7780399Z Test Summary:                                     | Pass  Total  Time
+2026-11-28T18:38:09.7781000Z One waiting provider does not block another agent |    3      3  0.7s
+2026-11-28T18:38:10.7778623Z Test Summary:                                        | Pass  Total  Time
+2026-11-28T18:38:10.7779168Z Tool batch starts all tasks and preserves call order |    3      3  1.0s
+2026-11-28T18:38:11.8794338Z Test Summary:                                                        | Pass  Total  Time
+2026-11-28T18:38:11.8795065Z Spawning returns before child completion and cancellation propagates |    8      8  1.1s
+2026-11-28T18:38:13.6993486Z Test Summary:                                           | Pass  Total  Time
+2026-11-28T18:38:13.6993928Z Same-session host submissions queue inside worker tasks |    6      6  1.8s
+2026-11-28T18:38:15.8199952Z Test Summary:                            | Pass  Total  Time
+2026-11-28T18:38:15.8200465Z Compaction queues between complete turns |    8      8  2.1s
+2026-11-28T18:38:16.4774478Z Test Summary:                          | Pass  Total  Time
+2026-11-28T18:38:16.4775306Z Resume replaces a completed stale tail |    4      4  0.6s
+2026-11-28T18:38:18.5142226Z Test Summary:                               | Pass  Total  Time
+2026-11-28T18:38:18.5142653Z Resume retains an unfinished session writer |    6      6  2.0s
+2026-11-28T18:38:20.5500259Z Test Summary:                                                    | Pass  Total  Time
+2026-11-28T18:38:20.5500712Z Journal restoration leaves the host and other sessions available |   11     11  2.0s
+2026-11-28T18:38:22.6740929Z Test Summary:                                          | Pass  Total  Time
+2026-11-28T18:38:22.6741528Z Cancellation stops the executing run and queued inputs |    6      6  2.1s
+2026-11-28T18:38:25.1944692Z Test Summary:                                         | Pass  Total  Time
+2026-11-28T18:38:25.1945320Z Child sessions use the same host tail and input queue |    9      9  2.5s
+2026-11-28T18:38:27.2724591Z Test Summary:                                        | Pass  Total  Time
+2026-11-28T18:38:27.2725094Z A child is independently cancelable through the host |    5      5  2.1s
+2026-11-28T18:38:30.4180502Z Test Summary:                                                 | Pass  Total  Time
+2026-11-28T18:38:30.4180948Z A later parent turn can explicitly retrieve its earlier child |    6      6  3.1s
+2026-11-28T18:38:33.2819889Z Test Summary:                                                | Pass  Total  Time
+2026-11-28T18:38:33.2820443Z A stopped child remains retrievable after its tool completes |    7      7  2.8s
+2026-11-28T18:38:33.4000331Z Test Summary:                                                   | Pass  Total  Time
+2026-11-28T18:38:33.4000940Z Run results identify stopped histories without a final response |    5      5  0.0s
+2026-11-28T18:38:36.5288049Z Test Summary:                                          | Pass  Total  Time
+2026-11-28T18:38:36.5288575Z Installing a registry snapshot pins each submitted run |    7      7  3.1s
+2026-11-28T18:38:38.3122084Z Test Summary:                                      | Pass  Total  Time
+2026-11-28T18:38:38.3122698Z A running input task accepts newly defined plugins |    5      5  1.8s
+2026-11-28T18:38:38.4205973Z      Testing JuliaForever5 tests passed 
+2026-11-28T18:38:38.5278943Z ##[group]Run julia --project --threads=4,1 --color=no examples/evidence.jl evidence/results.toml 2>&1 | tee evidence/demo.txt
+2026-11-28T18:38:38.5279625Z [36;1mjulia --project --threads=4,1 --color=no examples/evidence.jl evidence/results.toml 2>&1 | tee evidence/demo.txt[0m
+2026-11-28T18:38:38.5310720Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:38:38.5310992Z env:
+2026-11-28T18:38:38.5311162Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:38:38.5311352Z ##[endgroup]
+2026-11-28T18:39:39.1326009Z PASS  Filesystem and shell tools: The real tools write and read a file, list its directory, find its second line, and execute a shell command.
+2026-11-28T18:39:39.1368825Z PASS  Persistent session code mode: Successive Julia tool calls share one session workspace; another session cannot see its bindings.
+2026-11-28T18:39:39.1369695Z PASS  Skills and streamed inference: A discovered SKILL.md becomes system context; streamed deltas and committed tool results reach the next provider request.
+2026-11-28T18:39:39.1370537Z PASS  Provider usage and explicit prices: Usage accumulates all four model replies; cost remains unspecified until explicit input, cached, and output prices are supplied.
+2026-11-28T18:39:39.1371332Z PASS  Disk journal and restoration: An independently opened journal restores the complete session; later commits preserve the existing file bytes.
+2026-11-28T18:39:39.1372412Z PASS  Compaction preserves original history: Compaction appends a context marker. Request projection uses the summary while the original journal events remain intact.
+2026-11-28T18:39:39.1373402Z PASS  Independent plugin replacement: All 20 base Components have no service dependencies; replacing each implementation changes exactly its own slot.
+2026-11-28T18:39:39.1374366Z PASS  Independent plugin removal: Unregistering logging preserves every unrelated plugin instance; no derived agent or interpreter component is rebuilt.
+2026-11-28T18:39:39.1375685Z PASS  Additional capability without core edits: A new ToolSpec routes an Invocation to an added plugin slot; the unchanged core commits its result and completes the run.
+2026-11-28T18:39:39.1377239Z PASS  Spawn, status, and explicit result retrieval: An agent starts a child with an explicit one-event prefix, lists its task, and retrieves its final value through the public tool API; child events stay in the child's history.
+2026-11-28T18:39:39.1378856Z PASS  Child context is explicitly selected: Omitting through starts an independent conversation; the child does not inherit the parent's in-progress tool call.
+2026-11-28T18:39:39.1379988Z PASS  Profiles, commands, and history selection: A TOML profile and explicit override configure a live host; slash commands fork, select skills/model, switch, restore, and compact sessions.
+2026-11-28T18:39:39.1380899Z PASS  Independent presentation projections: Terminal, plain text, and JSON views project the same committed history; command completion and key mapping remain separate policies.
+2026-11-28T18:39:39.1381674Z PASS  Limits stop at action boundaries: The pure limit policy stops after one model reply, before executing its requested external tool.
+2026-11-28T18:39:39.1524320Z PASS  Filesystem and shell tools: The real tools write and read a file, list its directory, find its second line, and execute a shell command.
+2026-11-28T18:39:39.1595108Z PASS  Persistent session code mode: Successive Julia tool calls share one session workspace; another session cannot see its bindings.
+2026-11-28T18:39:39.1595869Z PASS  Skills and streamed inference: A discovered SKILL.md becomes system context; streamed deltas and committed tool results reach the next provider request.
+2026-11-28T18:39:39.1596687Z PASS  Provider usage and explicit prices: Usage accumulates all four model replies; cost remains unspecified until explicit input, cached, and output prices are supplied.
+2026-11-28T18:39:39.1630070Z PASS  Disk journal and restoration: An independently opened journal restores the complete session; later commits preserve the existing file bytes.
+2026-11-28T18:39:39.1631081Z PASS  Compaction preserves original history: Compaction appends a context marker. Request projection uses the summary while the original journal events remain intact.
+2026-11-28T18:39:39.1631910Z PASS  Additional capability without core edits: A new ToolSpec routes an Invocation to an added plugin slot; the unchanged core commits its result and completes the run.
+2026-11-28T18:39:39.1633114Z PASS  Spawn, status, and explicit result retrieval: An agent starts a child with an explicit one-event prefix, lists its task, and retrieves its final value through the public tool API; child events stay in the child's history.
+2026-11-28T18:39:39.1634110Z PASS  Child context is explicitly selected: Omitting through starts an independent conversation; the child does not inherit the parent's in-progress tool call.
+2026-11-28T18:39:39.1664578Z PASS  Profiles, commands, and history selection: A TOML profile and explicit override configure a live host; slash commands fork, select skills/model, switch, restore, and compact sessions.
+2026-11-28T18:39:39.1699443Z PASS  Independent presentation projections: Terminal, plain text, and JSON views project the same committed history; command completion and key mapping remain separate policies.
+2026-11-28T18:39:39.1700825Z PASS  Limits stop at action boundaries: The pure limit policy stops after one model reply, before executing its requested external tool.
+2026-11-28T18:39:39.1702162Z PASS  Concurrent profile capture preserves a complete registry generation: 512 coordinated reader/writer rounds produced 0 mixed-generation captures. Concurrency coverage is limited to this scheduling sample.
+2026-11-28T18:39:39.1703618Z PASS  Active and queued runs retain their submitted profile: Gated active, queued, and subsequent runs returned original, original, replacement respectively; the same-session history contains 6 events.
+2026-11-28T18:39:39.1705229Z PASS  A stopped child exposes its outcome without requiring a final response: A child stopped during a gated tool finished with ToolsCompleted; a later parent retrieved status=stopped, response=nothing, and 3 history events through agentresult. The outcome also passed through the provider JSON encoder.
+2026-11-28T18:39:39.1706515Z FAIL  Terminal completion discovers accepted replacement commands: The replacement parser accepted /assist=true; terminal completion discovered it=false. Completion still reads the fixed built-in command vocabulary.
+2026-11-28T18:39:39.1707637Z PASS  Displayed shortcuts and dispatch use the same effective bindings: The rendered terminal showed the remapped shortcut correctly=true; hint text contains Ctrl+Z stop=true. Ctrl+X produced 0 submissions and Ctrl+Z submitted /cancel.
+2026-11-28T18:39:39.1708795Z BOUNDARY  Callback wrappers leave resource ownership with the caller: After unregistering the wrapper, its captured IOBuffer remained open=true. The probe closed it explicitly; components(plugins) installs a no-op shutdown callback.
+2026-11-28T18:39:39.1709800Z BOUNDARY  Notice logging executes synchronously: publish calls the logging callback before emitting each notice. The contract does not isolate runs from a slow or failing logger.
+2026-11-28T18:39:39.1711728Z BOUNDARY  Captured profiles do not lease external resources: A run retains callable references. No ownership count postpones a separately managed service's teardown; resource acquisition, cleanup, and quiescence remain explicit responsibilities.
+2026-11-28T18:39:39.1713731Z BOUNDARY  A supplied event channel has one consuming interface: Each adapter consumes its supplied Channel. Independent observers of one host require an explicit fan-out; sharing one queue does not provide broadcast delivery.
+2026-11-28T18:39:39.1715511Z UNTESTED  Adversarial shared-state isolation is unverified: Payloads must obey the immutable-snapshot contract. These checks do not establish isolation from plugins that mutate captured objects, globals, or external resources.
+2026-11-28T18:39:39.1742286Z UNTESTED  Exhaustive functional influence and substitution coverage is unverified: The executed scenarios cover specific contracts and combinations. Neither this report nor the callback replacement matrix proves every functional requirement independent under every valid implementation.
+2026-11-28T18:39:39.1764116Z Recorded 40 events in evidence/results.toml
+2026-11-28T18:39:39.2668643Z ##[group]Run julia --project --threads=4,1 --color=no examples/demo.jl 2>&1 | tee evidence/harness-demo.txt
+2026-11-28T18:39:39.2669233Z [36;1mjulia --project --threads=4,1 --color=no examples/demo.jl 2>&1 | tee evidence/harness-demo.txt[0m
+2026-11-28T18:39:39.2698123Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:39:39.2698397Z env:
+2026-11-28T18:39:39.2698562Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:39:39.2698751Z ##[endgroup]
+2026-11-28T18:39:48.9829746Z You
+2026-11-28T18:39:48.9830039Z Evaluate Julia and run the shell tool.
+2026-11-28T18:39:48.9830229Z 
+2026-11-28T18:39:48.9830305Z Tool requests
+2026-11-28T18:39:48.9830418Z 
+2026-11-28T18:39:48.9830492Z julia((code = "20 + 22",))
+2026-11-28T18:39:48.9830759Z shell((command = "printf shell-ready",))
+2026-11-28T18:39:48.9830915Z 
+2026-11-28T18:39:48.9830987Z Tool results
+2026-11-28T18:39:48.9831151Z calculation = 42
+2026-11-28T18:39:48.9831324Z command = shell-ready
+2026-11-28T18:39:48.9831432Z 
+2026-11-28T18:39:48.9831562Z Assistant
+2026-11-28T18:39:48.9831732Z calculation = 42; command = shell-ready
+2026-11-28T18:39:48.9831876Z 
+2026-11-28T18:39:48.9831943Z You
+2026-11-28T18:39:48.9832340Z Run independently with the same interface.
+2026-11-28T18:39:48.9832497Z 
+2026-11-28T18:39:48.9832560Z Tool requests
+2026-11-28T18:39:48.9832656Z 
+2026-11-28T18:39:48.9832729Z julia((code = "20 + 22",))
+2026-11-28T18:39:48.9832939Z shell((command = "printf shell-ready",))
+2026-11-28T18:39:48.9833111Z 
+2026-11-28T18:39:48.9833186Z Tool results
+2026-11-28T18:39:48.9833344Z calculation = 42
+2026-11-28T18:39:48.9833514Z command = shell-ready
+2026-11-28T18:39:48.9833627Z 
+2026-11-28T18:39:48.9833690Z Assistant
+2026-11-28T18:39:48.9833860Z calculation = 42; command = shell-ready
+2026-11-28T18:39:48.9834017Z 
+2026-11-28T18:39:50.0522859Z You
+2026-11-28T18:39:50.0524588Z Evaluate Julia and run the shell tool.
+2026-11-28T18:39:50.0525121Z 
+2026-11-28T18:39:50.0525639Z Tool requests
+2026-11-28T18:39:50.0526020Z 
+2026-11-28T18:39:50.0526348Z julia((code = "20 + 22",))
+2026-11-28T18:39:50.0526867Z shell((command = "printf shell-ready",))
+2026-11-28T18:39:50.0527289Z 
+2026-11-28T18:39:50.0527572Z Tool results
+2026-11-28T18:39:50.0527984Z calculation = 42
+2026-11-28T18:39:50.0528435Z command = shell-ready
+2026-11-28T18:39:50.0528800Z 
+2026-11-28T18:39:50.0529046Z Assistant
+2026-11-28T18:39:50.0529394Z calculation = 42; command = shell-ready
+2026-11-28T18:39:50.0529675Z 
+2026-11-28T18:39:50.0529863Z You
+2026-11-28T18:39:50.0530155Z Continue from the selected prefix.
+2026-11-28T18:39:50.0530418Z 
+2026-11-28T18:39:50.0530603Z Assistant
+2026-11-28T18:39:50.0530905Z Replacement received 5 committed events.
+2026-11-28T18:39:50.0531250Z 
+2026-11-28T18:39:50.0531522Z Restored 6 events. Default worker threads: 4.
+2026-11-28T18:39:50.1357672Z ##[group]Run python -m pip install -r scripts/requirements-terminal.txt playwright==1.65.2
+2026-11-28T18:39:50.1358216Z [36;1mpython -m pip install -r scripts/requirements-terminal.txt playwright==1.65.2[0m
+2026-11-28T18:39:50.1358627Z [36;1mpython -m playwright install --with-deps chromium[0m
+2026-11-28T18:39:50.1387408Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:39:50.1387682Z env:
+2026-11-28T18:39:50.1387847Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:39:50.1388036Z ##[endgroup]
+2026-11-28T18:39:50.4044857Z Defaulting to user installation because normal site-packages is not writeable
+2026-11-28T18:39:50.6176343Z Collecting playwright==1.65.2
+2026-11-28T18:39:50.6650358Z   Downloading playwright-1.65.2-py3-none-manylinux1_x86_64.whl.metadata (3.3 kB)
+2026-11-28T18:39:50.6806481Z Collecting pyte==0.8.2 (from -r scripts/requirements-terminal.txt (line 1))
+2026-11-28T18:39:50.6893870Z   Downloading pyte-0.8.2-py3-none-any.whl.metadata (3.0 kB)
+2026-11-28T18:39:50.8068526Z Collecting Pillow==13.0.0 (from -r scripts/requirements-terminal.txt (line 2))
+2026-11-28T18:39:50.8154843Z   Downloading pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-11-28T18:39:50.9189317Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.65.2)
+2026-11-28T18:39:50.9275722Z   Downloading greenlet-3.5.6-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-11-28T18:39:50.9525581Z Collecting wcwidth (from pyte==0.8.2->-r scripts/requirements-terminal.txt (line 1))
+2026-11-28T18:39:50.9611544Z   Downloading wcwidth-0.9.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+2026-11-28T18:39:50.9764795Z Downloading playwright-1.65.2-py3-none-manylinux1_x86_64.whl (53.5 MB)
+2026-11-28T18:39:51.3828710Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 MB 136.6 MB/s eta 0:00:00
+2026-11-28T18:39:51.3913786Z Downloading pyte-0.8.2-py3-none-any.whl (31 kB)
+2026-11-28T18:39:51.4014430Z Downloading pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-11-28T18:39:51.4520137Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 141.2 MB/s eta 0:00:00
+2026-11-28T18:39:51.4607655Z Downloading greenlet-3.5.6-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (670 kB)
+2026-11-28T18:39:51.4667120Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 670.8/670.8 kB 93.2 MB/s eta 0:00:00
+2026-11-28T18:39:51.4749827Z Downloading wcwidth-0.9.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (822 kB)
+2026-11-28T18:39:51.4824698Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 822.7/822.7 kB 94.3 MB/s eta 0:00:00
+2026-11-28T18:39:51.6456654Z Installing collected packages: wcwidth, Pillow, greenlet, pyte, playwright
+2026-11-28T18:39:52.8831207Z 
+2026-11-28T18:39:52.8841053Z Successfully installed Pillow-13.0.0 greenlet-3.5.6 playwright-1.65.2 pyte-0.8.2 wcwidth-0.9.5
+2026-11-28T18:39:53.2674355Z Installing dependencies...
+2026-11-28T18:39:53.2731827Z Switching to root user to install dependencies...
+2026-11-28T18:39:53.3373894Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-11-28T18:39:53.3565138Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-11-28T18:39:53.3699375Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-11-28T18:39:53.3707330Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-11-28T18:39:53.3742777Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-11-28T18:39:53.3762651Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-11-28T18:39:53.3830109Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [192 kB]
+2026-11-28T18:39:53.4016732Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [178 kB]
+2026-11-28T18:39:53.4173782Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [928 kB]
+2026-11-28T18:39:53.4269287Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [205 kB]
+2026-11-28T18:39:53.4313291Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [402 kB]
+2026-11-28T18:39:53.4320294Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [127 kB]
+2026-11-28T18:39:53.4324028Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [640 kB]
+2026-11-28T18:39:53.4331379Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [132 kB]
+2026-11-28T18:39:53.4420759Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [765 kB]
+2026-11-28T18:39:53.4478844Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [165 kB]
+2026-11-28T18:39:53.4494604Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [229 kB]
+2026-11-28T18:39:53.4509845Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [74.4 kB]
+2026-11-28T18:39:53.4956898Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [618 kB]
+2026-11-28T18:39:53.5024522Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [128 kB]
+2026-11-28T18:39:56.2398023Z Fetched 5199 kB in 0s (14.6 MB/s)
+2026-11-28T18:39:56.8037463Z Reading package lists...
+2026-11-28T18:39:56.8265607Z Reading package lists...
+2026-11-28T18:39:56.9889116Z Building dependency tree...
+2026-11-28T18:39:56.9895731Z Reading state information...
+2026-11-28T18:39:57.0183959Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-11-28T18:39:57.0184904Z libatk-bridge2.0-0t64 set to manually installed.
+2026-11-28T18:39:57.0185479Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-11-28T18:39:57.0186032Z libatk1.0-0t64 set to manually installed.
+2026-11-28T18:39:57.0186583Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-11-28T18:39:57.0187067Z libatspi2.0-0t64 set to manually installed.
+2026-11-28T18:39:57.0246934Z libcairo2 is already the newest version (1.18.4-3).
+2026-11-28T18:39:57.0247336Z libcairo2 set to manually installed.
+2026-11-28T18:39:57.0247706Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.3).
+2026-11-28T18:39:57.0248079Z libcups2t64 set to manually installed.
+2026-11-28T18:39:57.0248427Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4).
+2026-11-28T18:39:57.0248788Z libdbus-1-3 set to manually installed.
+2026-11-28T18:39:57.0249108Z libdrm2 is already the newest version (2.4.131-1).
+2026-11-28T18:39:57.0249430Z libdrm2 set to manually installed.
+2026-11-28T18:39:57.0249751Z libgbm1 is already the newest version (26.0.8-1ubuntu0.3).
+2026-11-28T18:39:57.0250092Z libgbm1 set to manually installed.
+2026-11-28T18:39:57.0250436Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-11-28T18:39:57.0250832Z libglib2.0-0t64 set to manually installed.
+2026-11-28T18:39:57.0251217Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-11-28T18:39:57.0251563Z libnspr4 set to manually installed.
+2026-11-28T18:39:57.0251897Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-11-28T18:39:57.0252375Z libnss3 set to manually installed.
+2026-11-28T18:39:57.0252694Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-11-28T18:39:57.0253036Z libpango-1.0-0 set to manually installed.
+2026-11-28T18:39:57.0253387Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-11-28T18:39:57.0253731Z libx11-6 set to manually installed.
+2026-11-28T18:39:57.0254048Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-11-28T18:39:57.0254377Z libxcb1 set to manually installed.
+2026-11-28T18:39:57.0254718Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-11-28T18:39:57.0255114Z libxcomposite1 set to manually installed.
+2026-11-28T18:39:57.0256054Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-11-28T18:39:57.0256393Z libxdamage1 set to manually installed.
+2026-11-28T18:39:57.0256737Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-11-28T18:39:57.0257081Z libxext6 set to manually installed.
+2026-11-28T18:39:57.0257414Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-11-28T18:39:57.0257764Z libxfixes3 set to manually installed.
+2026-11-28T18:39:57.0258096Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-11-28T18:39:57.0258442Z libxkbcommon0 set to manually installed.
+2026-11-28T18:39:57.0258791Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-11-28T18:39:57.0259150Z libxrandr2 set to manually installed.
+2026-11-28T18:39:57.0259475Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-11-28T18:39:57.0259899Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-11-28T18:39:57.0260365Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-11-28T18:39:57.0260763Z libfontconfig1 set to manually installed.
+2026-11-28T18:39:57.0261139Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-11-28T18:39:57.0261524Z libfreetype6 set to manually installed.
+2026-11-28T18:39:57.0261891Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-11-28T18:39:57.0262402Z fonts-liberation set to manually installed.
+2026-11-28T18:39:57.0792458Z Solving dependencies...
+2026-11-28T18:39:57.1632161Z The following additional packages will be installed:
+2026-11-28T18:39:57.1639132Z   libasound2-data xfonts-encodings xfonts-utils
+2026-11-28T18:39:57.1644644Z Recommended packages:
+2026-11-28T18:39:57.1644977Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-11-28T18:39:57.1924409Z The following NEW packages will be installed:
+2026-11-28T18:39:57.1925027Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-11-28T18:39:57.1931539Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-11-28T18:39:57.1932254Z   xfonts-utils
+2026-11-28T18:39:57.1935379Z The following packages will be upgraded:
+2026-11-28T18:39:57.1939534Z   libasound2-data libasound2t64
+2026-11-28T18:39:57.2116386Z 2 upgraded, 9 newly installed, 0 to remove and 36 not upgraded.
+2026-11-28T18:39:57.2116914Z Need to get 22.3 MB of archives.
+2026-11-28T18:39:57.2117276Z After this operation, 80.2 MB of additional disk space will be used.
+2026-11-28T18:39:57.2117608Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-11-28T18:39:57.2297024Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-11-28T18:39:57.2817925Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-11-28T18:39:57.3630617Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-11-28T18:39:57.3647861Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-11-28T18:39:57.4124964Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-11-28T18:39:57.6813569Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.2 [418 kB]
+2026-11-28T18:39:57.6841910Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.2 [19.7 kB]
+2026-11-28T18:39:57.6852637Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-11-28T18:39:57.6888826Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-11-28T18:39:57.6902938Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-11-28T18:39:57.6931252Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-11-28T18:39:57.9677156Z Fetched 22.3 MB in 0s (45.1 MB/s)
+2026-11-28T18:39:57.9908363Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-11-28T18:39:58.0111721Z (Reading database ... 
+2026-11-28T18:39:58.0112444Z (Reading database ... 5%
+2026-11-28T18:39:58.0112711Z (Reading database ... 10%
+2026-11-28T18:39:58.0112915Z (Reading database ... 15%
+2026-11-28T18:39:58.0113106Z (Reading database ... 20%
+2026-11-28T18:39:58.0113292Z (Reading database ... 25%
+2026-11-28T18:39:58.0113479Z (Reading database ... 30%
+2026-11-28T18:39:58.0113684Z (Reading database ... 35%
+2026-11-28T18:39:58.0113862Z (Reading database ... 40%
+2026-11-28T18:39:58.0114040Z (Reading database ... 45%
+2026-11-28T18:39:58.0114220Z (Reading database ... 50%
+2026-11-28T18:39:58.0276824Z (Reading database ... 55%
+2026-11-28T18:39:58.0484700Z (Reading database ... 60%
+2026-11-28T18:39:58.0674775Z (Reading database ... 65%
+2026-11-28T18:39:58.0856429Z (Reading database ... 70%
+2026-11-28T18:39:58.1193377Z (Reading database ... 75%
+2026-11-28T18:39:58.2407767Z (Reading database ... 80%
+2026-11-28T18:39:58.4464417Z (Reading database ... 85%
+2026-11-28T18:39:58.6490396Z (Reading database ... 90%
+2026-11-28T18:39:58.8376720Z (Reading database ... 95%
+2026-11-28T18:39:58.8377113Z (Reading database ... 100%
+2026-11-28T18:39:58.8377555Z (Reading database ... 214389 files and directories currently installed.)
+2026-11-28T18:39:58.8423886Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-11-28T18:39:58.8548297Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-11-28T18:39:58.9515686Z Selecting previously unselected package fonts-freefont-ttf.
+2026-11-28T18:39:58.9639028Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-11-28T18:39:58.9645560Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-11-28T18:39:59.0569554Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-11-28T18:39:59.0692743Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-11-28T18:39:59.0700078Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-11-28T18:39:59.0980231Z Selecting previously unselected package fonts-unifont.
+2026-11-28T18:39:59.1102764Z Preparing to unpack .../03-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-11-28T18:39:59.1110086Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-11-28T18:39:59.3243069Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-11-28T18:39:59.3366128Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-11-28T18:39:59.3539387Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-11-28T18:39:59.5144986Z Preparing to unpack .../05-libasound2t64_1.2.15.3-1ubuntu1.2_amd64v3.deb ...
+2026-11-28T18:39:59.5186335Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.2) over (1.2.15.3-1ubuntu1.1) ...
+2026-11-28T18:39:59.5609612Z Preparing to unpack .../06-libasound2-data_1.2.15.3-1ubuntu1.2_all.deb ...
+2026-11-28T18:39:59.5872841Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.2) over (1.2.15.3-1ubuntu1.1) ...
+2026-11-28T18:39:59.6256275Z Selecting previously unselected package xfonts-encodings.
+2026-11-28T18:39:59.6381705Z Preparing to unpack .../07-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-11-28T18:39:59.6388645Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-11-28T18:39:59.6652407Z Selecting previously unselected package xfonts-utils.
+2026-11-28T18:39:59.6776686Z Preparing to unpack .../08-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-11-28T18:39:59.6783359Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-11-28T18:39:59.7263057Z Selecting previously unselected package xfonts-cyrillic.
+2026-11-28T18:39:59.7389100Z Preparing to unpack .../09-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-11-28T18:39:59.7395392Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-11-28T18:39:59.7678804Z Selecting previously unselected package xfonts-scalable.
+2026-11-28T18:39:59.7807771Z Preparing to unpack .../10-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-11-28T18:39:59.7815186Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-11-28T18:39:59.8308029Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-11-28T18:39:59.8451884Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-11-28T18:39:59.8470495Z Setting up libasound2-data (1.2.15.3-1ubuntu1.2) ...
+2026-11-28T18:39:59.8488504Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.2) ...
+2026-11-28T18:39:59.8506008Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-11-28T18:39:59.8523079Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-11-28T18:39:59.8539860Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-11-28T18:39:59.8597295Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-11-28T18:39:59.8611013Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-11-28T18:39:59.8629011Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-11-28T18:39:59.8682593Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-11-28T18:39:59.9073449Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-11-28T18:39:59.9434929Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-11-28T18:40:00.1295281Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-11-28T18:40:00.1361265Z Not building database; man-db/auto-update is not 'true'.
+2026-11-28T18:40:00.1373298Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-11-28T18:40:00.7343573Z 
+2026-11-28T18:40:00.7343980Z Running kernel seems to be up-to-date.
+2026-11-28T18:40:00.7344203Z 
+2026-11-28T18:40:00.7344287Z Restarting services...
+2026-11-28T18:40:00.7430464Z 
+2026-11-28T18:40:00.7430852Z Service restarts being deferred:
+2026-11-28T18:40:00.7432970Z  systemctl restart hosted-compute-agent.service
+2026-11-28T18:40:00.7433264Z 
+2026-11-28T18:40:00.7434013Z No containers need to be restarted.
+2026-11-28T18:40:00.7434280Z 
+2026-11-28T18:40:00.7434441Z No user sessions are running outdated binaries.
+2026-11-28T18:40:00.7434700Z 
+2026-11-28T18:40:00.7434929Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-11-28T18:40:01.7343380Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2026-11-28T18:40:02.0465227Z |                                                                                |   0% of 199.3 MiB
+2026-11-28T18:40:02.1923371Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+2026-11-28T18:40:02.2763708Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+2026-11-28T18:40:02.3400190Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+2026-11-28T18:40:02.4251192Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+2026-11-28T18:40:02.4935491Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+2026-11-28T18:40:02.5772655Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+2026-11-28T18:40:02.6260370Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+2026-11-28T18:40:02.6811721Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+2026-11-28T18:40:02.7433906Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+2026-11-28T18:40:02.7933572Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+2026-11-28T18:40:05.3594261Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+2026-11-28T18:40:05.3597084Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-11-28T18:40:05.6346879Z |                                                                                |   0% of 2.2 MiB
+2026-11-28T18:40:05.6370741Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-11-28T18:40:05.6382598Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-11-28T18:40:05.6393627Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-11-28T18:40:05.6403347Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-11-28T18:40:05.6409547Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-11-28T18:40:05.6418532Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-11-28T18:40:05.6426688Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-11-28T18:40:05.6437081Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-11-28T18:40:05.6454468Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-11-28T18:40:05.6461723Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-11-28T18:40:05.6909846Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-11-28T18:40:05.6912528Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+2026-11-28T18:40:05.9953688Z |                                                                                |   0% of 125.7 MiB
+2026-11-28T18:40:06.0696365Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+2026-11-28T18:40:06.1249138Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+2026-11-28T18:40:06.1749756Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+2026-11-28T18:40:06.2291034Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+2026-11-28T18:40:06.2604875Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+2026-11-28T18:40:06.2963212Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+2026-11-28T18:40:06.3473593Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+2026-11-28T18:40:06.3758510Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+2026-11-28T18:40:06.4331044Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+2026-11-28T18:40:06.4592204Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+2026-11-28T18:40:08.2446752Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+2026-11-28T18:40:08.2667409Z ##[group]Run julia --project=recording --threads=4,1 --color=no -e 'using Pkg; Pkg.instantiate()' 2>&1 | tee evidence/recording-dependencies.txt
+2026-11-28T18:40:08.2668179Z [36;1mjulia --project=recording --threads=4,1 --color=no -e 'using Pkg; Pkg.instantiate()' 2>&1 | tee evidence/recording-dependencies.txt[0m
+2026-11-28T18:40:08.2697630Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:40:08.2697910Z env:
+2026-11-28T18:40:08.2698073Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:40:08.2698264Z ##[endgroup]
+2026-11-28T18:40:09.5873490Z     Updating registry at `~/.julia/registries/General.toml`
+2026-11-28T18:40:11.6953786Z    Installed ConstructionBase ──────────── v1.6.1
+2026-11-28T18:40:11.6982095Z    Installed Bzip2_jll ─────────────────── v1.0.10
+2026-11-28T18:40:11.6986697Z    Installed DataAPI ───────────────────── v1.16.0
+2026-11-28T18:40:11.7066251Z    Installed Statistics ────────────────── v1.11.5
+2026-11-28T18:40:11.7099247Z    Installed IteratorInterfaceExtensions ─ v1.0.0
+2026-11-28T18:40:11.7291612Z    Installed EarCut_jll ────────────────── v3.2.3+0
+2026-11-28T18:40:11.7299490Z    Installed OrderedCollections ────────── v2.0.3
+2026-11-28T18:40:11.7342844Z    Installed FreeType ──────────────────── v4.1.1
+2026-11-28T18:40:11.7378627Z    Installed DataValueInterfaces ───────── v1.0.0
+2026-11-28T18:40:11.7387573Z    Installed StructArrays ──────────────── v0.6.21
+2026-11-28T18:40:11.7409702Z    Installed CEnum ─────────────────────── v0.5.0
+2026-11-28T18:40:11.7413938Z    Installed TensorCore ────────────────── v0.1.1
+2026-11-28T18:40:11.7525403Z    Installed StaticArraysCore ──────────── v1.4.5
+2026-11-28T18:40:11.7634873Z    Installed ColorTypes ────────────────── v0.12.5
+2026-11-28T18:40:11.7672891Z    Installed Requires ──────────────────── v1.3.1
+2026-11-28T18:40:11.7778811Z    Installed ColorVectorSpace ──────────── v0.11.3
+2026-11-28T18:40:11.7796674Z    Installed Colors ────────────────────── v0.13.4
+2026-11-28T18:40:11.8055113Z    Installed FreeTypeAbstraction ───────── v0.10.8
+2026-11-28T18:40:11.8152770Z    Installed StaticArrays ──────────────── v1.9.25
+2026-11-28T18:40:11.8159548Z    Installed Reexport ──────────────────── v1.2.2
+2026-11-28T18:40:11.8211540Z    Installed FixedPointNumbers ─────────── v0.9.3
+2026-11-28T18:40:11.8236997Z    Installed Tables ────────────────────── v1.14.0
+2026-11-28T18:40:11.8240810Z    Installed FreeType2_jll ─────────────── v2.15.0+0
+2026-11-28T18:40:11.8242950Z    Installed BaseDirs ──────────────────── v1.4.0
+2026-11-28T18:40:11.8244867Z    Installed JLLWrappers ───────────────── v1.8.0
+2026-11-28T18:40:11.8400722Z    Installed LazyJLLWrappers ───────────── v1.2.7
+2026-11-28T18:40:11.8517098Z    Installed GeometryBasics ────────────── v0.4.2
+2026-11-28T18:40:11.8544192Z    Installed IterTools ─────────────────── v1.11.0
+2026-11-28T18:40:11.8642899Z    Installed TableTraits ───────────────── v1.0.1
+2026-11-28T18:40:12.3012244Z   Installing 3 artifacts
+2026-11-28T18:40:12.6843306Z    Installed artifact EarCut    78.2 KiB
+2026-11-28T18:40:12.7078004Z    Installed artifact Bzip2     225.5 KiB
+2026-11-28T18:40:12.7163328Z    Installed artifact FreeType2 1.3 MiB
+2026-11-28T18:40:12.9249222Z     Updating `~/work/julia-forever-5/julia-forever-5/recording/Project.toml`
+2026-11-28T18:40:12.9250518Z   [3da002f7] + ColorTypes v0.12.5
+2026-11-28T18:40:12.9252693Z   [663a7486] + FreeTypeAbstraction v0.10.8
+2026-11-28T18:40:12.9253026Z     Updating `~/work/julia-forever-5/julia-forever-5/recording/Manifest.toml`
+2026-11-28T18:40:12.9360093Z   [18cc8868] + BaseDirs v1.4.0
+2026-11-28T18:40:12.9360750Z ⌅ [fa961155] + CEnum v0.5.0
+2026-11-28T18:40:12.9361094Z   [3da002f7] + ColorTypes v0.12.5
+2026-11-28T18:40:12.9361418Z   [c3611d14] + ColorVectorSpace v0.11.3
+2026-11-28T18:40:12.9361745Z   [5ae59095] + Colors v0.13.4
+2026-11-28T18:40:12.9362195Z   [187b0558] + ConstructionBase v1.6.1
+2026-11-28T18:40:12.9362535Z   [9a962f9c] + DataAPI v1.16.0
+2026-11-28T18:40:12.9362868Z   [e2d170a0] + DataValueInterfaces v1.0.0
+2026-11-28T18:40:12.9363633Z   [53c48c17] + FixedPointNumbers v0.9.3
+2026-11-28T18:40:12.9363990Z   [b38be410] + FreeType v4.1.1
+2026-11-28T18:40:12.9364307Z   [663a7486] + FreeTypeAbstraction v0.10.8
+2026-11-28T18:40:12.9364713Z ⌃ [5c1252a2] + GeometryBasics v0.4.2
+2026-11-28T18:40:12.9365040Z   [c8e1da08] + IterTools v1.11.0
+2026-11-28T18:40:12.9365326Z   [82899510] + IteratorInterfaceExtensions v1.0.0
+2026-11-28T18:40:12.9365579Z   [692b3bcd] + JLLWrappers v1.8.0
+2026-11-28T18:40:12.9365797Z   [21706172] + LazyJLLWrappers v1.2.7
+2026-11-28T18:40:12.9366031Z   [bac558e1] + OrderedCollections v2.0.3
+2026-11-28T18:40:12.9366420Z   [aea7be01] + PrecompileTools v1.4.0
+2026-11-28T18:40:12.9366637Z   [21216c6a] + Preferences v1.6.1
+2026-11-28T18:40:12.9366842Z   [189a3867] + Reexport v1.2.2
+2026-11-28T18:40:12.9367039Z   [ae029012] + Requires v1.3.1
+2026-11-28T18:40:12.9367237Z   [90137ffa] + StaticArrays v1.9.25
+2026-11-28T18:40:12.9367446Z   [1e83bf80] + StaticArraysCore v1.4.5
+2026-11-28T18:40:12.9367660Z   [10745b16] + Statistics v1.11.5
+2026-11-28T18:40:12.9367895Z ⌅ [09ab397b] + StructArrays v0.6.21
+2026-11-28T18:40:12.9368092Z   [3783bdb8] + TableTraits v1.0.1
+2026-11-28T18:40:12.9368346Z   [bd369af6] + Tables v1.14.0
+2026-11-28T18:40:12.9368652Z   [62fd8b95] + TensorCore v0.1.1
+2026-11-28T18:40:12.9368941Z   [6e34b625] + Bzip2_jll v1.0.10
+2026-11-28T18:40:12.9369230Z   [5ae413db] + EarCut_jll v3.2.3+0
+2026-11-28T18:40:12.9369543Z   [d7e528f0] + FreeType2_jll v2.15.0+0
+2026-11-28T18:40:12.9369804Z   [0dad84c5] + ArgTools v1.1.2
+2026-11-28T18:40:12.9370237Z   [56f22d72] + Artifacts v1.11.0
+2026-11-28T18:40:12.9371566Z   [2a0f44e3] + Base64 v1.11.0
+2026-11-28T18:40:12.9373230Z   [ade2ca70] + Dates v1.11.0
+2026-11-28T18:40:12.9374826Z   [f43a241f] + Downloads v1.7.0
+2026-11-28T18:40:12.9376577Z   [7b1f6079] + FileWatching v1.11.0
+2026-11-28T18:40:12.9378229Z   [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+2026-11-28T18:40:12.9379772Z   [b27032c2] + LibCURL v1.0.0
+2026-11-28T18:40:12.9381357Z   [76f85450] + LibGit2 v1.11.0
+2026-11-28T18:40:12.9383230Z   [8f399da3] + Libdl v1.11.0
+2026-11-28T18:40:12.9384990Z   [37e2e46d] + LinearAlgebra v1.13.0
+2026-11-28T18:40:12.9386604Z   [56ddb016] + Logging v1.11.0
+2026-11-28T18:40:12.9388188Z   [d6f4376e] + Markdown v1.11.0
+2026-11-28T18:40:12.9388472Z   [a63ad114] + Mmap v1.11.0
+2026-11-28T18:40:12.9390013Z   [ca575930] + NetworkOptions v1.3.0
+2026-11-28T18:40:12.9391589Z   [44cfe95a] + Pkg v1.13.0
+2026-11-28T18:40:12.9393320Z   [de0858da] + Printf v1.11.0
+2026-11-28T18:40:12.9395054Z   [9a3f8284] + Random v1.11.0
+2026-11-28T18:40:12.9396795Z   [ea8e919c] + SHA v1.0.0
+2026-11-28T18:40:12.9398449Z   [f489334b] + StyledStrings v1.11.0
+2026-11-28T18:40:12.9400036Z   [fa267f1f] + TOML v1.0.3
+2026-11-28T18:40:12.9401598Z   [a4e569a6] + Tar v1.10.0
+2026-11-28T18:40:12.9403321Z   [cf7118a7] + UUIDs v1.11.0
+2026-11-28T18:40:12.9403653Z   [4ec0a83e] + Unicode v1.11.0
+2026-11-28T18:40:12.9403891Z   [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+2026-11-28T18:40:12.9405310Z   [deac9b47] + LibCURL_jll v8.22.0+0
+2026-11-28T18:40:12.9406864Z   [e37daf67] + LibGit2_jll v1.9.7+0
+2026-11-28T18:40:12.9408444Z   [29816b5a] + LibSSH2_jll v1.11.104+0
+2026-11-28T18:40:12.9410051Z   [14a3606d] + MozillaCACerts_jll v2026.11.5
+2026-11-28T18:40:12.9411821Z   [4536629a] + OpenBLAS_jll v0.3.30+1
+2026-11-28T18:40:12.9413652Z   [458c3c95] + OpenSSL_jll v3.5.8+0
+2026-11-28T18:40:12.9415222Z   [efcefdf7] + PCRE2_jll v10.47.0+0
+2026-11-28T18:40:12.9416780Z   [83775a58] + Zlib_jll v1.3.2+0
+2026-11-28T18:40:12.9418375Z   [3161d3a3] + Zstd_jll v1.5.7+1
+2026-11-28T18:40:12.9420193Z   [8e850b90] + libblastrampoline_jll v5.15.0+0
+2026-11-28T18:40:12.9421794Z   [8e850ede] + nghttp2_jll v1.70.0+0
+2026-11-28T18:40:12.9423549Z   [3f19e933] + p7zip_jll v17.8.5+0
+2026-11-28T18:40:12.9424352Z         Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
+2026-11-28T18:40:12.9969355Z Precompiling packages...
+2026-11-28T18:40:13.3213656Z    0.3 s  ✓ Reexport
+2026-11-28T18:40:13.3703411Z    0.3 s  ✓ DataAPI
+2026-11-28T18:40:13.5183507Z    0.5 s  ✓ TensorCore
+2026-11-28T18:40:13.6023592Z    0.3 s  ✓ DataValueInterfaces
+2026-11-28T18:40:13.7023501Z    0.7 s  ✓ Statistics
+2026-11-28T18:40:13.8143186Z    0.8 s  ✓ ConstructionBase
+2026-11-28T18:40:13.9453607Z    0.6 s  ✓ StaticArraysCore
+2026-11-28T18:40:14.4013424Z    0.6 s  ✓ IterTools
+2026-11-28T18:40:14.4493418Z    0.9 s  ✓ Requires
+2026-11-28T18:40:14.4753235Z    0.9 s  ✓ OrderedCollections
+2026-11-28T18:40:14.5353422Z    0.6 s  ✓ CEnum
+2026-11-28T18:40:14.8973310Z    0.5 s  ✓ IteratorInterfaceExtensions
+2026-11-28T18:40:15.1275874Z    0.6 s  ✓ LazyJLLWrappers
+2026-11-28T18:40:15.3933905Z    0.5 s  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+2026-11-28T18:40:15.5583154Z    1.1 s  ✓ JLLWrappers
+2026-11-28T18:40:15.9183282Z    0.5 s  ✓ TableTraits
+2026-11-28T18:40:17.1593437Z    1.2 s  ✓ EarCut_jll
+2026-11-28T18:40:17.6463527Z    2.1 s  ✓ Bzip2_jll
+2026-11-28T18:40:18.8563383Z    1.2 s  ✓ FreeType2_jll
+2026-11-28T18:40:19.3803380Z    5.7 s  ✓ FixedPointNumbers
+2026-11-28T18:40:19.5973606Z    5.2 s  ✓ BaseDirs
+2026-11-28T18:40:19.8019105Z    2.6 s  ✓ Tables
+2026-11-28T18:40:19.9783911Z    1.1 s  ✓ FreeType
+2026-11-28T18:40:19.9870967Z    0.6 s  ✓ FixedPointNumbers → FixedPointNumbersStatisticsExt
+2026-11-28T18:40:20.5151259Z    0.7 s  ✓ StructArrays
+2026-11-28T18:40:20.8474835Z    0.3 s  ✓ StructArrays → StructArraysLinearAlgebraExt
+2026-11-28T18:40:20.9713258Z    1.4 s  ✓ ColorTypes
+2026-11-28T18:40:21.3583941Z    0.4 s  ✓ ColorTypes → StyledStringsExt
+2026-11-28T18:40:22.5382938Z    1.6 s  ✓ ColorVectorSpace
+2026-11-28T18:40:24.2736311Z    9.1 s  ✓ StaticArrays
+2026-11-28T18:40:25.0642160Z    4.1 s  ✓ Colors
+2026-11-28T18:40:25.0756908Z    0.8 s  ✓ StaticArrays → StaticArraysStatisticsExt
+2026-11-28T18:40:25.1571254Z    0.9 s  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+2026-11-28T18:40:25.1859386Z    0.9 s  ✓ StructArrays → StructArraysStaticArraysExt
+2026-11-28T18:40:25.7918671Z WARNING: method definition for centered at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/primitives/rectangles.jl:515 declares type variable N but does not use it.
+2026-11-28T18:40:26.2119024Z WARNING: method definition for volume at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/meshes.jl:209 declares type variable FT but does not use it.
+2026-11-28T18:40:26.2119904Z WARNING: method definition for volume at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/meshes.jl:209 declares type variable VT but does not use it.
+2026-11-28T18:40:26.2125787Z WARNING: method definition for volume at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/meshes.jl:221 declares type variable FT but does not use it.
+2026-11-28T18:40:26.2126725Z WARNING: method definition for volume at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/meshes.jl:221 declares type variable VT but does not use it.
+2026-11-28T18:40:28.4582698Z    3.3 s  ✓ GeometryBasics
+2026-11-28T18:40:29.7514381Z    1.3 s  ✓ FreeTypeAbstraction
+2026-11-28T18:40:29.7533610Z   36 dependencies successfully precompiled in 17 seconds. 31 already precompiled.
+2026-11-28T18:40:29.7533944Z 
+2026-11-28T18:40:29.7534108Z   1 dependency had output during precompilation:
+2026-11-28T18:40:29.7534524Z ┌ GeometryBasics
+2026-11-28T18:40:29.7535168Z │  WARNING: method definition for centered at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/primitives/rectangles.jl:515 declares type variable N but does not use it.
+2026-11-28T18:40:29.7536169Z │  WARNING: method definition for volume at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/meshes.jl:209 declares type variable FT but does not use it.
+2026-11-28T18:40:29.7537064Z │  WARNING: method definition for volume at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/meshes.jl:209 declares type variable VT but does not use it.
+2026-11-28T18:40:29.7538204Z │  WARNING: method definition for volume at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/meshes.jl:221 declares type variable FT but does not use it.
+2026-11-28T18:40:29.7539175Z │  WARNING: method definition for volume at /home/runner/.julia/packages/GeometryBasics/3PqdK/src/meshes.jl:221 declares type variable VT but does not use it.
+2026-11-28T18:40:29.7539682Z └  
+2026-11-28T18:40:29.8369857Z ##[group]Run julia --project --threads=4,1 --color=no scripts/terminal_evidence.jl evidence/terminal 2>&1 | tee evidence/terminal-recording.txt
+2026-11-28T18:40:29.8370613Z [36;1mjulia --project --threads=4,1 --color=no scripts/terminal_evidence.jl evidence/terminal 2>&1 | tee evidence/terminal-recording.txt[0m
+2026-11-28T18:40:29.8400547Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:40:29.8400821Z env:
+2026-11-28T18:40:29.8400986Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:40:29.8401178Z ##[endgroup]
+2026-11-28T18:41:21.6268985Z Recorded 250 native frames and 19 component/presentation checks in /home/runner/work/julia-forever-5/julia-forever-5/evidence/terminal
+2026-11-28T18:41:21.7470649Z ##[group]Run python scripts/compact_terminal_previews.py evidence/terminal 2>&1 | tee evidence/terminal-previews.txt
+2026-11-28T18:41:21.7471324Z [36;1mpython scripts/compact_terminal_previews.py evidence/terminal 2>&1 | tee evidence/terminal-previews.txt[0m
+2026-11-28T18:41:21.7502701Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:41:21.7502986Z env:
+2026-11-28T18:41:21.7503152Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:41:21.7503341Z ##[endgroup]
+2026-11-28T18:41:22.1361776Z {
+2026-11-28T18:41:22.1362197Z   "pillow": "13.0.0",
+2026-11-28T18:41:22.1362437Z   "previews": [
+2026-11-28T18:41:22.1362610Z     {
+2026-11-28T18:41:22.1362820Z       "source": "terminal-wide-cpu-live.png",
+2026-11-28T18:41:22.1363091Z       "preview": "preview-cpu.png",
+2026-11-28T18:41:22.1363309Z       "source_bytes": 2593041,
+2026-11-28T18:41:22.1363507Z       "preview_bytes": 42778,
+2026-11-28T18:41:22.1363883Z       "source_sha256": "404bb4ef215a307b5c8b9875ebff16206fee47d0c1929bc32bb658551fbf6930",
+2026-11-28T18:41:22.1364332Z       "preview_sha256": "1a10e4788bfe4d26b405247a2899eb3dd5ee2611b259a41ff366a4a6b62b9b1b",
+2026-11-28T18:41:22.1364675Z       "pixels_identical": true
+2026-11-28T18:41:22.1364871Z     },
+2026-11-28T18:41:22.1365019Z     {
+2026-11-28T18:41:22.1365208Z       "source": "terminal-narrow-selection.png",
+2026-11-28T18:41:22.1365460Z       "preview": "preview-narrow.png",
+2026-11-28T18:41:22.1365676Z       "source_bytes": 999121,
+2026-11-28T18:41:22.1365873Z       "preview_bytes": 40942,
+2026-11-28T18:41:22.1366169Z       "source_sha256": "9f23087626be74e272987824ac9b0db0c5c85cd8f5e047df4e2272e652404188",
+2026-11-28T18:41:22.1366623Z       "preview_sha256": "1a27abaa8143b895a8ad16904e9ceb9352462b4c021ef9d35d7ff872ebc8c773",
+2026-11-28T18:41:22.1366949Z       "pixels_identical": true
+2026-11-28T18:41:22.1367131Z     },
+2026-11-28T18:41:22.1367273Z     {
+2026-11-28T18:41:22.1367471Z       "source": "terminal-wide-presentation-replaced.png",
+2026-11-28T18:41:22.1367744Z       "preview": "preview-presentation.png",
+2026-11-28T18:41:22.1367967Z       "source_bytes": 2593041,
+2026-11-28T18:41:22.1368153Z       "preview_bytes": 79927,
+2026-11-28T18:41:22.1368448Z       "source_sha256": "dd80c3c0ef774bf08b87a1b3c11648ca1c21f115e1c2a483bb48439929c188e9",
+2026-11-28T18:41:22.1368890Z       "preview_sha256": "23e7e78bddc8d25afbc16017547b00fa514a292ad835d4592fbd16ff56bf11b8",
+2026-11-28T18:41:22.1369221Z       "pixels_identical": true
+2026-11-28T18:41:22.1369401Z     },
+2026-11-28T18:41:22.1369538Z     {
+2026-11-28T18:41:22.1369730Z       "source": "terminal-wide-new-provider-response.png",
+2026-11-28T18:41:22.1370002Z       "preview": "preview-provider.png",
+2026-11-28T18:41:22.1370213Z       "source_bytes": 2593041,
+2026-11-28T18:41:22.1370419Z       "preview_bytes": 60648,
+2026-11-28T18:41:22.1370710Z       "source_sha256": "87a4fb73d07098126fecdcee0fce2ce561dc1703d6368a64e3ebc06160f6631e",
+2026-11-28T18:41:22.1371148Z       "preview_sha256": "160a57d1a28a62e8de5f556350b9ffa141eaaa5c13169d04276950c947c8a263",
+2026-11-28T18:41:22.1371487Z       "pixels_identical": true
+2026-11-28T18:41:22.1371665Z     }
+2026-11-28T18:41:22.1371806Z   ]
+2026-11-28T18:41:22.1372089Z }
+2026-11-28T18:41:22.1496919Z ##[group]Run python scripts/render_evidence.py evidence/results.toml
+2026-11-28T18:41:22.1497316Z [36;1mpython scripts/render_evidence.py evidence/results.toml[0m
+2026-11-28T18:41:22.1526444Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:41:22.1526718Z env:
+2026-11-28T18:41:22.1526888Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:41:22.1527270Z ##[endgroup]
+2026-11-28T18:41:23.9844242Z Rendered 14 observed scenarios, 23 behavioral contracts, 40 events, replacement matrix and native Tachikoma output for fcf6ed35bcc69e097ab2e752927d94e640939acd
+2026-11-28T18:41:24.0139234Z ##[group]Run python scripts/web_evidence.py --output evidence/web
+2026-11-28T18:41:24.0139870Z [36;1mpython scripts/web_evidence.py --output evidence/web[0m
+2026-11-28T18:41:24.0181432Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:41:24.0181858Z env:
+2026-11-28T18:41:24.0182279Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:41:24.0182553Z ##[endgroup]
+2026-11-28T18:41:49.6266132Z Captured empty-state.png (1440 × 960)
+2026-11-28T18:41:54.9646033Z PASS Conversation and keyboard submission
+2026-11-28T18:41:55.0134906Z Captured desktop-chat.png (1440 × 960)
+2026-11-28T18:41:55.1865136Z Captured components.png (1440 × 960)
+2026-11-28T18:41:58.0278222Z PASS Independent component toggle
+2026-11-28T18:41:58.1963036Z Captured components-filtered.png (1440 × 960)
+2026-11-28T18:41:58.2881888Z PASS Toggle survives page reload
+2026-11-28T18:42:07.3675817Z PASS Live component discovery
+2026-11-28T18:42:07.6575780Z Captured components-discovered.png (1440 × 960)
+2026-11-28T18:42:09.8128335Z Captured streaming.png (1440 × 960)
+2026-11-28T18:42:09.8570111Z PASS Streaming state survives reload
+2026-11-28T18:42:12.7789754Z PASS Streaming remains interactive
+2026-11-28T18:42:18.8916333Z Captured child-session.png (1440 × 960)
+2026-11-28T18:42:19.7472662Z PASS Child session observation
+2026-11-28T18:42:19.8287837Z Captured command-palette.png (1440 × 960)
+2026-11-28T18:42:19.8369063Z PASS Keyboard overlay focus
+2026-11-28T18:42:20.6759600Z PASS Command results survive view refresh
+2026-11-28T18:42:22.3926664Z PASS Browser session isolation
+2026-11-28T18:42:22.6224592Z Captured mobile-chat.png (390 × 844)
+2026-11-28T18:42:22.7038003Z Captured mobile-menu.png (390 × 844)
+2026-11-28T18:42:22.8075370Z Captured mobile-components.png (390 × 844)
+2026-11-28T18:42:22.8152307Z PASS Responsive layout and touch targets
+2026-11-28T18:42:23.6384920Z PASS New session preserves history
+2026-11-28T18:42:24.9913876Z PASS Conversation content remains text
+2026-11-28T18:42:26.1159291Z PASS Accepted submission survives view failure
+2026-11-28T18:42:26.1159621Z PASS Browser and HTTP health
+2026-11-28T18:42:26.3701181Z Passed 15 browser checks; captured 11 real web states for fcf6ed35bcc69e097ab2e752927d94e640939acd.
+2026-11-28T18:42:26.4163308Z ##[group]Run python - <<'PY'
+2026-11-28T18:42:26.4163647Z [36;1mpython - <<'PY'[0m
+2026-11-28T18:42:26.4163843Z [36;1mimport json, os, pathlib[0m
+2026-11-28T18:42:26.4164109Z [36;1mresults = pathlib.Path('evidence/web/results.json')[0m
+2026-11-28T18:42:26.4164386Z [36;1mif results.exists():[0m
+2026-11-28T18:42:26.4164626Z [36;1m    evidence = json.loads(results.read_text())[0m
+2026-11-28T18:42:26.4164940Z [36;1m    passed = sum(check['passed'] for check in evidence['checks'])[0m
+2026-11-28T18:42:26.4165293Z [36;1m    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:[0m
+2026-11-28T18:42:26.4165895Z [36;1m        summary.write(f"## Web component\n\n{passed}/{len(evidence['checks'])} browser checks passed; {len(evidence['screenshots'])} actual UI screenshots captured.\n\n")[0m
+2026-11-28T18:42:26.4166867Z [36;1m        summary.write("The run artifact contains desktop/mobile conversations, component discovery and toggles, streaming, a child session, command palette, source hashes, and recorded backend states.\n\n")[0m
+2026-11-28T18:42:26.4167785Z [36;1m        summary.write("Screenshots are execution evidence; functionality and viewport bounds are asserted. Pixel-baseline comparison is not claimed.\n")[0m
+2026-11-28T18:42:26.4168270Z [36;1mPY[0m
+2026-11-28T18:42:26.4197796Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T18:42:26.4198074Z env:
+2026-11-28T18:42:26.4198241Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:42:26.4198429Z ##[endgroup]
+2026-11-28T18:42:26.4537924Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-28T18:42:26.4538415Z with:
+2026-11-28T18:42:26.4538638Z   name: evidence-fcf6ed35bcc69e097ab2e752927d94e640939acd
+2026-11-28T18:42:26.4538896Z   path: evidence/
+2026-11-28T18:42:26.4539074Z   if-no-files-found: error
+2026-11-28T18:42:26.4539264Z   retention-days: 30
+2026-11-28T18:42:26.4539439Z   compression-level: 6
+2026-11-28T18:42:26.4539611Z   overwrite: false
+2026-11-28T18:42:26.4539786Z   include-hidden-files: false
+2026-11-28T18:42:26.4539979Z   archive: true
+2026-11-28T18:42:26.4540136Z env:
+2026-11-28T18:42:26.4540291Z   JULIA_NUM_THREADS: 4,1
+2026-11-28T18:42:26.4540471Z ##[endgroup]
+2026-11-28T18:42:26.5922216Z With the provided path, there will be 102 files uploaded
+2026-11-28T18:42:26.5926539Z Artifact name is valid!
+2026-11-28T18:42:26.5926949Z Root directory input is valid!
+2026-11-28T18:42:26.8089564Z Uploading artifact: evidence-fcf6ed35bcc69e097ab2e752927d94e640939acd.zip
+2026-11-28T18:42:26.8118726Z Beginning upload of artifact content to blob storage
+2026-11-28T18:42:27.7193824Z Uploaded bytes 5734064
+2026-11-28T18:42:27.7356177Z Finished uploading artifact content to blob storage!
+2026-11-28T18:42:27.7358885Z SHA256 digest of uploaded artifact is 502d5b0f42401caf80b988bd48ae75fbf2cf48487ec19360886e93dbd7fc991e
+2026-11-28T18:42:27.7360565Z Finalizing artifact upload
+2026-11-28T18:42:28.1041291Z Artifact evidence-fcf6ed35bcc69e097ab2e752927d94e640939acd successfully finalized. Artifact ID 15275679191
+2026-11-28T18:42:28.1042401Z Artifact evidence-fcf6ed35bcc69e097ab2e752927d94e640939acd has been successfully uploaded! Final size is 5734064 bytes. Artifact ID is 15275679191
+2026-11-28T18:42:28.1046144Z Artifact download URL: https://github.com/D3MZ/julia-forever-5/actions/runs/46176425218/artifacts/15275679191
+2026-11-28T18:42:28.1286602Z Post job cleanup.
+2026-11-28T18:42:28.2033370Z [command]/usr/bin/git version
+2026-11-28T18:42:28.2099567Z git version 2.56.1
+2026-11-28T18:42:28.2130597Z Temporarily overriding HOME='/home/runner/work/_temp/474e88b7-975c-416f-b341-68c892f32f34' before making global git config changes
+2026-11-28T18:42:28.2131697Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T18:42:28.2135499Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/julia-forever-5/julia-forever-5
+2026-11-28T18:42:28.2171505Z Removing SSH command configuration
+2026-11-28T18:42:28.2177846Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T18:42:28.2213107Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T18:42:28.2504371Z Removing HTTP extra header
+2026-11-28T18:42:28.2507050Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T18:42:28.2545154Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T18:42:28.2817083Z Removing includeIf entries pointing to credentials config files
+2026-11-28T18:42:28.2828099Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T18:42:28.2863446Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T18:42:28.3242544Z Cleaning up orphan processes

@@ -4,7 +4,7 @@
 
 Recorded from clean `c09d8bd986e3345f63b011bad67fe67f36b7b178` with Julia 1.13.4 and Tachikoma 2.8.1. [Recording provenance](recording.toml) reports `dirty=false`, **19/19 scenario checks** and **250 native frames**.
 
-The [functional test log](functional-tests.txt) records **755/755 Julia assertions across 74 testsets** at `c659c0f`. Its `src`, `test` and `Project.toml` are identical to this source, verified by [test provenance](functional-tests.json). The final-commit CI run remains pending.
+The [functional test log](functional-tests.txt) records **793/793 Julia assertions across 75 testsets** at `c659c0f`. Its `src`, `test` and `Project.toml` are identical to this source, verified by [test provenance](functional-tests.json). [Final-commit functional CI](functional-ci.log) also passed all 793 assertions, native recording and browser evidence. It ran synthetic merge `fcf6ed35bcc69e097ab2e752927d94e640939acd`; its only difference from the PR head is the README benchmark table.
 
 ![Native recording of live component changes](terminal-wide.gif)
 

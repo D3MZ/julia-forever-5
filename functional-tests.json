@@ -1,8 +1,12 @@
 {
   "test_checkout": "c659c0fad0ba1c55ee3bc11ced8fb132983aba6d",
   "evidence_source": "c09d8bd986e3345f63b011bad67fe67f36b7b178",
-  "julia_assertions_passed": 755,
-  "testsets": 74,
+  "julia_assertions_passed": 793,
+  "testsets": 75,
   "src_test_project_diff": "",
-  "functional_test_log_sha256": "2decf63fd7b74e12c66304d7193d676c30ca2d39137e61c17f26a9476d79ce44"
+  "functional_test_log_sha256": "2decf63fd7b74e12c66304d7193d676c30ca2d39137e61c17f26a9476d79ce44",
+  "ci_source": "fcf6ed35bcc69e097ab2e752927d94e640939acd",
+  "ci_job": "https://github.com/D3MZ/julia-forever-5/actions/runs/46176425218/job/141076151349",
+  "ci_assertions_passed": 793,
+  "ci_testsets": 75
 }
